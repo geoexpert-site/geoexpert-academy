@@ -219,6 +219,108 @@ const PRODUCTS = {
   'pack-complet': { now: ['qgis1', 'arc1'], later: ['qgis2', 'arc2', 'tele', 'web', 'kobo', 'google'] },
 };
 
+const DEFAULT_COURSES = {
+  arc1: {
+    title: 'Votre premier projet SIG avec ArcGIS',
+    short_title: 'ArcGIS Module 1',
+    subtitle: 'ArcGIS · Module 1',
+    description: 'Rangez vos points GPS, vos plans et vos données de terrain dans un projet propre, même sans aucune expérience.',
+    key_points: ['Créer un projet SIG bien organisé dès le départ', 'Importer vos données : tableaux Excel ou CSV, points GPS, plans DXF (dessinés sur ordinateur), images et fichiers KML', 'Les convertir au format SHP, le format SIG le plus courant'],
+    level: 'Débutant', category: 'debutant arcgis', price: 15000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/l0sNNklrbHcH', page_url: '/formation-arcgis', status: 'published', ordre: 10, meta: '14 leçons, 10 astuces, 5 exercices'
+  },
+  arc2: {
+    title: 'Analyser un territoire avec ArcGIS',
+    short_title: 'ArcGIS Module 2',
+    subtitle: 'ArcGIS · Module 2',
+    description: 'Répondez à des questions concrètes avec une carte : quelles zones sont proches d\'une route, quelle est la pente d\'un terrain.',
+    key_points: ['Représenter le relief : courbes de niveau et pente', 'Découper vos données sur votre zone d\'étude (outil Clip)', 'Croiser des couches et mesurer des distances (Intersect, Buffer, Near)'],
+    level: 'Intermédiaire', category: 'arcgis', price: 20000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/qKk96zGepbQ0', page_url: '/formation-arcgis', status: 'published', ordre: 20, meta: '12 leçons, 2 astuces, 4 exercices'
+  },
+  qgis1: {
+    title: 'Votre premier projet SIG avec QGIS, 100 % gratuit',
+    short_title: 'QGIS Module 1',
+    subtitle: 'QGIS · Module 1',
+    description: 'Le logiciel libre pour démarrer : organisez vos données et transformez un vieux plan en carte numérique.',
+    key_points: ['Créer une base de données GeoPackage et vos couches', 'Importer vos données : tableaux Excel ou CSV, points GPS, plans DXF (dessinés sur ordinateur), images et fichiers KML', 'Les convertir au format SHP ou GeoPackage'],
+    level: 'Débutant', category: 'debutant qgis', price: 15000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/ePsSN4SGdIuy', page_url: '/formation-qgis', status: 'published', ordre: 30, meta: '15 leçons, 2 astuces, 5 exercices'
+  },
+  qgis2: {
+    title: 'Analyser un territoire avec QGIS',
+    short_title: 'QGIS Module 2',
+    subtitle: 'QGIS · Module 2',
+    description: 'Découpez, croisez et mesurez vos données pour produire des résultats utiles à un vrai projet.',
+    key_points: ['Représenter le relief : courbes de niveau et pente', 'Découper vos données sur votre zone d\'étude (Clip, extraction par masque)', 'Croiser des couches et créer des zones tampons (Intersect, Buffer)'],
+    level: 'Intermédiaire', category: 'qgis', price: 20000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/cK0Q6QrMdEBB', page_url: '/formation-qgis', status: 'published', ordre: 40, meta: '13 leçons, 2 exercices'
+  },
+  tele: {
+    title: 'Lire la Terre vue du ciel',
+    short_title: 'Télédétection',
+    subtitle: 'Télédétection',
+    description: 'Repérez la végétation, l\'eau et les zones construites sur des images satellites, puis présentez vos cartes.',
+    key_points: ['Afficher et interpréter une image satellite (compositions colorées)', 'Suivre l\'état de la végétation avec l\'indice NDVI', 'Repérer l\'eau et les zones bâties (NDWI, MNDWI, NDBI)'],
+    level: 'Débutant', category: 'debutant', price: 25000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/amqThnoWczd8', page_url: '/formation-teledetection', status: 'published', ordre: 50, meta: '23 leçons, 4 h 37'
+  },
+  web: {
+    title: 'Publier votre carte interactive sur internet',
+    short_title: 'Webmapping',
+    subtitle: 'Webmapping',
+    description: 'Créez une carte en ligne consultable sur téléphone, tablette ou site web.',
+    key_points: ['Préparer, nettoyer, organiser les données', 'Créer une application cartographique avec ArcGIS Online', 'La rendre utilisable sur smartphone et tablette'],
+    level: 'Intermédiaire', category: 'arcgis', price: 20000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/DBeEmN5qdD0F', page_url: '/formation-webmapping', status: 'published', ordre: 60, meta: '2 vidéos, 4 h 30'
+  },
+  kobo: {
+    title: 'Collecter des données de terrain avec votre téléphone',
+    short_title: 'KoboToolbox',
+    subtitle: 'Collecte mobile',
+    description: 'Remplacez les fiches papier par un questionnaire sur smartphone, puis transformez les réponses en carte.',
+    key_points: ['Créer votre compte et configurer KoboToolbox', 'Mettre en place un formulaire d\'enquête', 'Collecter des données sur le terrain avec votre mobile'],
+    level: 'Débutant', category: 'debutant', price: 15000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/t1orZESwHB7C', page_url: '/formation-kobotoolbox', status: 'published', ordre: 70, meta: '3 vidéos, 55 min'
+  },
+  google: {
+    title: 'Gagner du temps avec Google Earth',
+    short_title: 'Google Earth',
+    subtitle: 'Outils complémentaires',
+    description: 'Utilisez Google Earth en complément de votre logiciel SIG pour préparer et vérifier vos cartes.',
+    key_points: ['Comprendre les fonctionnalités de Google Earth', 'Utiliser Google Earth à côté de votre logiciel SIG', 'Créer des polygones, des points et des lignes'],
+    level: 'Débutant', category: 'debutant', price: 10000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/guwsyvzssOco', page_url: '/formation-google-earth-pro', status: 'published', ordre: 80, meta: '8 vidéos, 1 h 30'
+  }
+};
+
+const DEFAULT_PACKS = {
+  'pack-qgis': {
+    title: 'Pack QGIS',
+    description: 'QGIS modules 1 et 2 : des bases de données à l\'analyse spatiale.',
+    modules: ['qgis1', 'qgis2'],
+    price: 25000, old_price: 30000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/bwuYwnL68LBd',
+    badge: 'Pack recommandé', category: 'packs qgis', status: 'published', ordre: 10
+  },
+  'pack-arcgis': {
+    title: 'Pack ArcGIS',
+    description: 'ArcGIS modules 1 et 2 et astuces associées, de la gestion des données à l\'analyse spatiale.',
+    modules: ['arc1', 'arc2'],
+    price: 25000, old_price: 30000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/y1udN30HlczI',
+    badge: '', category: 'packs arcgis', status: 'published', ordre: 20
+  },
+  'pack-complet': {
+    title: 'Pack Géomaticien opérationnel',
+    description: 'Tout le catalogue : QGIS et ArcGIS modules 1 et 2, Télédétection, Webmapping, KoboToolbox et Google Earth. Plus de 100 h de vidéos.',
+    modules: ['qgis1', 'arc1', 'qgis2', 'arc2', 'tele', 'web', 'kobo', 'google'],
+    price: 100000, old_price: 140000,
+    payment_link: 'https://checkout.digitalpaye.com/pay/Al3BVi8KpMq9',
+    badge: '', category: 'packs', status: 'published', ordre: 30
+  }
+};
+
 const DAY = 86400000;
 // Période d'essai (codes créés après la mise à jour, marqués "essai": true)
 const TRIAL_DAYS = 7;   // déblocage complet à 0 h (UTC, heure d'Abidjan) le 8e jour
@@ -249,22 +351,167 @@ async function safeEqual(a, b) {
   return d === 0;
 }
 function moduleOf(k) { return String(k).split('-')[0]; }
-// Catalogue courant : celui du code (CATALOG), ou la version modifiée dans l'administration (table D1 « content »).
-// Pour chaque formation, la liste des leçons (ordre, titre, durée, masquée, fichiers) peut être remplacée ;
-// les formations, leurs titres et leurs exercices restent ceux du code.
+function parseKeyPoints(raw) {
+  if (Array.isArray(raw)) return raw.map(x => String(x || '').trim()).filter(Boolean);
+  try { const a = JSON.parse(raw || '[]'); return Array.isArray(a) ? a.map(x => String(x || '').trim()).filter(Boolean) : []; }
+  catch (e) { return []; }
+}
+// Catalogue courant : fusion des 8 formations d'origine + table D1 « courses » + packs « packs » + leçons « content ».
 let CAT = CATALOG, catAt = 0, catRaw = null;
+let DYN_COURSES = [], DYN_PACKS = [], DYN_PRODUCTS = Object.assign({}, PRODUCTS), DYN_PRIX = {}, DYN_LIENS = {}, DYN_LABELS = {};
+function rebuildDynamicMeta(courseRows, contentData, packRows) {
+  const rowMap = new Map((courseRows || []).map(r => [r.key, r]));
+  const seen = new Set();
+  const mergedCourses = [];
+  CATALOG.forEach((m, idx) => {
+    seen.add(m.key);
+    const def = DEFAULT_COURSES[m.key] || {};
+    const ov = rowMap.get(m.key);
+    const vids = (contentData && contentData.modules && contentData.modules[m.key]) ? contentData.modules[m.key] : m.videos;
+    mergedCourses.push({
+      key: m.key,
+      title: ov ? ov.title : (def.title || m.title),
+      learner_title: ov ? ov.title : m.title,
+      short_title: ov && ov.short_title ? ov.short_title : (def.short_title || m.title.split(' : ')[0]),
+      subtitle: ov ? ov.subtitle : (def.subtitle || ''),
+      description: ov ? ov.description : (def.description || ''),
+      key_points: ov ? parseKeyPoints(ov.key_points) : (def.key_points || []),
+      level: ov ? ov.level : (def.level || 'Débutant'),
+      category: ov ? ov.category : (def.category || 'debutant'),
+      price: ov ? Number(ov.price || 0) : (def.price || 0),
+      payment_link: ov ? String(ov.payment_link || '') : (def.payment_link || ''),
+      image_url: ov ? String(ov.image_url || '') : '',
+      page_url: ov ? String(ov.page_url || '') : (def.page_url || ''),
+      status: ov ? (ov.status === 'draft' ? 'draft' : 'published') : (def.status || 'published'),
+      ordre: ov ? Number(ov.ordre || (idx + 1) * 10) : (def.ordre || (idx + 1) * 10),
+      meta: ov && ov.meta ? ov.meta : (def.meta || m.meta || ''),
+      is_builtin: true,
+      lessons_count: vids.filter(v => !v.hidden).length,
+      videos: vids,
+      exercises: m.exercises || [],
+    });
+  });
+  (courseRows || []).forEach(r => {
+    if (seen.has(r.key)) return;
+    seen.add(r.key);
+    const vids = (contentData && contentData.modules && contentData.modules[r.key]) ? contentData.modules[r.key] : [{ k: r.key + '-v01', title: 'Introduction', dur: '0:00' }];
+    mergedCourses.push({
+      key: r.key,
+      title: r.title,
+      learner_title: r.title,
+      short_title: r.short_title || r.title.split(' : ')[0],
+      subtitle: r.subtitle || r.short_title || r.title.split(' : ')[0],
+      description: r.description || '',
+      key_points: parseKeyPoints(r.key_points),
+      level: r.level || 'Débutant',
+      category: r.category || 'debutant',
+      price: Number(r.price || 0),
+      payment_link: String(r.payment_link || ''),
+      image_url: String(r.image_url || ''),
+      page_url: String(r.page_url || ''),
+      status: r.status === 'draft' ? 'draft' : 'published',
+      ordre: Number(r.ordre || 100),
+      meta: r.meta || '',
+      is_builtin: false,
+      lessons_count: vids.filter(v => !v.hidden).length,
+      videos: vids,
+      exercises: [],
+    });
+  });
+  mergedCourses.sort((a, b) => (a.ordre - b.ordre) || a.key.localeCompare(b.key));
+  DYN_COURSES = mergedCourses.map(c => ({
+    key: c.key, title: c.title, short_title: c.short_title, subtitle: c.subtitle, description: c.description,
+    key_points: c.key_points, level: c.level, category: c.category, price: c.price,
+    payment_link: c.payment_link, image_url: c.image_url, page_url: c.page_url,
+    status: c.status, ordre: c.ordre, meta: c.meta, is_builtin: c.is_builtin, lessons_count: c.lessons_count,
+  }));
+  CAT = mergedCourses.map(c => ({ key: c.key, title: c.learner_title, meta: c.meta, videos: c.videos, exercises: c.exercises }));
+  DYN_PRODUCTS = Object.assign({}, PRODUCTS);
+  DYN_PRIX = Object.assign({}, PRIX);
+  DYN_LIENS = Object.assign({}, LIENS);
+  DYN_LABELS = {
+    'pack-qgis': 'Pack QGIS (Modules 1 et 2)',
+    'pack-arcgis': 'Pack ArcGIS (Modules 1 et 2)',
+    'pack-complet': 'Pack Géomaticien opérationnel (8 modules)',
+  };
+  mergedCourses.forEach(c => {
+    DYN_PRODUCTS[c.key] = { now: [c.key], later: [] };
+    if (c.price > 0) DYN_PRIX[c.key] = c.price;
+    DYN_LABELS[c.key] = c.short_title || c.title.split(' : ')[0];
+    const m = /^https:\/\/checkout\.digitalpaye\.com\/pay\/([A-Za-z0-9_-]{6,40})$/.exec(c.payment_link || '');
+    if (m) DYN_LIENS[m[1]] = c.key;
+  });
+
+  // Fusion des packs (3 packs d'origine + packs personnalisés dans D1)
+  const packMap = new Map((packRows || []).map(r => [r.key, r]));
+  const seenPacks = new Set();
+  const mergedPacks = [];
+  Object.keys(DEFAULT_PACKS).forEach(k => {
+    seenPacks.add(k);
+    const def = DEFAULT_PACKS[k], ov = packMap.get(k);
+    const mods = ov ? parseKeyPoints(ov.modules) : def.modules;
+    mergedPacks.push({
+      key: k,
+      title: ov ? ov.title : def.title,
+      description: ov ? ov.description : def.description,
+      modules: mods.length ? mods : def.modules,
+      price: ov ? Number(ov.price || 0) : def.price,
+      old_price: ov ? Number(ov.old_price || 0) : def.old_price,
+      payment_link: ov ? String(ov.payment_link || '') : def.payment_link,
+      badge: ov ? String(ov.badge || '') : def.badge,
+      category: ov ? String(ov.category || 'packs') : def.category,
+      status: ov ? (ov.status === 'draft' ? 'draft' : 'published') : def.status,
+      ordre: ov ? Number(ov.ordre || def.ordre) : def.ordre,
+      is_builtin: true,
+    });
+  });
+  (packRows || []).forEach(r => {
+    if (seenPacks.has(r.key)) return;
+    seenPacks.add(r.key);
+    mergedPacks.push({
+      key: r.key,
+      title: r.title,
+      description: r.description || '',
+      modules: parseKeyPoints(r.modules),
+      price: Number(r.price || 0),
+      old_price: Number(r.old_price || 0),
+      payment_link: String(r.payment_link || ''),
+      badge: String(r.badge || ''),
+      category: String(r.category || 'packs'),
+      status: r.status === 'draft' ? 'draft' : 'published',
+      ordre: Number(r.ordre || 100),
+      is_builtin: false,
+    });
+  });
+  mergedPacks.sort((a, b) => (a.ordre - b.ordre) || a.key.localeCompare(b.key));
+  DYN_PACKS = mergedPacks;
+  mergedPacks.forEach(p => {
+    if (!p.is_builtin && p.modules.length) {
+      DYN_PRODUCTS[p.key] = { now: [p.modules[0]], later: p.modules.slice(1) };
+    }
+    if (p.price > 0) DYN_PRIX[p.key] = p.price;
+    DYN_LABELS[p.key] = p.title + ' (' + p.modules.length + ' modules)';
+    const m = /^https:\/\/checkout\.digitalpaye\.com\/pay\/([A-Za-z0-9_-]{6,40})$/.exec(p.payment_link || '');
+    if (m) DYN_LIENS[m[1]] = p.key;
+  });
+}
 async function loadCatalog(env, force) {
-  if (!env.DB) { CAT = CATALOG; return CAT; }
+  if (!env.DB) { rebuildDynamicMeta([], null, []); return CAT; }
   if (!force && Date.now() - catAt < 30000) return CAT;
   try {
     const row = await env.DB.prepare('SELECT data FROM content WHERE id = 1').first();
     catRaw = row ? JSON.parse(row.data) : null;
-    CAT = CATALOG.map(m => catRaw && catRaw.modules && catRaw.modules[m.key] ? Object.assign({}, m, { videos: catRaw.modules[m.key] }) : m);
+    let courseRows = [], packRows = [];
+    try { courseRows = (await env.DB.prepare('SELECT * FROM courses ORDER BY ordre ASC, key ASC').all()).results || []; } catch (e) { courseRows = []; }
+    try { packRows = (await env.DB.prepare('SELECT * FROM packs ORDER BY ordre ASC, key ASC').all()).results || []; } catch (e) { packRows = []; }
+    rebuildDynamicMeta(courseRows, catRaw, packRows);
     catAt = Date.now();
-  } catch (e) { CAT = CATALOG; }
+  } catch (e) { rebuildDynamicMeta([], null, []); }
   return CAT;
 }
 function findModule(m) { return CAT.find(x => x.key === m); }
+function findCourse(k) { return DYN_COURSES.find(x => x.key === k); }
+function findPack(k) { return DYN_PACKS.find(x => x.key === k); }
 // Leçons visibles par les apprenants (les leçons masquées gardent la progression, mais disparaissent de leur page).
 function vis(m) { return m.videos.filter(v => !v.hidden); }
 // Leçon d'un fichier de leçon (ex. « qgis1-v05-f2 » → « qgis1-v05 »).
@@ -959,15 +1206,21 @@ const PAY_OK = ['transaction.successful', 'payment_link.paid', 'order.paid'];
 const PAY_URL = 'https://checkout.digitalpaye.com/pay/';
 const PAY_URL_RE = /^https:\/\/checkout\.digitalpaye\.com\/pay\/[A-Za-z0-9_-]{6,40}$/;
 const PRODUIT_NOM = { 'pack-qgis': 'Pack QGIS (modules 1 et 2)', 'pack-arcgis': 'Pack ArcGIS (modules 1 et 2)', 'pack-complet': 'Pack Géomaticien opérationnel' };
-function produitNom(p) { return PRODUIT_NOM[p] || modShort(p) || p; }
-function produitLien(p) { const t = Object.keys(LIENS).find(k => LIENS[k] === p); return t ? PAY_URL + t : ''; }
+function produitNom(p) { const pk = findPack(p), c = findCourse(p); return (pk && pk.title) || PRODUIT_NOM[p] || (c && (c.short_title || c.title.split(' : ')[0])) || modShort(p) || p; }
+function produitLien(p) {
+  const pk = findPack(p), c = findCourse(p);
+  if (pk && PAY_URL_RE.test(pk.payment_link || '')) return pk.payment_link;
+  if (c && PAY_URL_RE.test(c.payment_link || '')) return c.payment_link;
+  const t = Object.keys(DYN_LIENS).find(k => DYN_LIENS[k] === p);
+  return t ? PAY_URL + t : '';
+}
 const FAQ_DEFAUT = [
   { q: 'Comment installer QGIS sur Windows ?', r: 'Allez sur qgis.org, puis « Télécharger ». Choisissez la version « LTR » (la plus stable) pour Windows.\nLancez le fichier téléchargé et cliquez sur « Suivant » jusqu\'à la fin. QGIS est gratuit.\nPrévoyez environ 1,5 Go d\'espace libre et une bonne connexion pour le téléchargement.' },
   { q: 'Comment obtenir une licence ArcGIS ?', r: 'Vous n\'avez rien à acheter : le formateur vous accompagne pour installer ArcMap et vous donne la licence.\nÉcrivez-lui avec le bouton WhatsApp en bas de cette page pour convenir de l\'installation.' },
-  { q: 'La vidéo ne se lance pas, que faire ?', r: '1. Vérifiez votre connexion internet.\n2. Rechargez la page.\n3. Essayez un autre navigateur (Chrome ou Edge à jour).\n4. En connexion lente, attendez quelques secondes ou baissez la qualité avec la roue ⚙ du lecteur.\nSi cela ne marche toujours pas, écrivez au formateur avec le bouton WhatsApp en bas de cette page.' },
+  { q: 'La vidéo ne se lance pas, que faire ?', r: '1. Vérifiez votre connexion internet.\n2. Rechargez la page.\n3. Essayez un autre navigateur (Chrome ou Edge à jour).\n4. En connexion lente, attendez quelques secondes ou baissez la qualité avec la roue du lecteur.\nSi cela ne marche toujours pas, écrivez au formateur avec le bouton WhatsApp en bas de cette page.' },
   { q: 'J\'ai perdu mon code d\'accès.', r: 'Écrivez au formateur sur WhatsApp en donnant votre nom et la formation achetée. Il vous renverra votre code.\nVotre progression et vos notes sont gardées.' },
   { q: 'Comment fonctionne la période d\'essai de 7 jours ?', r: 'Pendant les 7 premiers jours, vous avez accès à l\'introduction et aux 2 premières leçons de chaque module.\nLe reste de la formation s\'ouvre automatiquement le 8e jour à 0 h (heure d\'Abidjan).' },
-  { q: 'Comment obtenir mon attestation ?', r: 'Terminez la formation et envoyez votre exercice final. Quand le formateur a validé votre exercice, la carte « 🎓 Mon attestation » apparaît sur votre tableau de bord.\nVous pouvez alors la télécharger en PDF et la partager.' },
+  { q: 'Comment obtenir mon attestation ?', r: 'Terminez la formation et envoyez votre exercice final. Quand le formateur a validé votre exercice, la carte « Mon attestation » apparaît sur votre tableau de bord.\nVous pouvez alors la télécharger en PDF et la partager.' },
   { q: 'Comment contacter le formateur, et en combien de temps répond-il ?', r: 'Avec le bouton WhatsApp en bas de cette page.\nLe formateur répond sous 48 h ouvrables (du lundi au vendredi, hors jours fériés).' },
 ];
 const FAQ_MAX = 60;
@@ -989,10 +1242,10 @@ async function apresCfg(env) {
 function apresPour(rec, cfg) {
   const a = new Set(rec.modules.map(g => g.m)), out = {};
   rec.modules.forEach(g => {
-    const l = (cfg.regles[g.m] || []).filter(p => PRODUCTS[p] && PRIX[p] && produitLien(p) && ![...PRODUCTS[p].now, ...PRODUCTS[p].later].some(m => a.has(m)))
+    const l = (cfg.regles[g.m] || []).filter(p => DYN_PRODUCTS[p] && DYN_PRIX[p] && ![...DYN_PRODUCTS[p].now, ...DYN_PRODUCTS[p].later].some(m => a.has(m)))
       .slice(0, 2).map(p => {
         const o = cfg.offres[p];
-        return o ? { p, nom: produitNom(p), prix: o.prix, avant: PRIX[p], lien: o.lien } : { p, nom: produitNom(p), prix: PRIX[p], lien: produitLien(p) };
+        return o ? { p, nom: produitNom(p), prix: o.prix, avant: DYN_PRIX[p], lien: o.lien } : { p, nom: produitNom(p), prix: DYN_PRIX[p], lien: produitLien(p) };
       });
     if (l.length) out[g.m] = l;
   });
@@ -1004,15 +1257,15 @@ function apresValide(b) {
     if (!findModule(m)) return { error: 'Formation inconnue : ' + m };
     const l = [...new Set((Array.isArray(b.regles[m]) ? b.regles[m] : []).map(String).filter(Boolean))];
     if (l.length > 2) return { error: '2 propositions au maximum par formation.' };
-    for (const p of l) if (!PRODUCTS[p] || !PRIX[p] || !produitLien(p)) return { error: 'Formation à proposer inconnue : ' + p };
+    for (const p of l) if (!DYN_PRODUCTS[p] || !DYN_PRIX[p]) return { error: 'Formation à proposer inconnue : ' + p };
     if (l.length) regles[m] = l;
   }
   for (const p of Object.keys(b.offres || {})) {
     const o = b.offres[p] || {}, prix = parseInt(o.prix, 10), lien = String(o.lien || '').trim();
-    if (!PRIX[p]) return { error: 'Formation inconnue : ' + p };
-    if (!(prix > 0 && prix < PRIX[p])) return { error: 'Le prix réduit de « ' + produitNom(p) + ' » doit être plus bas que ' + PRIX[p] + ' FCFA.' };
+    if (!DYN_PRIX[p]) return { error: 'Formation inconnue : ' + p };
+    if (!(prix > 0 && prix < DYN_PRIX[p])) return { error: 'Le prix réduit de « ' + produitNom(p) + ' » doit être plus bas que ' + DYN_PRIX[p] + ' FCFA.' };
     if (!PAY_URL_RE.test(lien)) return { error: 'Collez le lien de paiement DigitalPaye de l\'offre « ' + produitNom(p) + ' » (https://checkout.digitalpaye.com/pay/…).' };
-    if (Object.keys(LIENS).some(k => PAY_URL + k === lien)) return { error: 'Le lien de l\'offre « ' + produitNom(p) + ' » est un lien au prix normal : créez un nouveau lien au prix réduit dans DigitalPaye.' };
+    if (Object.keys(DYN_LIENS).some(k => PAY_URL + k === lien)) return { error: 'Le lien de l\'offre « ' + produitNom(p) + ' » est un lien au prix normal : créez un nouveau lien au prix réduit dans DigitalPaye.' };
     offres[p] = { prix, lien };
   }
   return { cfg: { regles, offres } };
@@ -1022,7 +1275,7 @@ function apresValide(b) {
 function liensConnus(env) {
   let extra = {};
   try { extra = env.DP_LIENS_TEST ? JSON.parse(env.DP_LIENS_TEST) : {}; } catch (e) { extra = {}; }
-  return Object.assign({}, extra, LIENS);
+  return Object.assign({}, extra, DYN_LIENS);
 }
 async function hmacHex(secret, data) {
   const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -1030,7 +1283,7 @@ async function hmacHex(secret, data) {
 }
 // API DigitalPaye : jeton valable 10 minutes (on le renouvelle au bout de 8).
 let dpToken = null, dpTokenAt = 0;
-async function dpApi(env, path) {
+async function dpAuth(env) {
   const base = String(env.DP_API_URL || 'https://api.digitalpaye.com').replace(/\/+$/, '');
   if (!dpToken || Date.now() - dpTokenAt > 8 * 60000) {
     const r = await fetch(base + '/v1/auth/token', { method: 'POST', headers: { 'Authorization': 'Basic ' + btoa(env.DP_API_KEY + ':' + env.DP_API_SECRET) } });
@@ -1039,12 +1292,141 @@ async function dpApi(env, path) {
     if (!r.ok || !t) throw new Error('jeton ' + r.status + ' ' + JSON.stringify(j.error || j.message || j.code || '').slice(0, 150));
     dpToken = t; dpTokenAt = Date.now();
   }
+  return base;
+}
+async function dpApi(env, path) {
+  const base = await dpAuth(env);
   const r = await fetch(base + path, { headers: { 'Authorization': 'Bearer ' + dpToken } });
   if (r.status === 401) dpToken = null;
   if (r.status === 404) return null;
   if (!r.ok) throw new Error('transaction ' + r.status + ' ' + (await r.text().catch(() => '')).slice(0, 150));
   const j = await r.json();
   return j.data && typeof j.data === 'object' && (j.data.reference || j.data.status) ? j.data : j;
+}
+async function dpCreateCheckout(env, info) {
+  if (!env.DP_API_KEY || !env.DP_API_SECRET) return '';
+  const base = await dpAuth(env);
+  const payload = {
+    title: info.title,
+    name: info.title,
+    description: 'Formation GeoExpert Academy : ' + info.title,
+    amount: info.amount,
+    currency: 'XOF',
+    redirect_url: SITE + '/espace-apprenant.html',
+    success_url: SITE + '/espace-apprenant.html',
+    cancel_url: SITE + '/formations-video-geoexpert.html',
+    metadata: Object.assign({ product: info.product, source: 'geoexpert-site' },
+      info.nom ? { customer_name: info.nom } : {},
+      info.phone ? { customer_phone: info.phone } : {}),
+  };
+  for (const ep of ['/v1/payment-links', '/v1/checkout']) {
+    try {
+      const r = await fetch(base + ep, {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + dpToken, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (r.status === 401) dpToken = null;
+      if (!r.ok) continue;
+      const j = await r.json().catch(() => ({}));
+      const d = (j && j.data && typeof j.data === 'object') ? j.data : j;
+      const url = d && (d.checkout_url || d.payment_url || d.url || d.short_url || (d.token ? PAY_URL + d.token : ''));
+      if (url && /^https:\/\//i.test(url)) return url;
+    } catch (e) { /* essai suivant */ }
+  }
+  return '';
+}
+function courseImgUrl(origin, c) {
+  if (!c || !c.image_url) return '';
+  if (c.image_url.startsWith('r2:courses/')) return origin + '/media/course/' + encodeURIComponent(c.key);
+  return c.image_url;
+}
+async function publicCatalog(req, env, url) {
+  const courses = DYN_COURSES.filter(c => c.status === 'published').map(c => ({
+    key: c.key,
+    title: c.title,
+    short_title: c.short_title,
+    subtitle: c.subtitle,
+    description: c.description,
+    key_points: c.key_points,
+    level: c.level,
+    category: c.category,
+    price: c.price,
+    payment_link: c.payment_link,
+    image_url: courseImgUrl(url.origin, c),
+    page_url: c.page_url,
+    meta: c.meta,
+    lessons_count: c.lessons_count,
+    is_builtin: c.is_builtin,
+  }));
+  const packs = DYN_PACKS.filter(p => p.status === 'published').map(p => ({
+    key: p.key,
+    title: p.title,
+    description: p.description,
+    modules: p.modules,
+    module_names: p.modules.map(k => DYN_LABELS[k] || k),
+    price: p.price,
+    old_price: p.old_price,
+    payment_link: p.payment_link,
+    badge: p.badge,
+    category: p.category,
+    is_builtin: p.is_builtin,
+  }));
+  const reqKey = String(url.searchParams.get('key') || '').trim();
+  const out = { courses, packs };
+  if (reqKey) {
+    const fc = courses.find(c => c.key === reqKey);
+    const m = fc && findModule(fc.key);
+    if (fc && m) {
+      out.course = Object.assign({}, fc, { lessons: vis(m).map(v => ({ title: v.title, dur: v.dur })) });
+    }
+  }
+  return reply(out, 200, req, env, { 'Cache-Control': 'public, max-age=60' });
+}
+async function publicCheckout(req, env) {
+  if (req.method !== 'POST') return reply({ error: 'Méthode non autorisée.' }, 405, req, env);
+  const b = await readJson(req);
+  const product = String(b.product || '').trim();
+  const prod = DYN_PRODUCTS[product];
+  const amount = DYN_PRIX[product];
+  if (!prod || !amount || amount <= 0) return reply({ error: 'Formation ou tarif introuvable.' }, 400, req, env);
+  const nom = capitalize(cleanText(b.nom, 60));
+  const phoneRaw = normPhone(b.phone);
+  const phone = phoneRaw || '';
+  if (env.DB && (nom || phone)) {
+    try {
+      const now = Date.now();
+      await env.DB.batch([
+        env.DB.prepare('INSERT INTO checkout_intents (product, nom, phone, montant, t) VALUES (?, ?, ?, ?, ?)').bind(product, nom, phone, amount, now),
+        env.DB.prepare('DELETE FROM checkout_intents WHERE t < ?').bind(now - DAY),
+      ]);
+    } catch (e) { /* table absente */ }
+  }
+  const c = findCourse(product), pk = findPack(product);
+  const title = (c && c.title) || (pk && pk.title) || produitNom(product);
+  const manualLink = (c && PAY_URL_RE.test(c.payment_link || '') ? c.payment_link : '') || (pk && PAY_URL_RE.test(pk.payment_link || '') ? pk.payment_link : '') || produitLien(product);
+  const priceChanged = (c && c.is_builtin && PRIX[product] && Number(c.price) !== Number(PRIX[product]) && (!c.payment_link || c.payment_link === (DEFAULT_COURSES[product] && DEFAULT_COURSES[product].payment_link)))
+    || (pk && pk.is_builtin && PRIX[product] && Number(pk.price) !== Number(PRIX[product]) && (!pk.payment_link || pk.payment_link === (DEFAULT_PACKS[product] && DEFAULT_PACKS[product].payment_link)));
+  if (manualLink && !priceChanged) return reply({ ok: true, url: manualLink }, 200, req, env);
+  const dynamicUrl = await dpCreateCheckout(env, { product, title, amount, nom, phone });
+  if (dynamicUrl) return reply({ ok: true, url: dynamicUrl }, 200, req, env);
+  if (manualLink && !priceChanged) return reply({ ok: true, url: manualLink }, 200, req, env);
+  const waMsg = 'Bonjour GeoExpert Academy, je souhaite m\'inscrire à la formation « ' + title + ' » (' + Number(amount).toLocaleString('fr-FR') + ' FCFA).' + (nom ? ' Nom : ' + nom + '.' : '');
+  return reply({ ok: false, fallback: 'whatsapp', url: 'https://wa.me/2250787015030?text=' + encodeURIComponent(waMsg) }, 200, req, env);
+}
+async function courseMedia(req, env, url) {
+  const key = decodeURIComponent(url.pathname.slice('/media/course/'.length)).replace(/[^a-z0-9]/g, '');
+  const c = findCourse(key);
+  if (!env.FICHIERS || !c || !c.image_url || !c.image_url.startsWith('r2:courses/')) return new Response('Introuvable.', { status: 404 });
+  const r2Key = c.image_url.slice(3);
+  const obj = await env.FICHIERS.get(r2Key);
+  if (!obj) return new Response('Introuvable.', { status: 404 });
+  const ext = (r2Key.split('.').pop() || '').toLowerCase();
+  const ct = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+  return new Response(obj.body, {
+    status: 200,
+    headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' },
+  });
 }
 function cleanText(s, n) { return String(s || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
 function capitalize(s) { return String(s || '').toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()); }
@@ -1093,17 +1475,42 @@ async function webhookDigitalPaye(req, env) {
   const devise = String((t.amounts && t.amounts.currency) || t.currency || 'XOF').toUpperCase();
   const montant = Math.round(Number((t.amounts && t.amounts.charged) || t.amount) || 0);
   const c = t.customer || {}, payer = t.payer || {};
-  const prenom = capitalize(cleanText(c.first_name || payer.first_name, 40));
-  const nom = capitalize(cleanText(c.last_name || payer.last_name, 40));
-  const phone = normPhone(t.payer_phone || c.phone || payer.phone) || '';
+  let prenom = capitalize(cleanText(c.first_name || payer.first_name, 40));
+  let nom = capitalize(cleanText(c.last_name || payer.last_name, 40));
+  let phone = normPhone(t.payer_phone || c.phone || payer.phone) || '';
+  const metaName = capitalize(cleanText(meta.customer_name || txMeta.customer_name, 60));
+  if (!prenom && !nom && metaName) {
+    const parts = metaName.split(' ').filter(Boolean);
+    prenom = (parts[0] || '').slice(0, 40);
+    nom = parts.slice(1).join(' ').slice(0, 40);
+  }
+  if (!phone) phone = normPhone(meta.customer_phone || txMeta.customer_phone) || '';
   const lien = cleanText(meta.payment_link_token || t.payment_link_token || (t.payment_link && (t.payment_link.token || t.payment_link.id)) ||
     txMeta.payment_link_token || tx.payment_link_token || d.payment_link_token || (d.payment_link && d.payment_link.token), 40);
+  const metaProd = cleanText(meta.product || txMeta.product, 30);
   const quand = Date.parse(t.processed_at || t.created_at || ev.sent_at || '') || Date.now();
 
-  // Formation payée : par le lien s'il est connu, sinon par le montant quand une seule formation a ce prix.
-  // Lien inconnu, plusieurs formations au même prix, montant trop faible : « À vérifier » (aucun code sans votre choix).
-  let product = liensConnus(env)[lien] || '', statut = 'a_envoyer', raison = '';
-  const memePrix = Object.keys(PRIX).filter(p => PRIX[p] === montant);
+  // Formation payée : par la métadonnée produit, par le lien s'il est connu, sinon par le montant quand une seule formation a ce prix.
+  let product = (metaProd && DYN_PRODUCTS[metaProd]) ? metaProd : (liensConnus(env)[lien] || ''), statut = 'a_envoyer', raison = '';
+  // Complément automatique depuis le tunnel de pré-paiement (checkout_intents < 2 h) si DigitalPaye n'a pas renvoyé le client.
+  if ((!prenom && !nom) || !phone || !product) {
+    try {
+      const intent = product
+        ? await env.DB.prepare('SELECT id, product, nom, phone FROM checkout_intents WHERE product = ? AND montant = ? AND t > ? ORDER BY id DESC LIMIT 1').bind(product, montant, Date.now() - 2 * 3600000).first()
+        : await env.DB.prepare('SELECT id, product, nom, phone FROM checkout_intents WHERE montant = ? AND t > ? ORDER BY id DESC LIMIT 1').bind(montant, Date.now() - 2 * 3600000).first();
+      if (intent) {
+        if (!prenom && !nom && intent.nom) {
+          const parts = String(intent.nom).split(' ').filter(Boolean);
+          prenom = (parts[0] || '').slice(0, 40);
+          nom = parts.slice(1).join(' ').slice(0, 40);
+        }
+        if (!phone && intent.phone) phone = intent.phone;
+        if (!product && intent.product && DYN_PRODUCTS[intent.product]) product = intent.product;
+        await env.DB.prepare('DELETE FROM checkout_intents WHERE id = ?').bind(intent.id).run();
+      }
+    } catch (e) { /* table absente */ }
+  }
+  const memePrix = Object.keys(DYN_PRIX).filter(p => DYN_PRIX[p] === montant);
   const fcfa = n => n.toLocaleString('fr-FR') + ' FCFA';
   if (devise !== 'XOF') { statut = 'a_verifier'; raison = 'Devise inattendue : ' + devise; }
   else if (!product && lien) {
@@ -1112,7 +1519,7 @@ async function webhookDigitalPaye(req, env) {
   } else if (!product) {
     if (memePrix.length === 1) product = memePrix[0];
     else { statut = 'a_verifier'; raison = memePrix.length ? memePrix.length + ' formations coûtent ' + fcfa(montant) + ' : choisissez la bonne' : 'Aucune formation ne coûte ' + fcfa(montant); }
-  } else if (montant < PRIX[product]) { statut = 'a_verifier'; raison = 'Montant reçu ' + fcfa(montant) + ' au lieu de ' + fcfa(PRIX[product]); }
+  } else if (montant < DYN_PRIX[product]) { statut = 'a_verifier'; raison = 'Montant reçu ' + fcfa(montant) + ' au lieu de ' + fcfa(DYN_PRIX[product]); }
 
   const r = await env.DB.prepare('INSERT OR IGNORE INTO paiements (ref, t, recu, prenom, nom, phone, montant, lien, product, statut, raison) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(ref, quand, Date.now(), prenom, nom, phone, montant, lien, product, statut, raison).run();
@@ -1126,7 +1533,7 @@ const ADMIN_PAGE_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'no-referrer',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://geoexpertacademy.ci; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
 };
 
 export default {
@@ -1141,13 +1548,16 @@ export default {
       const sameOrigin = role === 'admin' && origin === url.origin;
       if (origin && !sameOrigin && !allowedOrigins(env).includes(origin)) return reply({ error: 'Origine non autorisée.' }, 403, req, env);
       if (role !== 'admin' && url.pathname === '/api/certificat' && req.method === 'GET') return await publicCert(req, env, url);
+      if (url.pathname.startsWith('/media/course/') && req.method === 'GET') return await courseMedia(req, env, url);
       // Phase B : pages et listes publiques (aucun code d'accès), envoi et lecture des cartes du portfolio.
       if (role !== 'admin' && req.method === 'GET') {
         if (url.pathname.startsWith('/a/')) return await sharePage(env, url);
+        if (url.pathname === '/api/catalog-public') return await publicCatalog(req, env, url);
         if (url.pathname === '/api/avis-publics') return await publicAvis(req, env);
         if (url.pathname === '/api/realisations') return await publicRealisations(req, env, url);
         if (url.pathname.startsWith('/pub/')) return await pfServe(req, env, url);
       }
+      if (role !== 'admin' && url.pathname === '/api/checkout') return await publicCheckout(req, env);
       if (role !== 'admin' && url.pathname.startsWith('/pfu/') && req.method === 'PUT') return await pfUpload(req, env, url);
       if (url.pathname.startsWith('/pfv/') && req.method === 'GET' && (role !== 'admin' || await adminAccessOk(req, env))) return await pfServe(req, env, url);
       // Webhooks DigitalPaye : sur le Worker apprenant (public). Le Worker admin, derrière Access, ne les reçoit qu'en local (tests).
@@ -1780,7 +2190,7 @@ async function freeCode(env) {
 // Nouveaux codes : tous les modules du produit dès le départ, limités par l'essai de 7 jours.
 // La date de fin (12 ou 24 mois) est fixée à la première utilisation du code.
 async function createAccess(env, code, label, product, phone, immediate, now) {
-  const prod = PRODUCTS[product];
+  const prod = DYN_PRODUCTS[product];
   const modules = prod.now.concat(prod.later).map(m => ({ m, from: now }));
   const rec = {
     label, product, modules, created: now, expires: null, active: true, logins: 0, seen: [],
@@ -1847,9 +2257,33 @@ async function admin(req, env, url) {
     // À supprimer : accès terminé depuis plus de 12 mois (durée annoncée dans la politique de confidentialité).
     students.forEach(s => { s.due = s.test ? [] : dueRelances(s, now); s.purgeable = !!(s.expires && s.expires < addMonths(now, -12)); });
     students.sort((a, b) => b.created - a.created);
+    let finance = { total: 0, mois: 0, semaine: 0, ventesTotal: 0, ventesMois: 0, parFormation: [] };
+    if (env.DB) {
+      try {
+        const tst = new Set(students.filter(s => s.test).map(s => normCode(s.code)).filter(Boolean));
+        const rows = (await env.DB.prepare("SELECT t, montant, product, code, statut FROM paiements WHERE statut != 'ignore'").all()).results || [];
+        const dNow = new Date(now), debutMois = Date.UTC(dNow.getUTCFullYear(), dNow.getUTCMonth(), 1), debutSem = now - 7 * DAY;
+        const byProd = {};
+        rows.forEach(p => {
+          if (p.code && tst.has(p.code)) return;
+          const mnt = Number(p.montant || 0);
+          finance.total += mnt; finance.ventesTotal++;
+          if (p.t >= debutMois) { finance.mois += mnt; finance.ventesMois++; }
+          if (p.t >= debutSem) finance.semaine += mnt;
+          const pk = p.product || 'non_classe';
+          if (!byProd[pk]) byProd[pk] = { key: pk, nom: pk === 'non_classe' ? 'À vérifier / non classé' : (DYN_LABELS[pk] || pk), ventes: 0, total: 0 };
+          byProd[pk].ventes++; byProd[pk].total += mnt;
+        });
+        finance.parFormation = Object.values(byProd).sort((a, b) => b.total - a.total || b.ventes - a.ventes);
+      } catch (e) { /* table paiements absente */ }
+    }
     return reply({
       catalog: CAT.map(m => ({ key: m.key, title: m.title, videos: m.videos.map(v => ({ k: v.k, title: v.title, dur: v.dur, hidden: !!v.hidden, id: cfg.ids[v.k] || '', files: (v.files || []).map(f => f.r2 ? { k: f.k, title: f.title, has: true, r2: f.r2, size: f.size || 0 } : { k: f.k, title: f.title, has: !!cfg.files[f.k] }) })), exercises: m.exercises.map(e => { const d = exDonnees(cfg, e.k); return { k: e.k, title: e.title, has: !!cfg.files[e.k], name: cfg.names[e.k] || '', lec: cfg.exl[e.k] || null, d: d ? (d.r2 ? d : { kv: true, name: cfg.names[e.k + '-d'] || '' }) : null }; }) })),
-      products: Object.keys(PRODUCTS), students, stats: dashboardStats(students, prog, now),
+      courses: DYN_COURSES.map(c => Object.assign({}, c, { image_preview: courseImgUrl(url.origin, c) })),
+      packs: DYN_PACKS,
+      finance,
+      labels: DYN_LABELS,
+      products: Object.keys(DYN_PRODUCTS), students, stats: dashboardStats(students, prog, now),
     }, 200, req, env);
   }
 
@@ -2203,7 +2637,7 @@ async function admin(req, env, url) {
   }
   // ---- Aide (FAQ) et « Et après ? » (phase C)
   if (url.pathname === '/admin/aide' && req.method === 'GET') {
-    const produits = Object.keys(PRIX).filter(p => PRODUCTS[p] && produitLien(p)).map(p => ({ p, nom: produitNom(p), prix: PRIX[p], lien: produitLien(p) }));
+    const produits = Object.keys(DYN_PRIX).filter(p => DYN_PRODUCTS[p]).map(p => ({ p, nom: produitNom(p), prix: DYN_PRIX[p], lien: produitLien(p) }));
     return reply({ faq: await faqListe(env), apres: await apresCfg(env), produits, formations: CAT.map(m => ({ key: m.key, nom: modShort(m.key) })),
       defaut: { faq: FAQ_DEFAUT, regles: APRES_DEFAUT } }, 200, req, env);
   }
@@ -2290,7 +2724,7 @@ async function admin(req, env, url) {
     return reply({ ok: true }, 200, req, env);
   }
 
-  // Rendez-vous live et lien de la Communauté WhatsApp (onglet « 🎥 Lives & communauté »).
+  // Rendez-vous live et lien de la Communauté WhatsApp (onglet «  Lives & communauté »).
   if (url.pathname === '/admin/lives' && req.method === 'GET') {
     if (!env.DB) return reply({ lives: [], communaute: '' }, 200, req, env);
     const r = await env.DB.prepare('SELECT * FROM lives ORDER BY t DESC LIMIT 200').all();
@@ -2477,7 +2911,7 @@ async function admin(req, env, url) {
   if (url.pathname === '/admin/create' && req.method === 'POST') {
     const b = await readJson(req);
     const label = String(b.label || '').trim().slice(0, 40);
-    const prod = PRODUCTS[b.product];
+    const prod = DYN_PRODUCTS[b.product];
     if (!label) return reply({ error: 'Indiquez un nom ou des initiales.' }, 400, req, env);
     if (!prod) return reply({ error: 'Produit inconnu.' }, 400, req, env);
     const phone = normPhone(b.phone);
@@ -2506,7 +2940,16 @@ async function admin(req, env, url) {
       return o;
     }));
     const cnt = s => (n.results.find(x => x.statut === s) || { n: 0 }).n;
-    return reply({ paiements, aEnvoyer: cnt('a_envoyer'), aVerifier: cnt('a_verifier'), prix: PRIX }, 200, req, env);
+    const waModele = await getReglage(env, 'wa_modele');
+    return reply({ paiements, aEnvoyer: cnt('a_envoyer'), aVerifier: cnt('a_verifier'), prix: DYN_PRIX, waModele: waModele || '' }, 200, req, env);
+  }
+  if (url.pathname === '/admin/wa-modele' && req.method === 'POST') {
+    if (!env.DB) return reply({ error: 'Base de données indisponible.' }, 503, req, env);
+    const b = await readJson(req);
+    const txt = String(b.text || '').trim().slice(0, 1200);
+    await env.DB.prepare('INSERT INTO reglages (k, v, t, who) VALUES (?, ?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, t = excluded.t, who = excluded.who').bind('wa_modele', txt, now, who).run();
+    await journal(env, who, 'Modèle WhatsApp paiements modifié', '', '', txt ? 'personnalisé' : 'modèle par défaut');
+    return reply({ ok: true, waModele: txt }, 200, req, env);
   }
 
   // « Créer le code et envoyer sur WhatsApp » : un seul code par paiement, même en cas de double clic.
@@ -2531,7 +2974,7 @@ async function admin(req, env, url) {
     if (p.code) return out(p.code, p.product, true);
     if (p.statut === 'ignore') return reply({ error: 'Ce paiement a été marqué « ignoré ».' }, 400, req, env);
     const product = p.statut === 'a_verifier' ? String(b.product || '') : p.product;
-    if (!PRODUCTS[product]) return reply({ error: 'Choisissez d\'abord la formation payée.' }, 400, req, env);
+    if (!DYN_PRODUCTS[product]) return reply({ error: 'Choisissez d\'abord la formation payée.' }, 400, req, env);
     const code = await freeCode(env);
     const claim = await env.DB.prepare("UPDATE paiements SET code = ?, product = ?, statut = 'envoye', envoye_t = ?, who = ?, prenom = ?, nom = ?, phone = ? WHERE ref = ? AND code IS NULL")
       .bind(code, product, now, who, p.prenom || '', p.nom || '', p.phone || '', p.ref).run();
@@ -2600,6 +3043,165 @@ async function admin(req, env, url) {
     }
   }
 
+  // Formations (catalogue dynamique) : liste, création/modification, suppression, image de couverture.
+  if (url.pathname === '/admin/courses' && req.method === 'GET') {
+    await loadCatalog(env, true);
+    return reply({ courses: DYN_COURSES.map(c => Object.assign({}, c, { image_preview: courseImgUrl(url.origin, c) })) }, 200, req, env);
+  }
+  if (url.pathname === '/admin/course-save' && req.method === 'POST') {
+    if (!env.DB) return reply({ error: 'Base de données indisponible.' }, 503, req, env);
+    const b = await readJson(req);
+    const title = String(b.title || '').trim().replace(/\s+/g, ' ').slice(0, 140);
+    if (!title) return reply({ error: 'Indiquez un titre pour la formation.' }, 400, req, env);
+    const short_title = String(b.short_title || '').trim().replace(/\s+/g, ' ').slice(0, 60) || title.split(' : ')[0].slice(0, 60);
+    const subtitle = String(b.subtitle || '').trim().replace(/\s+/g, ' ').slice(0, 60) || short_title;
+    const description = String(b.description || '').trim().slice(0, 1000);
+    const level = String(b.level || 'Débutant').trim().slice(0, 40) || 'Débutant';
+    const category = String(b.category || 'debutant').trim().toLowerCase().replace(/[^a-z0-9 ]/g, '').slice(0, 80) || 'debutant';
+    const price = Math.max(0, Math.min(10000000, parseInt(b.price, 10) || 0));
+    const payment_link = String(b.payment_link || '').trim();
+    if (payment_link && !PAY_URL_RE.test(payment_link)) return reply({ error: 'Le lien DigitalPaye doit être vide ou commencer par https://checkout.digitalpaye.com/pay/.' }, 400, req, env);
+    const image_url = String(b.image_url || '').trim().slice(0, 500);
+    if (image_url && !/^((https?:\/\/|\/images\/)|r2:courses\/)/.test(image_url)) return reply({ error: 'L\'image doit être une URL valide ou un fichier envoyé.' }, 400, req, env);
+    const page_url = String(b.page_url || '').trim().slice(0, 200);
+    if (page_url && !/^(https?:\/\/|\/)/.test(page_url)) return reply({ error: 'Le lien de page doit commencer par / ou https://.' }, 400, req, env);
+    const status = b.status === 'draft' ? 'draft' : 'published';
+    const ordre = Math.max(0, Math.min(999, parseInt(b.ordre, 10) || 100));
+    const meta = String(b.meta || '').trim().slice(0, 120);
+    const kp = (Array.isArray(b.key_points) ? b.key_points : String(b.key_points || '').split('\n'))
+      .map(x => String(x || '').trim().slice(0, 220)).filter(Boolean).slice(0, 10);
+
+    await loadCatalog(env, true);
+    let key = String(b.key || '').trim().toLowerCase();
+    const isEdit = !!key;
+    if (isEdit) {
+      if (!findModule(key)) return reply({ error: 'Formation introuvable.' }, 404, req, env);
+    } else {
+      const baseRaw = String(b.newKey || short_title || title).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      let base = (/^[a-z]/.test(baseRaw) ? baseRaw : 'c' + baseRaw).slice(0, 14);
+      if (base.length < 2) base = 'cours';
+      if (base.startsWith('pack')) base = 'm' + base;
+      key = base;
+      for (let i = 2; DYN_PRODUCTS[key]; i++) key = base.slice(0, 16) + i;
+      if (!/^[a-z][a-z0-9]{1,19}$/.test(key)) return reply({ error: 'Identifiant de formation invalide.' }, 400, req, env);
+    }
+    const existing = findCourse(key);
+    const finalImage = image_url || (existing && existing.image_url && b.image_url === undefined ? existing.image_url : '');
+    await env.DB.prepare(
+      'INSERT INTO courses (key, title, short_title, subtitle, description, key_points, level, category, price, payment_link, image_url, page_url, status, ordre, meta, updated, who) '
+      + 'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
+      + 'ON CONFLICT(key) DO UPDATE SET title=excluded.title, short_title=excluded.short_title, subtitle=excluded.subtitle, description=excluded.description, '
+      + 'key_points=excluded.key_points, level=excluded.level, category=excluded.category, price=excluded.price, payment_link=excluded.payment_link, '
+      + 'image_url=excluded.image_url, page_url=excluded.page_url, status=excluded.status, ordre=excluded.ordre, meta=excluded.meta, updated=excluded.updated, who=excluded.who'
+    ).bind(key, title, short_title, subtitle, description, JSON.stringify(kp), level, category, price, payment_link, finalImage, page_url, status, ordre, meta, now, who).run();
+    if (!isEdit && !(catRaw && catRaw.modules && catRaw.modules[key])) {
+      await saveLessons(env, key, [{ k: key + '-v01', title: 'Introduction', dur: '0:00' }], who, 1);
+    } else {
+      await loadCatalog(env, true);
+    }
+    await journal(env, who, isEdit ? 'Formation modifiée' : 'Formation créée', '', '', key + ' · ' + title + ' · ' + price + ' FCFA · ' + (status === 'draft' ? 'brouillon' : 'publiée'));
+    return reply({ ok: true, key }, 200, req, env);
+  }
+  if (url.pathname === '/admin/course-delete' && req.method === 'POST') {
+    if (!env.DB) return reply({ error: 'Base de données indisponible.' }, 503, req, env);
+    const b = await readJson(req);
+    const key = String(b.key || '').trim();
+    if (CATALOG.some(m => m.key === key)) return reply({ error: 'Les formations d\'origine ne peuvent pas être supprimées : passez-les en brouillon pour les masquer du site.' }, 400, req, env);
+    const row = await env.DB.prepare('SELECT key, title, image_url FROM courses WHERE key = ?').bind(key).first();
+    if (!row) return reply({ error: 'Formation introuvable.' }, 404, req, env);
+    const codes = await listCodes(env);
+    for (const c of codes) {
+      const raw = await env.ACCESS.get('s:' + c);
+      if (!raw) continue;
+      const rec = JSON.parse(raw);
+      if ((rec.modules || []).some(g => g.m === key)) {
+        return reply({ error: 'Impossible de supprimer cette formation : des apprenants y sont déjà inscrits. Passez-la en brouillon pour la retirer du catalogue public sans couper leur accès.' }, 400, req, env);
+      }
+    }
+    if (row.image_url && row.image_url.startsWith('r2:courses/') && env.FICHIERS) await env.FICHIERS.delete(row.image_url.slice(3));
+    await env.DB.prepare('DELETE FROM courses WHERE key = ?').bind(key).run();
+    await saveLessons(env, key, null, who);
+    await journal(env, who, 'Formation supprimée', '', '', key + ' · ' + row.title);
+    return reply({ ok: true }, 200, req, env);
+  }
+  if (url.pathname === '/admin/course-image' && req.method === 'PUT') {
+    if (!env.DB || !env.FICHIERS) return reply({ error: 'Stockage R2 ou base de données indisponible.' }, 503, req, env);
+    const key = String(url.searchParams.get('key') || '').trim().toLowerCase();
+    const c = findCourse(key);
+    if (!c) return reply({ error: 'Formation introuvable.' }, 404, req, env);
+    const ct = String(req.headers.get('Content-Type') || '').toLowerCase();
+    const ext = ct.includes('png') ? 'png' : ct.includes('webp') ? 'webp' : (ct.includes('jpeg') || ct.includes('jpg')) ? 'jpg' : '';
+    if (!ext) return reply({ error: 'Format accepté : JPG, PNG ou WebP.' }, 400, req, env);
+    const buf = new Uint8Array(await req.arrayBuffer());
+    if (buf.length < 100 || buf.length > 2 * 1024 * 1024) return reply({ error: 'Image vide ou supérieure à 2 Mo.' }, 400, req, env);
+    const r2Key = 'courses/' + key + '.' + ext;
+    await env.FICHIERS.put(r2Key, buf, { httpMetadata: { contentType: 'image/' + (ext === 'jpg' ? 'jpeg' : ext) } });
+    const imgVal = 'r2:' + r2Key;
+    const row = await env.DB.prepare('SELECT key FROM courses WHERE key = ?').bind(key).first();
+    if (row) {
+      await env.DB.prepare('UPDATE courses SET image_url = ?, updated = ?, who = ? WHERE key = ?').bind(imgVal, now, who, key).run();
+    } else {
+      await env.DB.prepare('INSERT INTO courses (key, title, short_title, subtitle, description, key_points, level, category, price, payment_link, image_url, page_url, status, ordre, meta, updated, who) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(key, c.title, c.short_title, c.subtitle, c.description, JSON.stringify(c.key_points || []), c.level, c.category, c.price, c.payment_link, imgVal, c.page_url, c.status, c.ordre, c.meta, now, who).run();
+    }
+    await loadCatalog(env, true);
+    await journal(env, who, 'Image de formation modifiée', '', '', key);
+    return reply({ ok: true, image_url: imgVal, image_preview: courseImgUrl(url.origin, findCourse(key)) }, 200, req, env);
+  }
+
+  // Packs dynamiques (offres groupées) : création, modification, suppression.
+  if (url.pathname === '/admin/pack-save' && req.method === 'POST') {
+    if (!env.DB) return reply({ error: 'Base de données indisponible.' }, 503, req, env);
+    const b = await readJson(req);
+    const title = String(b.title || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+    if (!title) return reply({ error: 'Indiquez un titre pour le pack.' }, 400, req, env);
+    const description = String(b.description || '').trim().slice(0, 600);
+    const mods = [...new Set((Array.isArray(b.modules) ? b.modules : []).map(x => String(x || '').trim()).filter(m => findModule(m)))];
+    if (mods.length < 2) return reply({ error: 'Sélectionnez au moins 2 formations dans le pack.' }, 400, req, env);
+    const price = Math.max(0, Math.min(10000000, parseInt(b.price, 10) || 0));
+    if (price <= 0) return reply({ error: 'Indiquez un prix en FCFA supérieur à 0.' }, 400, req, env);
+    const old_price = Math.max(0, Math.min(10000000, parseInt(b.old_price, 10) || 0));
+    const payment_link = String(b.payment_link || '').trim();
+    if (payment_link && !PAY_URL_RE.test(payment_link)) return reply({ error: 'Le lien DigitalPaye doit être vide ou commencer par https://checkout.digitalpaye.com/pay/.' }, 400, req, env);
+    const badge = String(b.badge || '').trim().slice(0, 40);
+    const category = String(b.category || 'packs').trim().toLowerCase().replace(/[^a-z0-9 ]/g, '').slice(0, 80) || 'packs';
+    const status = b.status === 'draft' ? 'draft' : 'published';
+    const ordre = Math.max(0, Math.min(999, parseInt(b.ordre, 10) || 50));
+
+    await loadCatalog(env, true);
+    let key = String(b.key || '').trim().toLowerCase();
+    const isEdit = !!key;
+    if (isEdit) {
+      if (!findPack(key)) return reply({ error: 'Pack introuvable.' }, 404, req, env);
+    } else {
+      const slug = title.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/^pack/, '').slice(0, 14) || 'offre';
+      key = 'pack-' + slug;
+      for (let i = 2; DYN_PRODUCTS[key]; i++) key = 'pack-' + slug.slice(0, 12) + i;
+      if (!/^pack-[a-z0-9]{2,18}$/.test(key)) return reply({ error: 'Identifiant de pack invalide.' }, 400, req, env);
+    }
+    await env.DB.prepare(
+      'INSERT INTO packs (key, title, description, modules, price, old_price, payment_link, badge, category, status, ordre, updated, who) '
+      + 'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
+      + 'ON CONFLICT(key) DO UPDATE SET title=excluded.title, description=excluded.description, modules=excluded.modules, price=excluded.price, '
+      + 'old_price=excluded.old_price, payment_link=excluded.payment_link, badge=excluded.badge, category=excluded.category, status=excluded.status, '
+      + 'ordre=excluded.ordre, updated=excluded.updated, who=excluded.who'
+    ).bind(key, title, description, JSON.stringify(mods), price, old_price, payment_link, badge, category, status, ordre, now, who).run();
+    await loadCatalog(env, true);
+    await journal(env, who, isEdit ? 'Pack modifié' : 'Pack créé', '', '', key + ' · ' + title + ' · ' + price + ' FCFA (' + mods.join(', ') + ')');
+    return reply({ ok: true, key }, 200, req, env);
+  }
+  if (url.pathname === '/admin/pack-delete' && req.method === 'POST') {
+    if (!env.DB) return reply({ error: 'Base de données indisponible.' }, 503, req, env);
+    const b = await readJson(req), key = String(b.key || '').trim();
+    if (DEFAULT_PACKS[key]) return reply({ error: 'Les 3 packs d\'origine ne peuvent pas être supprimés : passez-les en brouillon pour les masquer.' }, 400, req, env);
+    const row = await env.DB.prepare('SELECT key, title FROM packs WHERE key = ?').bind(key).first();
+    if (!row) return reply({ error: 'Pack introuvable.' }, 404, req, env);
+    await env.DB.prepare('DELETE FROM packs WHERE key = ?').bind(key).run();
+    await loadCatalog(env, true);
+    await journal(env, who, 'Pack supprimé', '', '', key + ' · ' + row.title);
+    return reply({ ok: true }, 200, req, env);
+  }
+
   // Contenu : enregistrer la liste des leçons d'une formation (ordre, titres, durées, masquées, ajoutées, supprimées).
   if (url.pathname === '/admin/content' && req.method === 'POST') {
     if (!env.DB) return reply({ error: 'Base de données indisponible.' }, 503, req, env);
@@ -2610,7 +3212,8 @@ async function admin(req, env, url) {
     if (!list.length || list.length > 200) return reply({ error: 'La formation doit garder au moins une leçon.' }, 400, req, env);
     const old = new Map(m.videos.map(v => [v.k, v]));
     // Numéro le plus haut déjà utilisé (code, version actuelle, historique) : une nouvelle leçon ne reprend jamais une ancienne clé.
-    const nums = [...CATALOG.find(x => x.key === m.key).videos, ...m.videos].map(v => +v.k.split('-v')[1] || 0);
+    const orig = CATALOG.find(x => x.key === m.key);
+    const nums = [...(orig ? orig.videos : []), ...m.videos].map(v => +v.k.split('-v')[1] || 0);
     let next = Math.max(...nums, (catRaw && catRaw.maxNum && catRaw.maxNum[m.key]) || 0);
     const seen = new Set(), out = [];
     for (let i = 0; i < list.length; i++) {
@@ -2667,7 +3270,7 @@ async function admin(req, env, url) {
     if (env.DB) chartes = (await env.DB.prepare('SELECT code, version, t FROM chartes ORDER BY t DESC').all()).results.map(x => Object.assign(x, { code: prettyCode(x.code) }));
     return reply({
       items: items.map(r => { let n = 0; try { n = JSON.parse(r.stamp || '[]').length; } catch (e) { n = 0; } const o = Object.assign({}, r, { zones: n }); delete o.stamp; return o; }),
-      r2: !!env.FICHIERS, modules: CATALOG.map(m => ({ key: m.key, title: m.title })),
+      r2: !!env.FICHIERS, modules: CAT.map(m => ({ key: m.key, title: m.title })),
       charte: { version: CHARTE.version, date: CHARTE.date, acceptations: chartes },
     }, 200, req, env);
   }
@@ -2680,7 +3283,7 @@ async function admin(req, env, url) {
     const pour = String(b.pour || '');
     if (!title) return reply({ error: 'Donnez un titre à la ressource.' }, 400, req, env);
     if (!regle) return reply({ error: 'Choisissez la règle de déblocage.' }, 400, req, env);
-    if (pour && !findModule(pour) && !PRODUCTS[pour]) return reply({ error: 'Formation inconnue.' }, 400, req, env);
+    if (pour && !findModule(pour) && !DYN_PRODUCTS[pour]) return reply({ error: 'Formation inconnue.' }, 400, req, env);
     const visible = b.visible === false || b.visible === 0 ? 0 : 1, ordre = Math.max(0, Math.min(999, parseInt(b.ordre, 10) || 0));
     let id = String(b.id || '');
     if (id) {

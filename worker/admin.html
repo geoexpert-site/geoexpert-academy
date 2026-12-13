@@ -274,24 +274,24 @@
 
   <div id="app" hidden>
     <div class="tabs" id="tabs">
-      <button data-t="dash" class="on">📊 Tableau de bord</button>
-      <button data-t="pay">💳 Paiements reçus <span id="payCount" class="cnt" hidden></span></button>
-      <button data-t="rel">📣 Relances <span id="relCount" class="cnt" hidden></span></button>
-      <button data-t="ann">📢 Annonces</button>
-      <button data-t="live">🎥 Lives & communauté</button>
-      <button data-t="quiz">❓ Quiz</button>
-      <button data-t="att">🎓 Attestations & avis <span id="avCount" class="cnt" hidden></span></button>
-      <button data-t="pf">🗺️ Portfolio <span id="pfCount" class="cnt" hidden></span></button>
-      <button data-t="exv">✅ Exercices à valider <span id="exvCount" class="cnt" hidden></span></button>
-      <button data-t="par">🤝 Parrainage <span id="parCount" class="cnt" hidden></span></button>
-      <button data-t="aide">❔ Aide & « Et après ? »</button>
-      <button data-t="new">➕ Nouvel accès</button>
-      <button data-t="list">👥 Apprenants</button>
-      <button data-t="cont">📚 Contenu</button>
-      <button data-t="ress">📂 Ressources</button>
-      <button data-t="vid">🎬 Vidéos Bunny</button>
-      <button data-t="pdf">📄 Fichiers (PDF/ZIP)</button>
-      <button data-t="log">📜 Journal</button>
+      <button data-t="dash" class="on">Tableau de bord</button>
+      <button data-t="pay">Paiements reçus <span id="payCount" class="cnt" hidden></span></button>
+      <button data-t="rel">Relances <span id="relCount" class="cnt" hidden></span></button>
+      <button data-t="ann">Annonces</button>
+      <button data-t="live">Lives & communauté</button>
+      <button data-t="quiz">Quiz</button>
+      <button data-t="att">Attestations & avis <span id="avCount" class="cnt" hidden></span></button>
+      <button data-t="pf">Portfolio <span id="pfCount" class="cnt" hidden></span></button>
+      <button data-t="exv">Exercices à valider <span id="exvCount" class="cnt" hidden></span></button>
+      <button data-t="par">Parrainage <span id="parCount" class="cnt" hidden></span></button>
+      <button data-t="aide">Aide & « Et après ? »</button>
+      <button data-t="new">Nouvel accès</button>
+      <button data-t="list">Apprenants</button>
+      <button data-t="cont">Contenu</button>
+      <button data-t="ress">Ressources</button>
+      <button data-t="vid">Vidéos Bunny</button>
+      <button data-t="pdf">Fichiers (PDF/ZIP)</button>
+      <button data-t="log">Journal</button>
     </div>
 
     <!-- Onglet Nouvel Accès -->
@@ -305,6 +305,12 @@
         <p style="font-size:14px; color:var(--dim); margin:-8px 0 16px;">Nombre d'apprenants inscrits (accès valide), et leçons terminées ces 30 derniers jours.</p>
         <div id="mods"></div>
       </div>
+      <div class="a-card">
+        <h2>Suivi financier (DigitalPaye)</h2>
+        <p style="font-size:14px; color:var(--dim); margin:-8px 0 14px;">Chiffre d'affaires calculé à partir des paiements reçus (hors paiements ignorés et comptes de test).</p>
+        <div class="kpis" id="finKpis"></div>
+        <div id="finMods"></div>
+      </div>
       <p id="dashNote" style="font-size:13px; color:var(--dim); margin:0 4px;"></p>
     </div>
 
@@ -313,7 +319,30 @@
       <div class="a-card">
         <h2>Paiements reçus</h2>
         <p style="font-size:14px; color:var(--dim); margin:-8px 0 12px;">Chaque paiement réussi sur DigitalPaye arrive ici tout seul. <b>Créer le code et envoyer sur WhatsApp</b> crée l'accès (essai de 7 jours, puis 12 mois, ou 24 mois pour un pack) et ouvre WhatsApp avec le message prêt : il ne reste qu'à appuyer sur Envoyer. <b>À vérifier</b> : la formation n'a pas été reconnue ; choisissez-la avant de créer le code. <b>Client à compléter</b> : DigitalPaye n'a pas transmis le nom ni le numéro ; recopiez-les depuis DigitalPaye → Transactions (référence indiquée sur la ligne).</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+          <select id="payFiltStatut" aria-label="Filtrer par statut" style="width:auto;min-width:160px;margin:0;padding:8px 10px;">
+            <option value="all">Tous les statuts</option>
+            <option value="a_envoyer">Code à envoyer</option>
+            <option value="a_verifier">À vérifier</option>
+            <option value="envoye">Code envoyé</option>
+            <option value="ignore">Ignorés</option>
+          </select>
+          <select id="payFiltMois" aria-label="Filtrer par mois" style="width:auto;min-width:150px;margin:0;padding:8px 10px;">
+            <option value="all">Tous les mois</option>
+          </select>
+          <button class="b sec" id="payExport" type="button" style="margin:0;">Exporter les paiements (CSV / Excel)</button>
+        </div>
         <div id="payList"></div>
+      </div>
+      <div class="a-card">
+        <h2>Modèle de message WhatsApp</h2>
+        <p style="font-size:14px; color:var(--dim); margin:-8px 0 10px;">Variables disponibles : <code>{prenom}</code>, <code>{formation}</code>, <code>{code}</code>, <code>{lien}</code>, <code>{deblocage}</code>. Laissez vide pour garder le message par défaut.</p>
+        <textarea id="waModeleText" rows="5" maxlength="1200" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:14px Inter;background:var(--bg);"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button class="b" id="waModeleSave" type="button" style="margin:0;">Enregistrer le modèle</button>
+          <button class="b sec" id="waModeleReset" type="button" style="margin:0;">Remettre par défaut</button>
+        </div>
+        <div id="waModeleMsg" role="status" style="margin-top:8px;"></div>
       </div>
     </div>
 
@@ -334,15 +363,86 @@
     <!-- Onglet Contenu -->
     <div data-p="cont" hidden>
       <div class="a-card">
-        <h2>Contenu des formations</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 style="margin:0;">Formations et tarifs</h2>
+          <button class="b" id="crsNew" type="button" style="margin:0;">+ Nouvelle formation</button>
+        </div>
+        <p style="font-size:14px; color:var(--dim); margin:0 0 12px;">Créez ou modifiez vos formations (titre, description, prix en FCFA, image, statut publié/brouillon). Tout changement publié met automatiquement à jour le site public, le paiement DigitalPaye et l'espace apprenant.</p>
+        <div id="crsList"></div>
+        <div id="crsForm" hidden style="margin-top:18px;padding-top:16px;border-top:2px solid var(--line);">
+          <h3 id="crsFormTitle" style="margin:0 0 12px;color:var(--indigo);font-family:Montserrat,sans-serif;">Nouvelle formation</h3>
+          <div class="a-row">
+            <div><label for="crsTitle">Titre complet</label><input type="text" id="crsTitle" maxlength="140" placeholder="Ex : SIG appliqué à l'agriculture"></div>
+            <div><label for="crsShort">Titre court (tableaux et listes)</label><input type="text" id="crsShort" maxlength="60" placeholder="Ex : SIG Agriculture"></div>
+            <div><label for="crsPrice">Prix (FCFA)</label><input type="number" id="crsPrice" min="0" max="10000000" step="500" placeholder="25000"></div>
+            <div><label for="crsStatus">Statut</label><select id="crsStatus"><option value="published">Publiée (visible sur le site)</option><option value="draft">Brouillon (masquée du site)</option></select></div>
+            <div><label for="crsLevel">Niveau</label><input type="text" id="crsLevel" maxlength="40" placeholder="Débutant / Tous niveaux"></div>
+            <div><label for="crsCat">Filtres catalogue</label><input type="text" id="crsCat" maxlength="80" placeholder="debutant, qgis, arcgis"></div>
+            <div><label for="crsOrdre">Ordre d'affichage</label><input type="number" id="crsOrdre" min="0" max="999" value="100"></div>
+            <div><label for="crsMeta">Résumé / durée</label><input type="text" id="crsMeta" maxlength="120" placeholder="Ex : 10 leçons, 3 h"></div>
+          </div>
+          <label for="crsDescr">Description</label>
+          <textarea id="crsDescr" maxlength="1000" rows="3" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:14px Inter;background:var(--bg);"></textarea>
+          <label for="crsPoints">Points clés du programme (un par ligne)</label>
+          <textarea id="crsPoints" rows="3" placeholder="Cartographier des parcelles agricoles&#10;Analyser l'état des cultures&#10;Produire des cartes professionnelles" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:14px Inter;background:var(--bg);"></textarea>
+          <div class="a-row">
+            <div><label for="crsPayLink">Lien DigitalPaye fixe (facultatif)</label><input type="url" id="crsPayLink" placeholder="Laisser vide = paiement automatique DigitalPaye au prix indiqué"></div>
+            <div><label for="crsPageUrl">Lien page programme (facultatif)</label><input type="text" id="crsPageUrl" maxlength="200" placeholder="/formation-..."></div>
+          </div>
+          <label for="crsImgUrl">Image / visuel (URL ou fichier R2)</label>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="crsImgUrl" maxlength="500" placeholder="https://... ou /images/..." style="flex:1 1 260px;">
+            <input type="file" id="crsImgFile" accept="image/jpeg,image/png,image/webp" hidden>
+            <button class="b sec" id="crsImgBtn" type="button" style="margin:0;">Envoyer une image (JPG/PNG/WebP)</button>
+          </div>
+          <div id="crsImgPrev" style="margin-top:8px;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button class="b" id="crsSave" type="button" style="margin:0;">Enregistrer la formation</button>
+            <button class="b sec" id="crsCancel" type="button" style="margin:0;">Annuler</button>
+          </div>
+          <div id="crsMsg" role="status" style="margin-top:10px;"></div>
+        </div>
+      </div>
+      <div class="a-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+          <h2 style="margin:0;">Packs (offres groupées)</h2>
+          <button class="b" id="pkNew" type="button" style="margin:0;">+ Nouveau pack</button>
+        </div>
+        <p style="font-size:14px; color:var(--dim); margin:0 0 12px;">Regroupez plusieurs formations à tarif préférentiel (accès 24 mois automatique). Tout pack publié apparaît sur le site public et dans les paiements.</p>
+        <div id="pkList"></div>
+        <div id="pkForm" hidden style="margin-top:18px;padding-top:16px;border-top:2px solid var(--line);">
+          <h3 id="pkFormTitle" style="margin:0 0 12px;color:var(--indigo);font-family:Montserrat,sans-serif;">Nouveau pack</h3>
+          <div class="a-row">
+            <div><label for="pkTitle">Nom du pack</label><input type="text" id="pkTitle" maxlength="120" placeholder="Ex : Pack Agriculture & Télédétection"></div>
+            <div><label for="pkBadge">Badge (facultatif)</label><input type="text" id="pkBadge" maxlength="40" placeholder="Ex : Pack recommandé"></div>
+            <div><label for="pkPrice">Prix du pack (FCFA)</label><input type="number" id="pkPrice" min="500" max="10000000" step="500" placeholder="40000"></div>
+            <div><label for="pkOldPrice">Ancien prix barré (FCFA, facultatif)</label><input type="number" id="pkOldPrice" min="0" max="10000000" step="500" placeholder="50000"></div>
+            <div><label for="pkStatus">Statut</label><select id="pkStatus"><option value="published">Publié (visible sur le site)</option><option value="draft">Brouillon (masqué du site)</option></select></div>
+            <div><label for="pkOrdre">Ordre d'affichage</label><input type="number" id="pkOrdre" min="0" max="999" value="40"></div>
+          </div>
+          <label for="pkDescr">Description</label>
+          <textarea id="pkDescr" maxlength="600" rows="2" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:14px Inter;background:var(--bg);"></textarea>
+          <label>Formations incluses dans le pack (minimum 2)</label>
+          <div class="lvmods" id="pkMods"></div>
+          <label for="pkPayLink">Lien DigitalPaye fixe (facultatif)</label>
+          <input type="url" id="pkPayLink" placeholder="Laisser vide = paiement automatique DigitalPaye au prix du pack">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button class="b" id="pkSave" type="button" style="margin:0;">Enregistrer le pack</button>
+            <button class="b sec" id="pkCancel" type="button" style="margin:0;">Annuler</button>
+          </div>
+          <div id="pkMsg" role="status" style="margin-top:10px;"></div>
+        </div>
+      </div>
+      <div class="a-card">
+        <h2>Contenu des formations (leçons)</h2>
         <p style="font-size:14px; color:var(--dim); margin:-8px 0 4px;">Renommez, réordonnez, masquez ou ajoutez des leçons, et joignez des fichiers à une leçon. Rien ne change pour les apprenants tant que vous n'avez pas cliqué sur <b>Enregistrer</b>. Les changements apparaissent chez eux en moins d'une minute.</p>
         <label for="cMod">Formation</label>
         <select id="cMod"></select>
         <div id="cList" style="margin-top:14px;"></div>
       </div>
       <div class="a-card" id="r2Card">
-        <h2>📦 Gros fichiers (stockage R2)</h2>
-        <p style="font-size:14px; color:var(--dim); margin:-8px 0 4px;">Pour les fichiers de plus de 10 Mo (cartes, données d'exercices, projets finaux). Déposez-les d'abord dans le stockage R2 (voir le guide), puis rattachez-les à une leçon ci-dessus avec « 📦 Rattacher un gros fichier ». Le stockage n'est jamais public : seuls les apprenants qui ont droit à la leçon peuvent télécharger.</p>
+        <h2>Gros fichiers (stockage R2)</h2>
+        <p style="font-size:14px; color:var(--dim); margin:-8px 0 4px;">Pour les fichiers de plus de 10 Mo (cartes, données d'exercices, projets finaux). Déposez-les d'abord dans le stockage R2 (voir le guide), puis rattachez-les à une leçon ci-dessus avec «  Rattacher un gros fichier ». Le stockage n'est jamais public : seuls les apprenants qui ont droit à la leçon peuvent télécharger.</p>
         <div id="r2Box"></div>
       </div>
     </div>
@@ -350,12 +450,12 @@
     <!-- Onglet Ressources (Mes ressources des apprenants) + charte de l'apprenant -->
     <div data-p="ress" hidden>
       <div class="a-card">
-        <h2>📂 Ressources des apprenants</h2>
+        <h2>Ressources des apprenants</h2>
         <p style="font-size:14px; color:var(--dim); margin:-8px 0 12px;">Documents de la rubrique <b>« Mes ressources »</b> de l'espace apprenant. Chaque document téléchargé porte en bas de page le nom et le code de l'apprenant. <b>Dès la première connexion</b> : disponible tout de suite. <b>À partir du 8e jour</b> : comme les leçons (tout de suite pour les anciens codes, sans période d'essai). <b>Retenue</b> : préparée mais invisible pour les apprenants.</p>
         <div id="rsList"></div>
       </div>
       <div class="a-card">
-        <h2>➕ Ajouter une ressource</h2>
+        <h2>Ajouter une ressource</h2>
         <div class="a-row">
           <div><label for="rsTitle">Titre</label><input type="text" id="rsTitle" maxlength="120" placeholder="ex. Fiche des raccourcis QGIS"></div>
           <div><label for="rsKind">Type de fichier</label><select id="rsKind"><option value="pdf">PDF</option><option value="html">Page HTML (à imprimer en PDF)</option></select></div>
@@ -372,7 +472,7 @@
         <div id="rsAddMsg"></div>
       </div>
       <div class="a-card">
-        <h2 style="margin-bottom:12px;">📜 Charte de l'apprenant</h2>
+        <h2 style="margin-bottom:12px;">Charte de l'apprenant</h2>
         <div id="chBox"></div>
       </div>
     </div>
@@ -394,7 +494,7 @@
     <!-- Onglet Portfolio (phase B) -->
     <div data-p="pf" hidden>
       <div class="a-card">
-        <h2>🗺️ Cartes des apprenants</h2>
+        <h2>Cartes des apprenants</h2>
         <p style="font-size:14px; color:var(--dim); margin:-8px 0 12px;">Les apprenants déposent leurs cartes (JPG, PNG ou PDF, 5 Mo au maximum) dans « Mon portfolio ». Regardez-les, laissez un commentaire (l'apprenant le voit), puis <b>Validez</b>. Une carte validée apparaît sur la page publique <b>Réalisations des apprenants</b> seulement si l'apprenant a coché l'accord de publication ; il peut le retirer à tout moment.</p>
         <div class="pfflt" id="pfFlt"></div>
         <div id="pfList"></div>
@@ -404,8 +504,8 @@
     <!-- Onglet Exercices à valider (03/11/2026) -->
     <div data-p="exv" hidden>
       <div class="a-card">
-        <h2>✅ Exercices pratiques des apprenants</h2>
-        <p style="font-size:14px; color:var(--dim); margin:-8px 0 12px;">Quand un apprenant clique sur « Envoyer mon exercice au formateur », WhatsApp s'ouvre pour qu'il vous envoie ses fichiers, et l'exercice apparaît ici. Regardez son travail sur WhatsApp, puis cliquez <b>Valider</b> : l'exercice suivant s'ouvre dans son espace. Ou <b>À reprendre</b> : écrivez ce qu'il doit corriger (il le voit sous l'exercice) ; l'exercice suivant reste fermé. Le bouton <b>💬 WhatsApp</b> prépare un message pour le prévenir.</p>
+        <h2>Exercices pratiques des apprenants</h2>
+        <p style="font-size:14px; color:var(--dim); margin:-8px 0 12px;">Quand un apprenant clique sur « Envoyer mon exercice au formateur », WhatsApp s'ouvre pour qu'il vous envoie ses fichiers, et l'exercice apparaît ici. Regardez son travail sur WhatsApp, puis cliquez <b>Valider</b> : l'exercice suivant s'ouvre dans son espace. Ou <b>À reprendre</b> : écrivez ce qu'il doit corriger (il le voit sous l'exercice) ; l'exercice suivant reste fermé. Le bouton <b>WhatsApp</b>prépare un message pour le prévenir.</p>
         <div class="pfflt" id="exvFlt"></div>
         <div id="exvList"></div>
       </div>
@@ -414,7 +514,7 @@
     <!-- Onglet Parrainage (phase B) -->
     <div data-p="par" hidden>
       <div class="a-card">
-        <h2>🤝 Parrainages</h2>
+        <h2>Parrainages</h2>
         <p style="font-size:14px; color:var(--dim); margin:-8px 0 12px;">Chaque apprenant a un code et un lien personnels (« Mes parrainages »). Son filleul saisit le code pendant ses 7 premiers jours. La récompense ne peut être accordée qu'<b>après les 7 jours d'essai du filleul</b>, si son accès est toujours actif. Vérifiez qu'il n'y a pas eu de remboursement avant de cliquer : si vous avez désactivé l'accès du filleul, la récompense est refusée automatiquement.</p>
         <div id="parList"></div>
       </div>
@@ -434,19 +534,19 @@
     <!-- Onglet Aide & « Et après ? » (phase C) -->
     <div data-p="aide" hidden>
       <div class="a-card">
-        <h2>❔ Aide : questions fréquentes</h2>
+        <h2>Aide : questions fréquentes</h2>
         <p style="font-size:14px; color:var(--dim); margin:-8px 0 12px;">Les apprenants voient ces questions dans « Aide » (colonne de gauche), avec une recherche et un bouton WhatsApp en bas. Les changements ne sont visibles qu'après <b>Enregistrer l'aide</b>. Pour aller à la ligne dans une réponse, appuyez sur Entrée.</p>
         <div id="faqList"></div>
-        <button class="b sec" id="faqAdd" type="button" style="margin-top:10px;">➕ Ajouter une question</button>
+        <button class="b sec" id="faqAdd" type="button" style="margin-top:10px;">Ajouter une question</button>
         <div><button class="b" id="faqSave" type="button">Enregistrer l'aide</button> <button class="b sec" id="faqReset" type="button">Revenir au contenu de départ</button></div>
         <div id="faqMsg" role="status"></div>
       </div>
       <div class="a-card">
-        <h2>➡️ « Et après ? » : formation recommandée</h2>
+        <h2>« Et après ? » : formation recommandée</h2>
         <p style="font-size:14px; color:var(--dim); margin:-8px 0 12px;">Quand un apprenant a terminé une formation, une carte lui propose la suite, avec le prix du site et le lien d'achat habituel. Une formation qu'il possède déjà n'est <b>jamais</b> proposée (ni un pack qui la contient) : on passe alors au choix suivant.</p>
         <div id="apRegles"></div>
         <h3 style="margin-top:22px;">Offre spéciale (facultatif)</h3>
-        <p style="font-size:14px; color:var(--dim); margin:0 0 10px;">Par défaut, <b>aucune réduction</b>. Pour en faire une : créez d'abord dans DigitalPaye un lien de paiement au prix réduit, puis remplissez les deux cases. Les paiements faits par ce lien arrivent dans « 💳 Paiements reçus » en <b>« À vérifier »</b> : créez alors le code avec le bouton habituel. Videz les deux cases pour arrêter l'offre.</p>
+        <p style="font-size:14px; color:var(--dim); margin:0 0 10px;">Par défaut, <b>aucune réduction</b>. Pour en faire une : créez d'abord dans DigitalPaye un lien de paiement au prix réduit, puis remplissez les deux cases. Les paiements faits par ce lien arrivent dans «  Paiements reçus » en <b>« À vérifier »</b> : créez alors le code avec le bouton habituel. Videz les deux cases pour arrêter l'offre.</p>
         <div id="apOffres"></div>
         <button class="b" id="apSave" type="button">Enregistrer les recommandations</button>
         <div id="apMsg" role="status"></div>
@@ -456,7 +556,7 @@
     <!-- Onglet Quiz -->
     <div data-p="quiz" hidden>
       <div class="a-card" id="qStats">
-        <h2>📊 Résultats des quiz</h2>
+        <h2>Résultats des quiz</h2>
         <p style="font-size:14px; color:var(--dim); margin:-8px 0 12px;">Toutes formations confondues. Quand un apprenant refait un quiz, seul son dernier score compte.</p>
         <div class="kpis" id="qKpis"></div>
         <h3>Par leçon <small style="font-weight:400; color:var(--dim);">(les moins réussies en premier)</small></h3>
@@ -473,7 +573,7 @@
       </div>
       <div class="a-card" id="qEdit" hidden></div>
       <div class="a-card" id="qImp">
-        <h2>📥 Importer des quiz</h2>
+        <h2>Importer des quiz</h2>
         <p style="font-size:14px; color:var(--dim); margin:-8px 0 12px;">Choisissez un fichier .json (même format que les chapitres précédents). Une vérification s'affiche d'abord, rien n'est enregistré avant votre confirmation. Un quiz déjà existant n'est jamais remplacé sans que vous cochiez « Remplacer ».</p>
         <input type="file" id="qiFile" accept=".json,application/json" hidden>
         <button class="b" id="qiBtn" type="button">Importer des quiz (fichier JSON)</button>
@@ -494,7 +594,7 @@
             <select id="aDays"><option value="7">7 jours</option><option value="14" selected>14 jours</option><option value="30">30 jours</option><option value="0">Jusqu'à ce que je la retire</option></select></div>
         </div>
         <label>Aperçu (ce que verra l'apprenant)</label>
-        <div class="annprev" id="aPrev"><b>📢 Annonce du formateur :</b> <span id="aPrevT">…</span></div>
+        <div class="annprev" id="aPrev"><b>Annonce du formateur :</b> <span id="aPrevT">…</span></div>
         <button class="b" id="aPub" type="button" style="width:100%;">Publier l'annonce</button>
         <div id="aMsg"></div>
       </div>
@@ -564,7 +664,7 @@
     <div class="a-card" data-p="list" hidden>
       <h2>Suivi des apprenants</h2>
       <div class="todo" id="purge" hidden></div>
-      <button class="b sec" id="export" type="button" style="margin:0 0 12px;">📥 Exporter la liste (Excel / CSV)</button>
+      <button class="b sec" id="export" type="button" style="margin:0 0 12px;">Exporter la liste (Excel / CSV)</button>
       <input type="text" id="find" placeholder="Rechercher un apprenant (nom ou code)" aria-label="Rechercher un apprenant" style="margin-bottom:6px;">
       <div style="overflow-x:auto;">
         <table>
@@ -673,8 +773,11 @@ window.preparerPdf = async function (PDFLib, src) {
 
   async function load() {
     state = await call('/admin/state', 'GET');
+    if (state.labels) Object.assign(LABELS, state.labels);
     var sel = $('nProd'); sel.textContent = '';
     state.products.forEach(function (p) { var o = el('option', '', LABELS[p] || p); o.value = p; sel.appendChild(o); });
+    renderCourses();
+    renderPacks();
     renderDash(); renderRelances(); renderList(); renderVids();
     try { PAY = await call('/admin/paiements', 'GET'); } catch (e) { PAY = null; }
     renderPaiements();
@@ -694,6 +797,216 @@ window.preparerPdf = async function (PDFLib, src) {
     renderRessources();
     renderLog((await call('/admin/journal', 'GET')).entries);
   }
+
+  // ----- Gestion des formations (catalogue dynamique)
+  var CRS_KEY = '';
+  function openCourseForm(c) {
+    CRS_KEY = c ? c.key : '';
+    $('crsFormTitle').textContent = c ? 'Modifier la formation : ' + c.short_title : 'Nouvelle formation';
+    $('crsTitle').value = c ? c.title : '';
+    $('crsShort').value = c ? c.short_title : '';
+    $('crsPrice').value = c ? c.price : 25000;
+    $('crsStatus').value = c ? c.status : 'published';
+    $('crsLevel').value = c ? c.level : 'Tous niveaux';
+    $('crsCat').value = c ? c.category : 'debutant';
+    $('crsOrdre').value = c ? c.ordre : ((state.courses ? state.courses.length + 1 : 10) * 10);
+    $('crsMeta').value = c ? c.meta : '';
+    $('crsDescr').value = c ? c.description : '';
+    $('crsPoints').value = c && c.key_points ? c.key_points.join('\n') : '';
+    $('crsPayLink').value = c ? c.payment_link : '';
+    $('crsPageUrl').value = c ? c.page_url : '';
+    $('crsImgUrl').value = c ? c.image_url : '';
+    $('crsImgBtn').hidden = !c;
+    var prev = $('crsImgPrev'); prev.textContent = '';
+    if (c && (c.image_preview || c.image_url)) {
+      var im = document.createElement('img');
+      im.src = c.image_preview || c.image_url;
+      im.alt = c.title;
+      im.style.cssText = 'max-width:220px;max-height:130px;border-radius:8px;border:1px solid var(--line);object-fit:cover;';
+      prev.appendChild(im);
+    }
+    $('crsMsg').className = ''; $('crsMsg').textContent = '';
+    $('crsForm').hidden = false;
+    $('crsForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function renderCourses() {
+    var box = $('crsList'); if (!box) return;
+    box.textContent = '';
+    var list = state.courses || [];
+    if (!list.length) { box.appendChild(el('p', '', 'Aucune formation enregistrée.')); return; }
+    var wrap = el('div', 'acts');
+    list.forEach(function (c) {
+      var pub = c.status === 'published';
+      var r = actRow(
+        c.title + ' (' + (pub ? 'Publiée' : 'Brouillon') + ')',
+        Number(c.price || 0).toLocaleString('fr-FR') + ' FCFA · ' + (c.lessons_count || 0) + ' leçon(s) · ' + (c.level || '') + ' · ' + (c.payment_link ? 'Lien DigitalPaye fixe' : 'Paiement automatique DigitalPaye')
+      );
+      if (!pub) r.row.classList.add('fin');
+      var bEdit = el('button', 'b sec', 'Modifier'); bEdit.type = 'button';
+      bEdit.addEventListener('click', function () { openCourseForm(c); });
+      var bLec = el('button', 'b sec fic', 'Leçons'); bLec.type = 'button';
+      bLec.addEventListener('click', function () {
+        if (CED && dirty() && !confirm('Vous avez des changements non enregistrés sur les leçons actuelles. Les abandonner ?')) return;
+        $('cMod').value = c.key;
+        renderContent();
+        $('cMod').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      var bTog = el('button', 'b sec', pub ? 'Passer en brouillon' : 'Publier'); bTog.type = 'button';
+      bTog.addEventListener('click', async function () {
+        bTog.disabled = true;
+        try {
+          await call('/admin/course-save', 'POST', Object.assign({}, c, { status: pub ? 'draft' : 'published' }));
+          await load();
+        } catch (e) { alert(e.message); bTog.disabled = false; }
+      });
+      r.ctl.appendChild(bEdit); r.ctl.appendChild(bLec); r.ctl.appendChild(bTog);
+      if (!c.is_builtin) {
+        var bDel = el('button', 'b sec red', 'Supprimer'); bDel.type = 'button';
+        bDel.addEventListener('click', async function () {
+          if (!confirm('Supprimer la formation « ' + c.title + ' » ?\n\nCette action est irréversible.')) return;
+          bDel.disabled = true;
+          try { await call('/admin/course-delete', 'POST', { key: c.key }); if (CRS_KEY === c.key) $('crsForm').hidden = true; await load(); }
+          catch (e) { alert(e.message); bDel.disabled = false; }
+        });
+        r.ctl.appendChild(bDel);
+      }
+      wrap.appendChild(r.row);
+    });
+    box.appendChild(wrap);
+  }
+  $('crsNew').addEventListener('click', function () { openCourseForm(null); });
+  $('crsCancel').addEventListener('click', function () { $('crsForm').hidden = true; });
+  $('crsImgBtn').addEventListener('click', function () { if (CRS_KEY) $('crsImgFile').click(); });
+  $('crsImgFile').addEventListener('change', async function () {
+    var file = $('crsImgFile').files[0]; if (!file || !CRS_KEY) return;
+    if (file.size > 2 * 1024 * 1024) { alert('Image trop volumineuse (2 Mo maximum).'); $('crsImgFile').value = ''; return; }
+    var msg = $('crsMsg'); msg.className = ''; msg.textContent = 'Envoi de l\'image...';
+    try {
+      var h = { 'X-Admin-Password': pw, 'Content-Type': file.type || 'image/jpeg' };
+      var res = await fetch(API_URL + '/admin/course-image?key=' + encodeURIComponent(CRS_KEY), { method: 'PUT', headers: h, body: file });
+      var j = await res.json().catch(function () { return {}; });
+      if (!res.ok) throw new Error(j.error || 'Erreur envoi image');
+      $('crsImgUrl').value = j.image_url;
+      await load();
+      var upd = (state.courses || []).filter(function (x) { return x.key === CRS_KEY; })[0];
+      if (upd) openCourseForm(upd);
+      $('crsMsg').className = 'ok'; $('crsMsg').textContent = 'Image mise à jour.';
+    } catch (e) { msg.className = 'err'; msg.textContent = e.message; }
+    $('crsImgFile').value = '';
+  });
+  $('crsSave').addEventListener('click', async function () {
+    var msg = $('crsMsg'); msg.className = ''; msg.textContent = '';
+    var btn = $('crsSave'); btn.disabled = true; btn.textContent = 'Enregistrement...';
+    try {
+      var r = await call('/admin/course-save', 'POST', {
+        key: CRS_KEY,
+        title: $('crsTitle').value,
+        short_title: $('crsShort').value,
+        price: $('crsPrice').value,
+        status: $('crsStatus').value,
+        level: $('crsLevel').value,
+        category: $('crsCat').value,
+        ordre: $('crsOrdre').value,
+        meta: $('crsMeta').value,
+        description: $('crsDescr').value,
+        key_points: $('crsPoints').value,
+        payment_link: $('crsPayLink').value,
+        page_url: $('crsPageUrl').value,
+        image_url: $('crsImgUrl').value
+      });
+      await load();
+      $('crsForm').hidden = true;
+      if (r.key) { $('cMod').value = r.key; renderContent(); }
+    } catch (e) { msg.className = 'err'; msg.textContent = e.message; }
+    btn.disabled = false; btn.textContent = 'Enregistrer la formation';
+  });
+
+  // ----- Gestion des packs (offres groupées)
+  var PK_KEY = '';
+  function openPackForm(pk) {
+    PK_KEY = pk ? pk.key : '';
+    $('pkFormTitle').textContent = pk ? 'Modifier le pack : ' + pk.title : 'Nouveau pack';
+    $('pkTitle').value = pk ? pk.title : '';
+    $('pkBadge').value = pk ? (pk.badge || '') : '';
+    $('pkPrice').value = pk ? pk.price : 40000;
+    $('pkOldPrice').value = pk ? (pk.old_price || 0) : 50000;
+    $('pkStatus').value = pk ? pk.status : 'published';
+    $('pkOrdre').value = pk ? pk.ordre : ((state.packs ? state.packs.length + 1 : 4) * 10);
+    $('pkDescr').value = pk ? (pk.description || '') : '';
+    $('pkPayLink').value = pk ? (pk.payment_link || '') : '';
+    var box = $('pkMods'); box.textContent = '';
+    var selected = pk ? (pk.modules || []) : [];
+    (state.courses || []).forEach(function (c) {
+      var lb = document.createElement('label');
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = c.key; cb.checked = selected.indexOf(c.key) >= 0;
+      lb.appendChild(cb); lb.appendChild(document.createTextNode(' ' + c.short_title + ' (' + Number(c.price || 0).toLocaleString('fr-FR') + ' F)'));
+      box.appendChild(lb);
+    });
+    $('pkMsg').className = ''; $('pkMsg').textContent = '';
+    $('pkForm').hidden = false;
+    $('pkForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function renderPacks() {
+    var box = $('pkList'); if (!box) return;
+    box.textContent = '';
+    var list = state.packs || [];
+    if (!list.length) { box.appendChild(el('p', '', 'Aucun pack enregistré.')); return; }
+    var wrap = el('div', 'acts');
+    list.forEach(function (pk) {
+      var pub = pk.status === 'published';
+      var modsTxt = (pk.modules || []).map(function (k) { return LABELS[k] || k; }).join(', ');
+      var r = actRow(
+        pk.title + ' (' + (pub ? 'Publié' : 'Brouillon') + ')',
+        Number(pk.price || 0).toLocaleString('fr-FR') + ' FCFA' + (pk.old_price ? ' (au lieu de ' + Number(pk.old_price).toLocaleString('fr-FR') + ' FCFA)' : '') + ' · Modules : ' + modsTxt
+      );
+      if (!pub) r.row.classList.add('fin');
+      var bEdit = el('button', 'b sec', 'Modifier'); bEdit.type = 'button';
+      bEdit.addEventListener('click', function () { openPackForm(pk); });
+      var bTog = el('button', 'b sec', pub ? 'Passer en brouillon' : 'Publier'); bTog.type = 'button';
+      bTog.addEventListener('click', async function () {
+        bTog.disabled = true;
+        try { await call('/admin/pack-save', 'POST', Object.assign({}, pk, { status: pub ? 'draft' : 'published' })); await load(); }
+        catch (e) { alert(e.message); bTog.disabled = false; }
+      });
+      r.ctl.appendChild(bEdit); r.ctl.appendChild(bTog);
+      if (!pk.is_builtin) {
+        var bDel = el('button', 'b sec red', 'Supprimer'); bDel.type = 'button';
+        bDel.addEventListener('click', async function () {
+          if (!confirm('Supprimer le pack « ' + pk.title + ' » ?')) return;
+          bDel.disabled = true;
+          try { await call('/admin/pack-delete', 'POST', { key: pk.key }); if (PK_KEY === pk.key) $('pkForm').hidden = true; await load(); }
+          catch (e) { alert(e.message); bDel.disabled = false; }
+        });
+        r.ctl.appendChild(bDel);
+      }
+      wrap.appendChild(r.row);
+    });
+    box.appendChild(wrap);
+  }
+  $('pkNew').addEventListener('click', function () { openPackForm(null); });
+  $('pkCancel').addEventListener('click', function () { $('pkForm').hidden = true; });
+  $('pkSave').addEventListener('click', async function () {
+    var msg = $('pkMsg'); msg.className = ''; msg.textContent = '';
+    var mods = Array.prototype.map.call($('pkMods').querySelectorAll('input:checked'), function (c) { return c.value; });
+    var btn = $('pkSave'); btn.disabled = true; btn.textContent = 'Enregistrement...';
+    try {
+      await call('/admin/pack-save', 'POST', {
+        key: PK_KEY,
+        title: $('pkTitle').value,
+        badge: $('pkBadge').value,
+        price: $('pkPrice').value,
+        old_price: $('pkOldPrice').value,
+        status: $('pkStatus').value,
+        ordre: $('pkOrdre').value,
+        description: $('pkDescr').value,
+        modules: mods,
+        payment_link: $('pkPayLink').value
+      });
+      await load();
+      $('pkForm').hidden = true;
+    } catch (e) { msg.className = 'err'; msg.textContent = e.message; }
+    btn.disabled = false; btn.textContent = 'Enregistrer le pack';
+  });
 
   // ----- Contenu des formations
   var CED = null; // copie de travail de la formation affichée (non enregistrée)
@@ -733,7 +1046,7 @@ window.preparerPdf = async function (PDFLib, src) {
       // Fichiers joints à la leçon (gérés tout de suite, sans attendre « Enregistrer »)
       var fz = el('div', 'clf');
       (v.files || []).forEach(function (f) {
-        var line = el('span'); line.appendChild(el('span', '', (f.r2 ? '📦 ' : '📎 ') + f.title + (f.r2 ? ' (gros fichier, ' + fsize(f.size) + ')' : f.has ? '' : ' (envoi en attente)')));
+        var line = el('span'); line.appendChild(el('span', '', (f.r2 ? ' ' : ' ') + f.title + (f.r2 ? ' (gros fichier, ' + fsize(f.size) + ')' : f.has ? '' : ' (envoi en attente)')));
         var x = el('button', '', 'Retirer'); x.type = 'button';
         x.addEventListener('click', async function () {
           if (!confirm('Retirer le fichier « ' + f.title + ' » de cette leçon ?\n\n' + (f.r2 ? 'Les apprenants ne pourront plus le télécharger. Le fichier reste dans le stockage R2 (supprimez-le dans Cloudflare si vous n\'en avez plus besoin).' : 'Il sera supprimé et les apprenants ne pourront plus le télécharger.'))) return;
@@ -742,11 +1055,11 @@ window.preparerPdf = async function (PDFLib, src) {
         line.appendChild(x); fz.appendChild(line);
       });
       if (v.k) {
-        var lab = el('label'); lab.appendChild(document.createTextNode('📎 Joindre un fichier (10 Mo max.) :'));
+        var lab = el('label'); lab.appendChild(document.createTextNode('Joindre un fichier (10 Mo max.) :'));
         var inp = el('input'); inp.type = 'file'; inp.setAttribute('aria-label', 'Joindre un fichier à la leçon ' + (i + 1)); lab.appendChild(inp); fz.appendChild(lab);
         inp.addEventListener('change', async function () {
           var file = inp.files[0]; if (!file) return;
-          if (file.size > 10 * 1024 * 1024) { alert('Fichier trop volumineux (10 Mo au maximum).\n\nPour un gros fichier, déposez-le dans le stockage R2 puis utilisez « 📦 Rattacher un gros fichier » (voir le guide).'); inp.value = ''; return; }
+          if (file.size > 10 * 1024 * 1024) { alert('Fichier trop volumineux (10 Mo au maximum).\n\nPour un gros fichier, déposez-le dans le stockage R2 puis utilisez «  Rattacher un gros fichier » (voir le guide).'); inp.value = ''; return; }
           if (dirty() && !confirm('Vous avez des changements non enregistrés : enregistrez-les d\'abord, sinon ils seront perdus. Continuer quand même ?')) { inp.value = ''; return; }
           var title = prompt('Nom du fichier tel que les apprenants le verront :', file.name.replace(/\.[^.]*$/, ''));
           if (title === null) { inp.value = ''; return; }
@@ -757,7 +1070,7 @@ window.preparerPdf = async function (PDFLib, src) {
         });
         // Gros fichier déjà déposé dans R2 : on le choisit dans la liste, il n'est pas envoyé par cette page.
         if (R2 && R2.enabled && R2.objects.length) {
-          var lab2 = el('label', 'r2l'); lab2.appendChild(document.createTextNode('📦 Rattacher un gros fichier :'));
+          var lab2 = el('label', 'r2l'); lab2.appendChild(document.createTextNode('Rattacher un gros fichier :'));
           var s2 = el('select'); s2.setAttribute('aria-label', 'Rattacher un gros fichier à la leçon ' + (i + 1));
           var o0 = el('option', '', 'Choisir un fichier déposé…'); o0.value = ''; s2.appendChild(o0);
           R2.objects.filter(function (o) { return !/\/$/.test(o.key); }).forEach(function (o) { var op = el('option', '', o.key + ' (' + fsize(o.size) + ')'); op.value = o.key; s2.appendChild(op); });
@@ -781,6 +1094,8 @@ window.preparerPdf = async function (PDFLib, src) {
     var cancel = el('button', 'b sec', 'Annuler les changements'); cancel.type = 'button';
     cancel.addEventListener('click', function () { renderContent(); });
     var reset = el('button', 'b sec red', 'Revenir au contenu d\'origine'); reset.type = 'button';
+    var crsInfo = (state.courses || []).filter(function (x) { return x.key === CED.key; })[0];
+    if (crsInfo && !crsInfo.is_builtin) reset.hidden = true;
     reset.addEventListener('click', async function () {
       if (!confirm('Revenir à la liste de leçons d\'origine pour « ' + CED.title.split(' : ')[0] + ' » ?\n\nToutes vos modifications sur cette formation (titres, ordre, leçons ajoutées ou masquées, fichiers de leçon) seront annulées.')) return;
       try { await call('/admin/content-reset', 'POST', { module: CED.key }); await reloadContent(); } catch (e) { alert(e.message); }
@@ -804,7 +1119,7 @@ window.preparerPdf = async function (PDFLib, src) {
         var r = await call('/admin/content', 'POST', { module: CED.key, videos: CED.videos.map(strip) });
         await reloadContent();
         var m2 = $('cMsg'); m2.className = 'ok';
-        m2.textContent = '✅ Changements enregistrés.' + (r.added.length ? ' N\'oubliez pas d\'ajouter la vidéo Bunny de la nouvelle leçon dans l\'onglet « Vidéos Bunny ».' : '');
+        m2.textContent = 'Changements enregistrés.' + (r.added.length ? 'N\'oubliez pas d\'ajouter la vidéo Bunny de la nouvelle leçon dans l\'onglet « Vidéos Bunny ».' : '');
       } catch (e) { msg.className = 'err'; msg.textContent = e.message; save.disabled = false; save.textContent = 'Enregistrer'; }
     });
     mark();
@@ -820,7 +1135,7 @@ window.preparerPdf = async function (PDFLib, src) {
     p.appendChild(el('b', '', 'Espace utilisé : ' + fsize(R2.total) + ' sur 10 Go gratuits')); p.appendChild(document.createTextNode(' (' + R2.objects.length + ' fichier(s), ' + (pct < 1 && pct > 0 ? '< 1' : Math.round(pct)) + ' %)'));
     box.appendChild(p);
     var bar = el('div', 'r2use' + (pct >= 80 ? ' haut' : '')), fill = el('i'); fill.style.width = pct + '%'; bar.appendChild(fill); box.appendChild(bar);
-    if (pct >= 80) box.appendChild(el('p', 'warn', '⚠️ Plus de 8 Go utilisés : supprimez des fichiers inutiles dans Cloudflare avant d\'en déposer d\'autres, pour rester gratuit.'));
+    if (pct >= 80) box.appendChild(el('p', 'warn', 'Plus de 8 Go utilisés : supprimez des fichiers inutiles dans Cloudflare avant d\'en déposer d\'autres, pour rester gratuit.'));
     if (!R2.objects.length) { box.appendChild(el('p', '', 'Aucun fichier déposé pour l\'instant.')); return; }
     var used = {};
     state.catalog.forEach(function (m) { m.videos.forEach(function (v) { (v.files || []).forEach(function (f) { if (f.r2) (used[f.r2] = used[f.r2] || []).push(m.title.split(' : ')[0] + ' · ' + v.title); }); }); });
@@ -944,7 +1259,7 @@ window.preparerPdf = async function (PDFLib, src) {
 
   // ----- Exercices pratiques à valider (03/11/2026)
   var EXV = [], EXF = 'envoye';
-  var EXS = { envoye: '⏳ À valider', valide: '✅ Validé', a_reprendre: '↩️ À reprendre' };
+  var EXS = { envoye: 'À valider', valide: 'Validé', a_reprendre: 'À reprendre' };
   function renderExv() {
     var n = EXV.filter(function (x) { return x.statut === 'envoye'; }).length;
     $('exvCount').textContent = n; $('exvCount').hidden = !n;
@@ -971,7 +1286,7 @@ window.preparerPdf = async function (PDFLib, src) {
         var msg = x.statut === 'valide' ? 'Bonjour ' + name + ', votre ' + x.exercice.toLowerCase() + ' (' + form + ') est validé. Bravo !' + (x.suivant ? ' L\'' + x.suivant.toLowerCase() + ' est maintenant ouvert dans votre espace.' : '')
           : x.statut === 'a_reprendre' ? 'Bonjour ' + name + ', votre ' + x.exercice.toLowerCase() + ' (' + form + ') est à reprendre' + (x.commentaire ? ' : ' + x.commentaire : '.') + '\n\nRenvoyez-le depuis votre espace quand c\'est corrigé.'
           : 'Bonjour ' + name + ', j\'ai bien reçu votre ' + x.exercice.toLowerCase() + ' (' + form + '). Je le regarde et je reviens vers vous.';
-        var w = el('a', 'b sec', '💬 WhatsApp'); w.href = waLink(s.phone, msg); w.target = '_blank'; w.rel = 'noopener'; ctl.appendChild(w);
+        var w = el('a', 'b sec', 'WhatsApp'); w.href = waLink(s.phone, msg); w.target = '_blank'; w.rel = 'noopener'; ctl.appendChild(w);
       }
       function go(label, statut, cls) {
         var b = el('button', 'b sec ' + cls, label); b.type = 'button';
@@ -992,7 +1307,7 @@ window.preparerPdf = async function (PDFLib, src) {
   }
 
   // ----- Parrainage (phase B)
-  var PAR_ETAT = { essai: '⏳ en essai', pret: '✅ prêt à récompenser', accorde: '🎁 récompense accordée', refuse: 'refusé', desactive: '⛔ accès du filleul désactivé', absent: 'filleul supprimé' };
+  var PAR_ETAT = { essai: 'en essai', pret: 'prêt à récompenser', accorde: 'récompense accordée', refuse: 'refusé', desactive: 'accès du filleul désactivé', absent: 'filleul supprimé' };
   function renderParrainages(d) {
     var fs = d.filleuls || [], pr = fs.filter(function (f) { return f.etat === 'pret'; }).length;
     $('parCount').textContent = pr; $('parCount').hidden = !pr;
@@ -1008,7 +1323,7 @@ window.preparerPdf = async function (PDFLib, src) {
     var wrap = el('div', 'acts'); list.appendChild(wrap);
     fs.forEach(function (f) {
       var r = actRow(f.label + ' (filleul) ← parrainé par ' + f.parrainLabel,
-        'Filleul ' + f.code + ' · ' + (LABELS[f.product] || f.product || '') + ' · code saisi le ' + fdt(f.t) + ' · Parrain ' + f.parrain + ' (code ' + f.pcode + ')' + (f.parrainActif ? '' : ' · ⚠️ accès du parrain inactif') + ' · ' + f.texte);
+        'Filleul ' + f.code + ' · ' + (LABELS[f.product] || f.product || '') + ' · code saisi le ' + fdt(f.t) + ' · Parrain ' + f.parrain + ' (code ' + f.pcode + ')' + (f.parrainActif ? '' : ' ·  accès du parrain inactif') + ' · ' + f.texte);
       r.row.firstChild.appendChild(el('span', 'lvtag' + (f.etat === 'desactive' ? ' red' : ''), PAR_ETAT[f.etat]));
       if (f.etat === 'accorde' || f.etat === 'refuse' || f.etat === 'absent') r.row.classList.add('fin');
       if (f.statut === 'attente') {
@@ -1019,7 +1334,7 @@ window.preparerPdf = async function (PDFLib, src) {
           var quoi = d.config.module && !f.dejaModule ? 'la formation « ' + modTitle(d.config.module) + ' » offerte' : d.config.mois + ' mois d\'assistance en plus' + (d.config.module ? ' (il a déjà « ' + modTitle(d.config.module) + ' »)' : '');
           if (!confirm('Accorder la récompense à ' + f.parrainLabel + ' ?\n\nRécompense : ' + quoi + '\nPour le filleul : ' + f.label + '\n\nVérifiez d\'abord que le filleul n\'a pas été remboursé. Cette action ne peut pas être annulée.')) return;
           g.disabled = true;
-          try { var j = await call('/admin/parrainage-accorder', 'POST', { code: f.code }); alert('✅ Récompense accordée : ' + j.texte + '.\nPensez à prévenir ' + f.parrainLabel + ' sur WhatsApp.'); await load(); }
+          try { var j = await call('/admin/parrainage-accorder', 'POST', { code: f.code }); alert('Récompense accordée : ' + j.texte + '.\nPensez à prévenir ' + f.parrainLabel + 'sur WhatsApp.'); await load(); }
           catch (e) { alert(e.message); g.disabled = false; }
         });
         r.ctl.appendChild(g);
@@ -1039,7 +1354,7 @@ window.preparerPdf = async function (PDFLib, src) {
     var m = $('parMod').value, mo = +$('parMois').value;
     if (!confirm('Enregistrer la récompense ?\n\nFormation offerte : ' + (m ? modTitle(m) : 'aucune') + '\nMois d\'assistance : ' + mo + '\n\nElle s\'appliquera aux prochaines récompenses accordées.')) return;
     var b = $('parSave'); b.disabled = true;
-    try { var j = await call('/admin/parrainage-config', 'POST', { module: m, mois: mo }); await load(); msg.className = 'ok'; msg.textContent = '✅ Enregistré : ' + j.texte + '.'; }
+    try { var j = await call('/admin/parrainage-config', 'POST', { module: m, mois: mo }); await load(); msg.className = 'ok'; msg.textContent = 'Enregistré : ' + j.texte + '.'; }
     catch (e) { msg.className = 'err'; msg.textContent = e.message; }
     finally { b.disabled = false; }
   });
@@ -1078,7 +1393,7 @@ window.preparerPdf = async function (PDFLib, src) {
   async function saveFaq(liste, quoi) {
     var msg = $('faqMsg'); msg.textContent = ''; msg.className = '';
     var b = $('faqSave'); b.disabled = true;
-    try { var j = await call('/admin/faq', 'POST', { faq: liste }); AIDE_EDIT = false; AIDE.faq = j.faq; renderAide(); msg.className = 'ok'; msg.textContent = '✅ ' + quoi + ' : ' + j.faq.length + ' question(s) visibles par les apprenants.'; }
+    try { var j = await call('/admin/faq', 'POST', { faq: liste }); AIDE_EDIT = false; AIDE.faq = j.faq; renderAide(); msg.className = 'ok'; msg.textContent = ' ' + quoi + ' : ' + j.faq.length + 'question(s) visibles par les apprenants.'; }
     catch (e) { msg.className = 'err'; msg.textContent = e.message; }
     finally { b.disabled = false; }
   }
@@ -1086,12 +1401,12 @@ window.preparerPdf = async function (PDFLib, src) {
     var vide = FQ.filter(function (x) { return !x.q.trim() || !x.r.trim(); }).length;
     if (vide) { $('faqMsg').className = 'err'; $('faqMsg').textContent = vide + ' question(s) sans texte ou sans réponse : complétez-les ou supprimez-les.'; return; }
     var avant = AIDE ? AIDE.faq.length : 0, moins = avant - FQ.length;
-    if (!confirm('Enregistrer l\'aide (' + FQ.length + ' question(s)) ?' + (moins > 0 ? '\n\n⚠️ ' + moins + ' question(s) seront retirées pour les apprenants.' : '') + '\n\nLes apprenants verront tout de suite la nouvelle version.')) return;
+    if (!confirm('Enregistrer l\'aide (' + FQ.length + 'question(s)) ?' + (moins > 0 ? '\n\n ' + moins + 'question(s) seront retirées pour les apprenants.' : '') + '\n\nLes apprenants verront tout de suite la nouvelle version.')) return;
     saveFaq(FQ, 'Aide enregistrée');
   });
   $('faqReset').addEventListener('click', function () {
     if (!AIDE) return;
-    if (!confirm('Remplacer toute l\'aide par le contenu de départ (' + AIDE.defaut.faq.length + ' questions) ?\n\n⚠️ Vos questions ajoutées ou modifiées seront perdues.')) return;
+    if (!confirm('Remplacer toute l\'aide par le contenu de départ (' + AIDE.defaut.faq.length + 'questions) ?\n\n Vos questions ajoutées ou modifiées seront perdues.')) return;
     saveFaq(AIDE.defaut.faq, 'Contenu de départ remis');
   });
   function renderApres() {
@@ -1131,7 +1446,7 @@ window.preparerPdf = async function (PDFLib, src) {
     });
     if (!confirm('Enregistrer les recommandations ?\n\n' + (txt.length ? 'Offre(s) spéciale(s) : ' + txt.join(', ') : 'Aucune réduction (prix normaux du site).') + '\n\nLes apprenants verront le changement à leur prochaine connexion.')) return;
     var b = $('apSave'); b.disabled = true;
-    try { var j = await call('/admin/apres', 'POST', { regles: regles, offres: offres }); AIDE.apres = j.apres; renderApres(); msg.className = 'ok'; msg.textContent = '✅ Recommandations enregistrées.'; }
+    try { var j = await call('/admin/apres', 'POST', { regles: regles, offres: offres }); AIDE.apres = j.apres; renderApres(); msg.className = 'ok'; msg.textContent = 'Recommandations enregistrées.'; }
     catch (e) { msg.className = 'err'; msg.textContent = e.message; }
     finally { b.disabled = false; }
   });
@@ -1175,7 +1490,7 @@ window.preparerPdf = async function (PDFLib, src) {
     var withStats = QZ.filter(function (q) { return q.stats.n; }).sort(function (a, b) { return a.stats.avg - b.stats.avg; });
     if (!withStats.length) by.appendChild(el('p', '', 'Aucun apprenant n\'a encore validé de quiz.')).style.cssText = 'color:var(--dim);font-size:14px;';
     else by.appendChild(table(['Formation', 'Leçon', 'Réponses', 'Moyenne'], withStats.map(function (q) {
-      var l = lessonOf(q.k); return [l.mod, l.title, String(q.stats.n), q.stats.avg + ' %' + (q.stats.avg < 50 ? ' ⚠️' : '')];
+      var l = lessonOf(q.k); return [l.mod, l.title, String(q.stats.n), q.stats.avg + ' %' + (q.stats.avg < 50 ? ' ' : '')];
     })));
     var last = $('qLast'); last.textContent = '';
     if (!QR.length) last.appendChild(el('p', '', 'Les réponses des apprenants apparaîtront ici.')).style.cssText = 'color:var(--dim);font-size:14px;';
@@ -1329,7 +1644,7 @@ window.preparerPdf = async function (PDFLib, src) {
     if (!text) { msg.className = 'err'; msg.textContent = 'Écrivez d\'abord le texte de l\'annonce.'; return; }
     if (!confirm('Publier cette annonce ?\n\nPour : ' + m.options[m.selectedIndex].text + '\nDurée : ' + d.options[d.selectedIndex].text + '\n\n« ' + text.slice(0, 160) + ' »')) return;
     var btn = $('aPub'); btn.disabled = true; btn.textContent = 'Publication...';
-    try { await call('/admin/annonce', 'POST', { text: text, module: m.value, days: +d.value }); $('aText').value = ''; $('aPrevT').textContent = '…'; await load(); msg.className = 'ok'; msg.textContent = '✅ Annonce publiée : elle apparaît à la prochaine ouverture du tableau de bord des apprenants.'; }
+    try { await call('/admin/annonce', 'POST', { text: text, module: m.value, days: +d.value }); $('aText').value = ''; $('aPrevT').textContent = '…'; await load(); msg.className = 'ok'; msg.textContent = 'Annonce publiée : elle apparaît à la prochaine ouverture du tableau de bord des apprenants.'; }
     catch (e) { msg.className = 'err'; msg.textContent = e.message; }
     finally { btn.disabled = false; btn.textContent = 'Publier l\'annonce'; }
   });
@@ -1364,7 +1679,7 @@ window.preparerPdf = async function (PDFLib, src) {
     var wrap = el('div', 'acts'); list.appendChild(wrap);
     LV.forEach(function (l) {
       var fin = l.t + l.dur * 60000 < now, ann = l.statut === 'annule';
-      var r = actRow(l.sujet, fdh(l.t) + ' · ' + l.dur + ' min · ' + (l.modules ? l.modules.split(',').map(modTitle).join(', ') : 'tous les apprenants') + (ann || fin ? '' : l.meet ? ' · lien Teams prêt' : ' · ⚠️ lien Teams à ajouter'));
+      var r = actRow(l.sujet, fdh(l.t) + ' · ' + l.dur + 'min · ' + (l.modules ? l.modules.split(',').map(modTitle).join(', ') : 'tous les apprenants') + (ann || fin ? '' : l.meet ? ' · lien Teams prêt' : ' ·  lien Teams à ajouter'));
       r.row.firstChild.appendChild(el('span', 'lvtag' + (ann ? ' red' : ''), ann ? 'Annulé' : fin ? (l.replay ? 'Replay en ligne' : 'Terminé') : 'Prévu'));
       if (fin || ann) r.row.classList.add('fin');
       var bm = el('button', 'b sec', 'Modifier'); bm.type = 'button';
@@ -1397,7 +1712,7 @@ window.preparerPdf = async function (PDFLib, src) {
     var p = dt.split('-'), q = hr.split(':'), t = Date.UTC(+p[0], +p[1] - 1, +p[2], +q[0], +q[1]);
     if (!confirm((LVEDIT ? 'Enregistrer les modifications de ce live ?' : 'Programmer ce live ?') + '\n\n« ' + sujet + ' »\n' + fdh(t) + ' (heure d\'Abidjan)\nPour : ' + (mods.length ? mods.map(modTitle).join(', ') : 'tous les apprenants') + '\nLien Teams : ' + ($('lvMeet').value.trim() || 'à ajouter plus tard'))) return;
     var btn = $('lvSave'); btn.disabled = true;
-    try { await call('/admin/live', 'POST', { id: LVEDIT, sujet: sujet, t: t, dur: +$('lvDur').value, meet: $('lvMeet').value.trim(), modules: mods }); var edit = LVEDIT; lvForm(null); await load(); msg.className = 'ok'; msg.textContent = edit ? '✅ Live modifié.' : '✅ Live programmé : les apprenants concernés le verront à leur prochaine connexion.'; }
+    try { await call('/admin/live', 'POST', { id: LVEDIT, sujet: sujet, t: t, dur: +$('lvDur').value, meet: $('lvMeet').value.trim(), modules: mods }); var edit = LVEDIT; lvForm(null); await load(); msg.className = 'ok'; msg.textContent = edit ? 'Live modifié.' : 'Live programmé : les apprenants concernés le verront à leur prochaine connexion.'; }
     catch (e) { msg.className = 'err'; msg.textContent = e.message; }
     finally { btn.disabled = false; }
   });
@@ -1405,7 +1720,7 @@ window.preparerPdf = async function (PDFLib, src) {
     var msg = $('cmMsg'), v = $('cmLien').value.trim(); msg.textContent = ''; msg.className = '';
     if (!confirm(v ? 'Enregistrer ce lien ?\n\n' + v + '\n\nL\'entrée « Communauté » apparaîtra chez tous les apprenants connectés.' : 'Retirer le lien ?\n\nL\'entrée « Communauté » disparaîtra de l\'espace des apprenants.')) return;
     var btn = $('cmSave'); btn.disabled = true;
-    try { await call('/admin/communaute', 'POST', { lien: v }); await load(); msg.className = 'ok'; msg.textContent = v ? '✅ Lien enregistré.' : '✅ Lien retiré.'; }
+    try { await call('/admin/communaute', 'POST', { lien: v }); await load(); msg.className = 'ok'; msg.textContent = v ? 'Lien enregistré.' : 'Lien retiré.'; }
     catch (e) { msg.className = 'err'; msg.textContent = e.message; }
     finally { btn.disabled = false; }
   });
@@ -1464,7 +1779,7 @@ window.preparerPdf = async function (PDFLib, src) {
         r.appendChild(who); r.appendChild(relButtons(s.code, kind, c)); list.appendChild(r);
       });
     });
-    if (!n) list.appendChild(el('p', '', '✅ Personne à relancer aujourd\'hui.'));
+    if (!n) list.appendChild(el('p', '', 'Personne à relancer aujourd\'hui.'));
     // Suivi de l'essai
     var tl = $('trialList'); tl.textContent = '';
     var now = Date.now(), trial = state.students.filter(function (s) { return !s.test && s.active && s.finEssai > now; })
@@ -1483,7 +1798,7 @@ window.preparerPdf = async function (PDFLib, src) {
     // Bandeau du tableau de bord
     var todo = $('todo'); todo.textContent = ''; todo.hidden = !n;
     if (n) {
-      todo.appendChild(el('span', '', '📣 ' + due.length + ' apprenant(s) à relancer aujourd\'hui'));
+      todo.appendChild(el('span', '', due.length + ' apprenant(s) à relancer aujourd\'hui'));
       var go = el('button', 'b sec fic', 'Voir les relances'); go.type = 'button';
       go.addEventListener('click', function () { document.querySelector('[data-t=rel]').click(); });
       todo.appendChild(go);
@@ -1493,8 +1808,17 @@ window.preparerPdf = async function (PDFLib, src) {
   // ----- Paiements reçus (DigitalPaye)
   var PAY = null, PAYMSG = {};
   function fdu(ms) { return new Date(ms).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); }
-  // Message envoyé au client avec son code (texte validé par l'administrateur).
+  // Message envoyé au client avec son code (personnalisable dans l'onglet Paiements).
   function payMessage(prenom, product, code, debloque) {
+    var tpl = (PAY && PAY.waModele) || '';
+    if (tpl) {
+      return tpl
+        .replace(/\{prenom\}/g, prenom || '')
+        .replace(/\{formation\}/g, LABELS[product] || product)
+        .replace(/\{code\}/g, code)
+        .replace(/\{lien\}/g, ESPACE_URL)
+        .replace(/\{deblocage\}/g, fdu(debloque));
+    }
     return 'Bonjour' + (prenom ? ' ' + prenom : '') + ', merci pour votre achat de la formation ' + (LABELS[product] || product) + '.\n' +
       'Voici votre code d\'accès personnel : ' + code + '\n' +
       'Connectez-vous ici : ' + ESPACE_URL + '\n' +
@@ -1502,6 +1826,63 @@ window.preparerPdf = async function (PDFLib, src) {
       'Ce code est strictement personnel, merci de ne pas le partager.\n' +
       'Bonne formation !';
   }
+  function payMonthKey(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0');
+  }
+  function payFiltered() {
+    if (!PAY || !PAY.paiements) return [];
+    var st = ($('payFiltStatut') && $('payFiltStatut').value) || 'all';
+    var mo = ($('payFiltMois') && $('payFiltMois').value) || 'all';
+    return PAY.paiements.filter(function (p) {
+      if (st !== 'all' && p.statut !== st) return false;
+      if (mo !== 'all' && payMonthKey(p.t) !== mo) return false;
+      return true;
+    });
+  }
+  if ($('payFiltStatut')) $('payFiltStatut').addEventListener('change', renderPaiements);
+  if ($('payFiltMois')) $('payFiltMois').addEventListener('change', renderPaiements);
+  if ($('payExport')) $('payExport').addEventListener('click', function () {
+    var rows = payFiltered();
+    if (!rows.length) { alert('Aucun paiement à exporter pour ce filtre.'); return; }
+    function csvCell(v) {
+      var s = String(v == null ? '' : v);
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    var lines = [['Date', 'Référence', 'Client', 'WhatsApp', 'Formation', 'Montant (FCFA)', 'Statut', 'Code'].map(csvCell).join(';')];
+    rows.forEach(function (p) {
+      lines.push([
+        new Date(p.t).toLocaleString('fr-FR'),
+        p.ref,
+        (p.prenom + ' ' + p.nom).trim(),
+        p.phone ? '+' + p.phone : '',
+        LABELS[p.product] || p.product || '',
+        p.montant || 0,
+        PST[p.statut] || p.statut,
+        p.code || ''
+      ].map(csvCell).join(';'));
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'paiements-geoexpert-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  });
+  if ($('waModeleSave')) $('waModeleSave').addEventListener('click', async function () {
+    var msg = $('waModeleMsg'); msg.className = ''; msg.textContent = '';
+    try {
+      var j = await call('/admin/wa-modele', 'POST', { text: $('waModeleText').value });
+      if (PAY) PAY.waModele = j.waModele;
+      msg.className = 'ok'; msg.textContent = 'Modèle enregistré.';
+    } catch (e) { msg.className = 'err'; msg.textContent = e.message; }
+  });
+  if ($('waModeleReset')) $('waModeleReset').addEventListener('click', async function () {
+    if (!confirm('Revenir au message WhatsApp par défaut ?')) return;
+    $('waModeleText').value = '';
+    $('waModeleSave').click();
+  });
   var PST = { a_envoyer: 'Code à envoyer', envoye: 'Code envoyé', a_verifier: 'À vérifier', ignore: 'Ignoré' };
   function payBox(row, msg, phone) {
     row.appendChild(el('div', 'box', msg));
@@ -1533,17 +1914,28 @@ window.preparerPdf = async function (PDFLib, src) {
   function renderPaiements() {
     var list = $('payList'), todo = $('payTodo'); list.textContent = ''; todo.textContent = '';
     if (!PAY) { list.appendChild(el('p', '', 'Paiements indisponibles pour le moment.')); todo.hidden = true; $('payCount').hidden = true; return; }
+    if ($('waModeleText') && document.activeElement !== $('waModeleText')) $('waModeleText').value = PAY.waModele || '';
+    if ($('payFiltMois')) {
+      var selM = $('payFiltMois'), curM = selM.value;
+      var months = [];
+      PAY.paiements.forEach(function (p) { var mk = payMonthKey(p.t); if (months.indexOf(mk) < 0) months.push(mk); });
+      selM.textContent = '';
+      var optAll = el('option', '', 'Tous les mois'); optAll.value = 'all'; selM.appendChild(optAll);
+      months.forEach(function (mk) { var o = el('option', '', mk); o.value = mk; selM.appendChild(o); });
+      if (months.indexOf(curM) >= 0) selM.value = curM;
+    }
     var n = PAY.aEnvoyer + PAY.aVerifier;
     $('payCount').textContent = n; $('payCount').hidden = !n;
     // Compteur du tableau de bord
     todo.hidden = !n;
     if (n) {
-      todo.appendChild(el('span', '', '💳 ' + PAY.aEnvoyer + ' code(s) à envoyer' + (PAY.aVerifier ? ' · ' + PAY.aVerifier + ' paiement(s) à vérifier' : '')));
+      todo.appendChild(el('span', '', PAY.aEnvoyer + ' code(s) à envoyer' + (PAY.aVerifier ? ' · ' + PAY.aVerifier + ' paiement(s) à vérifier' : '')));
       var go = el('button', 'b sec fic', 'Voir les paiements'); go.type = 'button';
       go.addEventListener('click', function () { document.querySelector('[data-t=pay]').click(); });
       todo.appendChild(go);
     }
-    PAY.paiements.forEach(function (p) {
+    var rows = payFiltered();
+    rows.forEach(function (p) {
       var r = el('div', 'rrow prow'), who = el('div'), name = (p.prenom + ' ' + p.nom).trim();
       who.appendChild(el('b', '', name || 'Client à compléter'));
       who.appendChild(el('small', '', new Date(p.t).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) + ' · ' + Number(p.montant).toLocaleString('fr-FR') + ' FCFA · ' +
@@ -1603,7 +1995,7 @@ window.preparerPdf = async function (PDFLib, src) {
       if (p.code && PAYMSG[p.ref]) payBox(r, payMessage(p.prenom || name, p.product, p.code, p.debloque || Date.now()), p.phone);
       list.appendChild(r);
     });
-    if (!PAY.paiements.length) list.appendChild(el('p', '', 'Aucun paiement reçu pour le moment. Ils apparaîtront ici dès que DigitalPaye les enverra.'));
+    if (!rows.length) list.appendChild(el('p', '', PAY.paiements.length ? 'Aucun paiement pour ce filtre.' : 'Aucun paiement reçu pour le moment. Ils apparaîtront ici dès que DigitalPaye les enverra.'));
   }
 
   function renderDash() {
@@ -1631,6 +2023,29 @@ window.preparerPdf = async function (PDFLib, src) {
       mods.appendChild(r);
     });
     if (!s.modules.length) mods.appendChild(el('p', '', 'Aucun apprenant inscrit pour le moment.'));
+    var finK = $('finKpis'), finM = $('finMods');
+    if (finK && finM) {
+      var fin = state.finance || { total: 0, mois: 0, semaine: 0, ventesTotal: 0, ventesMois: 0, parFormation: [] };
+      finK.textContent = ''; finM.textContent = '';
+      [
+        [Number(fin.mois || 0).toLocaleString('fr-FR') + ' F', 'CA ce mois-ci', fin.ventesMois + ' vente(s) ce mois-ci.'],
+        [Number(fin.semaine || 0).toLocaleString('fr-FR') + ' F', 'CA ces 7 derniers jours', 'Recettes récentes DigitalPaye.'],
+        [Number(fin.total || 0).toLocaleString('fr-FR') + ' F', 'CA total enregistré', fin.ventesTotal + ' vente(s) au total.'],
+      ].forEach(function (k) {
+        var d = el('div', 'kpi');
+        d.appendChild(el('b', '', String(k[0]))); d.appendChild(el('span', '', k[1])); d.appendChild(el('small', '', k[2]));
+        finK.appendChild(d);
+      });
+      var fMax = Math.max.apply(null, [1].concat((fin.parFormation || []).map(function (x) { return x.total; })));
+      (fin.parFormation || []).forEach(function (x) {
+        var r = el('div', 'mrow');
+        r.appendChild(el('span', '', x.nom));
+        r.appendChild(el('em', '', x.ventes + ' vente(s) · ' + Number(x.total || 0).toLocaleString('fr-FR') + ' FCFA'));
+        var bar = el('div', 'mbar'), i = el('i'); i.style.width = Math.round(x.total * 100 / fMax) + '%'; bar.appendChild(i); r.appendChild(bar);
+        finM.appendChild(r);
+      });
+      if (!(fin.parFormation || []).length) finM.appendChild(el('p', '', 'Aucun paiement enregistré pour le moment.'));
+    }
     var hors = [];
     if (s.desactives) hors.push(s.desactives + ' code(s) désactivé(s) ou remplacé(s)');
     if (s.expires) hors.push(s.expires + ' accès expiré(s)' + (s.apurger ? ', dont ' + s.apurger + ' depuis plus de 12 mois (données à supprimer, voir « Apprenants »)' : ''));
@@ -1762,15 +2177,15 @@ window.preparerPdf = async function (PDFLib, src) {
       var line = el('div'); line.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0;width:100%;';
       line.appendChild(el('b', '', m.title.split(' : ')[0] + ' :'));
       if (unlSet[m.key]) {
-        line.appendChild(el('span', '', '🔓 tout le cours est ouvert (' + fdt(unlSet[m.key].t) + ')'));
+        line.appendChild(el('span', '', 'tout le cours est ouvert (' + fdt(unlSet[m.key].t) + ')'));
         var bo = el('button', 'b sec', 'Rétablir le verrou'); bo.type = 'button';
         bo.addEventListener('click', function () { ficheAction(bo, 'Rétablir le verrou de progression de « ' + m.title + ' » pour ' + f.label + ' ?', '/admin/deblocage', { code: f.code, k: m.key, on: false }); });
         line.appendChild(bo);
       } else {
         var sel2 = el('select'); sel2.setAttribute('aria-label', 'Leçon à débloquer');
-        m.lessons.forEach(function (l) { var o = el('option', '', (l.done ? '✓ ' : l.unl ? '🔓 ' : l.locked ? '🔒 ' : '') + l.title); o.value = l.k; sel2.appendChild(o); });
+        m.lessons.forEach(function (l) { var o = el('option', '', (l.done ? '[Terminée] ' : l.unl ? '[Débloquée] ' : l.locked ? '[Verrouillée] ' : '') + l.title); o.value = l.k; sel2.appendChild(o); });
         var b1 = el('button', 'b sec', 'Débloquer cette leçon'); b1.type = 'button';
-        b1.addEventListener('click', function () { ficheAction(b1, 'Débloquer « ' + sel2.options[sel2.selectedIndex].text.replace(/^[✓🔓🔒] /, '') + ' » pour ' + f.label + ' ?', '/admin/deblocage', { code: f.code, k: sel2.value }); });
+        b1.addEventListener('click', function () { ficheAction(b1, 'Débloquer « ' + sel2.options[sel2.selectedIndex].text.replace(/^\[(Terminée|Débloquée|Verrouillée)\] /, '') + ' » pour ' + f.label + ' ?', '/admin/deblocage', { code: f.code, k: sel2.value }); });
         var b2 = el('button', 'b sec', 'Débloquer tout le cours'); b2.type = 'button';
         b2.addEventListener('click', function () { ficheAction(b2, 'Débloquer TOUT le cours « ' + m.title + ' » pour ' + f.label + ' ?\n\nToutes ses leçons s\'ouvriront tout de suite.', '/admin/deblocage', { code: f.code, k: m.key }); });
         line.appendChild(sel2); line.appendChild(b1); line.appendChild(b2);
@@ -1778,7 +2193,7 @@ window.preparerPdf = async function (PDFLib, src) {
       rp.ctl.appendChild(line);
       m.lessons.filter(function (l) { return l.unl; }).forEach(function (l) {
         var ln = el('div'); ln.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 2px 14px;width:100%;font-size:13px;';
-        ln.appendChild(el('span', '', '🔓 ' + l.title + ' (' + fdt(unlSet[l.k].t) + ')'));
+        ln.appendChild(el('span', '', ' ' + l.title + ' (' + fdt(unlSet[l.k].t) + ')'));
         var br = el('button', 'b sec', 'Rétablir le verrou'); br.type = 'button';
         br.addEventListener('click', function () { ficheAction(br, 'Rétablir le verrou de « ' + l.title + ' » pour ' + f.label + ' ?', '/admin/deblocage', { code: f.code, k: l.k, on: false }); });
         ln.appendChild(br); rp.ctl.appendChild(ln);
@@ -1796,7 +2211,7 @@ window.preparerPdf = async function (PDFLib, src) {
         var nm = el('input'); nm.type = 'text'; nm.maxLength = 80; nm.value = f.label; nm.placeholder = 'Nom complet'; nm.setAttribute('aria-label', 'Nom complet sur l\'attestation');
         var bt = el('button', 'b sec fic', 'Délivrer'); bt.type = 'button';
         bt.addEventListener('click', function () {
-          ficheAction(bt, 'Valider l\'exercice final et délivrer l\'attestation ?\n\nFormation : ' + m.title + '\nNom sur l\'attestation : ' + nm.value.trim() + (n < tot ? '\n\n⚠️ Attention : seulement ' + n + ' leçon(s) sur ' + tot + ' sont terminées.' : '') + '\n\nL\'apprenant pourra la télécharger depuis son espace.', '/admin/certificat', { code: f.code, module: m.key, name: nm.value });
+          ficheAction(bt, 'Valider l\'exercice final et délivrer l\'attestation ?\n\nFormation : ' + m.title + '\nNom sur l\'attestation : ' + nm.value.trim() + (n < tot ? '\n\n Attention : seulement ' + n + 'leçon(s) sur ' + tot + 'sont terminées.' : '') + '\n\nL\'apprenant pourra la télécharger depuis son espace.', '/admin/certificat', { code: f.code, module: m.key, name: nm.value });
         });
         ra.ctl.appendChild(nm); ra.ctl.appendChild(bt);
       }
@@ -1810,7 +2225,7 @@ window.preparerPdf = async function (PDFLib, src) {
         ficheAction(b4, 'Remplacer le code de ' + f.label + ' ?\n\nL\'ancien code (' + f.code + ') ne fonctionnera plus. Un nouveau code va être créé : vous devrez l\'envoyer à l\'apprenant sur WhatsApp.', '/admin/replace', { code: f.code }, function (j) {
           return openFiche(j.code, null, function (bd) {
             var out = el('div'); out.style.marginBottom = '16px';
-            showCodeMessage(out, '✅ Nouveau code pour ' + j.label + ' : ' + j.code + '. Envoyez-le-lui maintenant.',
+            showCodeMessage(out, 'Nouveau code pour ' + j.label + ' : ' + j.code + '. Envoyez-le-lui maintenant.',
               'Bonjour ' + j.label + ', voici votre nouveau code d\'accès (l\'ancien ne fonctionne plus).\n\nVotre espace apprenant : ' + ESPACE_URL + '\nVotre code personnel : ' + j.code + '\n\nVotre progression et vos notes sont conservées. Ce code est strictement personnel : merci de ne pas le partager.');
             bd.insertBefore(out, bd.children[2]);
           });
@@ -1867,11 +2282,11 @@ window.preparerPdf = async function (PDFLib, src) {
     ].forEach(function (x) { var d = el('div'); d.appendChild(el('b', '', x[0])); d.appendChild(el('small', '', x[1])); facts.appendChild(d); });
     body.appendChild(facts);
     var chOk = (f.chartes || []).filter(function (x) { return x.version === f.charteVersion; })[0];
-    var chP = el('p', '', chOk ? '📜 Charte acceptée le ' + fdtm(chOk.t) + ', version ' + chOk.version
-      : '📜 Charte pas encore acceptée (version ' + (f.charteVersion || '?') + ')' + ((f.chartes || [])[0] ? ' · version ' + f.chartes[0].version + ' acceptée le ' + fdtm(f.chartes[0].t) : '') + ' : elle lui sera demandée à sa prochaine connexion.');
+    var chP = el('p', '', chOk ? 'Charte acceptée le ' + fdtm(chOk.t) + ', version ' + chOk.version
+      : 'Charte pas encore acceptée (version ' + (f.charteVersion || '?') + ')' + ((f.chartes || [])[0] ? ' · version ' + f.chartes[0].version + 'acceptée le ' + fdtm(f.chartes[0].t) : '') + ' : elle lui sera demandée à sa prochaine connexion.');
     chP.id = 'fCharte'; chP.style.cssText = 'font-size:13.5px;margin:10px 0 0;font-weight:600;color:' + (chOk ? '#0a7a3b' : '#b9770e') + ';';
     body.appendChild(chP);
-    if (f.networks >= 4) body.appendChild(el('p', 'warn', '⚠️ Code utilisé depuis ' + f.networks + ' connexions internet différentes : partage possible.'));
+    if (f.networks >= 4) body.appendChild(el('p', 'warn', 'Code utilisé depuis ' + f.networks + 'connexions internet différentes : partage possible.'));
     if (f.remplace) body.appendChild(el('p', '', 'Ce code remplace l\'ancien code perdu ' + f.remplace + '.')).style.cssText = 'color:var(--dim);font-size:13px;margin:10px 0 0;';
     renderContact(f, body);
     renderActions(f, body);
@@ -1888,7 +2303,7 @@ window.preparerPdf = async function (PDFLib, src) {
       m.lessons.forEach(function (l) {
         var li = el('li'); li.appendChild(el('span', '', l.done ? '✓' : ''));
         li.appendChild(el('span', '', l.title));
-        li.appendChild(el('small', '', l.done > 1 ? fdt(l.done) : l.done ? 'date inconnue' : l.unl ? '🔓 débloquée à la main' : l.locked ? '🔒 verrouillée' + (l.w ? ' · vue à ' + l.w + ' %' : '') : l.w ? 'vue à ' + l.w + ' %' : ''));
+        li.appendChild(el('small', '', l.done > 1 ? fdt(l.done) : l.done ? 'date inconnue' : l.unl ? 'débloquée à la main' : l.locked ? 'verrouillée' + (l.w ? ' · vue à ' + l.w + ' %' : '') : l.w ? 'vue à ' + l.w + ' %' : ''));
         if (l.quiz) li.appendChild(el('small', '', 'Quiz : ' + l.quiz.score + ' / ' + l.quiz.total));
         ul.appendChild(li);
       });
@@ -1900,7 +2315,7 @@ window.preparerPdf = async function (PDFLib, src) {
         m.exercises.forEach(function (x) {
           var li = el('li'); li.appendChild(el('span', '', x.done ? '✓' : ''));
           li.appendChild(el('span', '', x.title));
-          li.appendChild(el('small', '', x.done > 1 ? 'validé le ' + fdt(x.done) : x.st === 'envoye' ? '⏳ envoyé le ' + fdt(x.t) + ', à valider' : x.st === 'a_reprendre' ? '↩️ à reprendre' : ''));
+          li.appendChild(el('small', '', x.done > 1 ? 'validé le ' + fdt(x.done) : x.st === 'envoye' ? 'envoyé le ' + fdt(x.t) + ', à valider' : x.st === 'a_reprendre' ? 'à reprendre' : ''));
           ul.appendChild(li);
         });
       }
@@ -1986,7 +2401,7 @@ window.preparerPdf = async function (PDFLib, src) {
     try {
       var j = await call('/admin/create', 'POST', { label: $('nLabel').value, phone: $('nPhone').value, product: $('nProd').value, immediate: $('nNow').checked });
       $('nPhone').value = '';
-      showCodeMessage(out, '✅ Accès créé pour ' + j.label + ' : ' + j.code,
+      showCodeMessage(out, 'Accès créé pour ' + j.label + ' : ' + j.code,
         'Bonjour, votre paiement est bien reçu, merci.\n\nVotre espace apprenant : ' + ESPACE_URL + '\nVotre code personnel : ' + j.code + '\n\nCe code est strictement personnel : merci de ne pas le partager. Votre assistance dure 3 mois : écrivez-nous ici dès que vous êtes bloqué (réponse sous 48 heures ouvrables).\n\nBonne formation !');
       $('nLabel').value = '';
       await load();
@@ -2051,7 +2466,7 @@ window.preparerPdf = async function (PDFLib, src) {
       tr.appendChild(tdStatut);
       
       var act = el('td', '', s.logins + ' conn. / réseaux : ' + s.networks);
-      if (s.networks >= 4) { act.appendChild(document.createElement('br')); act.appendChild(el('span', 'warn', '⚠️ Partage suspect')); }
+      if (s.networks >= 4) { act.appendChild(document.createElement('br')); act.appendChild(el('span', 'warn', 'Partage suspect')); }
       tr.appendChild(act);
       
       var a = el('td');
@@ -2083,7 +2498,7 @@ window.preparerPdf = async function (PDFLib, src) {
     var pg = $('purge'), old = state.students.filter(function (s) { return s.purgeable; });
     pg.textContent = ''; pg.hidden = !old.length;
     if (old.length) {
-      var txt = el('div'); txt.appendChild(el('span', '', '🗑️ ' + old.length + ' apprenant(s) dont l\'accès est terminé depuis plus de 12 mois : supprimez leurs données (engagement de la politique de confidentialité).'));
+      var txt = el('div'); txt.appendChild(el('span', '', ' ' + old.length + 'apprenant(s) dont l\'accès est terminé depuis plus de 12 mois : supprimez leurs données (engagement de la politique de confidentialité).'));
       pg.appendChild(txt);
       var lst = el('span', 'relb');
       old.forEach(function (s) { var b = el('button', 'b sec', s.label); b.type = 'button'; b.addEventListener('click', function () { openFiche(s.code); }); lst.appendChild(b); });
@@ -2112,7 +2527,7 @@ window.preparerPdf = async function (PDFLib, src) {
     var btn = $('saveIds'); btn.textContent = 'Enregistrement...'; btn.disabled = true;
     try { 
       var j = await call('/admin/ids', 'PUT', { ids: ids }); 
-      m.className = 'ok'; m.textContent = '✅ ' + j.saved + ' identifiant(s) enregistré(s) avec succès.'; 
+      m.className = 'ok'; m.textContent = ' ' + j.saved + 'identifiant(s) enregistré(s) avec succès.'; 
       await load(); 
     } catch (e) { 
       m.className = 'err'; m.textContent = e.message; 
@@ -2179,7 +2594,7 @@ window.preparerPdf = async function (PDFLib, src) {
       s.appendChild(el('em', '', (r.regle === 'j8' ? '8e jour' : '1re connexion') + ' · ' + pourLabel(r.pour)));
       d.appendChild(s);
       var w = el('div'); w.style.cssText = 'padding:0 14px 14px;font-size:14px;';
-      w.appendChild(el('p', '', r.r2 ? 'Fichier en ligne : ' + fsize(r.size) + ', mis à jour le ' + fdtm(r.updated) + (r.kind === 'pdf' ? ' (nom de l\'apprenant ajouté en bas de chaque page)' : '') : '⚠️ Aucun fichier : la ressource apparaît chez les apprenants avec « Bientôt ».')).style.cssText = 'color:var(--dim);margin:0 0 6px;';
+      w.appendChild(el('p', '', r.r2 ? 'Fichier en ligne : ' + fsize(r.size) + ', mis à jour le ' + fdtm(r.updated) + (r.kind === 'pdf' ? ' (nom de l\'apprenant ajouté en bas de chaque page)' : '') : 'Aucun fichier : la ressource apparaît chez les apprenants avec « Bientôt ».')).style.cssText = 'color:var(--dim);margin:0 0 6px;';
       var g = el('div', 'a-row');
       function field(label, input) { var c = el('div'); var l = el('label', '', label); c.appendChild(l); c.appendChild(input); g.appendChild(c); return input; }
       var ti = field('Titre', el('input')); ti.type = 'text'; ti.maxLength = 120; ti.value = r.title;
@@ -2202,7 +2617,7 @@ window.preparerPdf = async function (PDFLib, src) {
         try { await call('/admin/ressource', 'POST', { id: r.id, title: ti.value, descr: de.value, regle: rg.value, pour: po.value, ordre: or.value, visible: vi.checked }); await reloadRess(); }
         catch (e) { msg.className = 'err'; msg.textContent = e.message; save.disabled = false; }
       });
-      var fl = el('label', 'b sec', r.r2 ? '⬆️ Remplacer le fichier' : '⬆️ Envoyer le fichier'); fl.style.cssText = 'margin:2px;cursor:pointer;';
+      var fl = el('label', 'b sec', r.r2 ? 'Remplacer le fichier' : 'Envoyer le fichier'); fl.style.cssText = 'margin:2px;cursor:pointer;';
       var fi = el('input'); fi.type = 'file'; fi.accept = r.kind === 'html' ? '.html,.htm' : '.pdf'; fi.hidden = true; fl.appendChild(fi);
       fi.addEventListener('change', async function () {
         if (!fi.files[0]) return;
@@ -2258,7 +2673,7 @@ window.preparerPdf = async function (PDFLib, src) {
       if (file) await sendRessFile({ id: j.id, kind: kind }, file, out);
       $('rsTitle').value = ''; $('rsDescr').value = ''; $('rsFile').value = '';
       await reloadRess();
-      out.className = 'ok'; out.textContent = '✅ Ressource ajoutée' + (file ? '' : ' (pensez à envoyer son fichier)') + '.';
+      out.className = 'ok'; out.textContent = 'Ressource ajoutée' + (file ? '' : ' (pensez à envoyer son fichier)') + '.';
     } catch (e) { out.className = 'err'; out.textContent = e.message; }
     btn.disabled = false;
   });
@@ -2266,7 +2681,7 @@ window.preparerPdf = async function (PDFLib, src) {
   // Données nécessaires d'un exercice : petit fichier (10 Mo max.) envoyé ici, ou gros fichier choisi dans R2.
   function exDataRow(x) {
     var r = el('div', 'exdr');
-    r.appendChild(el('span', '', '📁 Données nécessaires : ' + (x.d ? (x.d.r2 ? x.d.r2 + ' (' + fsize(x.d.size) + ', stockage R2)' : (x.d.name || 'fichier envoyé')) : 'aucune')));
+    r.appendChild(el('span', '', 'Données nécessaires : ' + (x.d ? (x.d.r2 ? x.d.r2 + ' (' + fsize(x.d.size) + ', stockage R2)' : (x.d.name || 'fichier envoyé')) : 'aucune')));
     function after(msg) { alert(msg); return load().then(function () { document.querySelector('[data-t=pdf]').click(); }); }
     if (x.d) {
       var del = el('button', 'b sec red', 'Retirer'); del.type = 'button';
@@ -2286,7 +2701,7 @@ window.preparerPdf = async function (PDFLib, src) {
     lab.appendChild(f); r.appendChild(lab);
     var objs = R2 && R2.enabled ? R2.objects.filter(function (o) { return !/\/$/.test(o.key); }) : [];
     if (objs.length) {
-      var l2 = el('label', 'r2l'); l2.appendChild(document.createTextNode('📦 Gros fichier R2 :'));
+      var l2 = el('label', 'r2l'); l2.appendChild(document.createTextNode('Gros fichier R2 :'));
       var s2 = el('select'); s2.setAttribute('aria-label', 'Gros fichier de données pour ' + x.title);
       var o0 = el('option', '', 'Choisir un fichier déposé…'); o0.value = ''; s2.appendChild(o0);
       objs.forEach(function (o) { var op = el('option', '', o.key + ' (' + fsize(o.size) + ')'); op.value = o.key; s2.appendChild(op); });
@@ -2302,7 +2717,7 @@ window.preparerPdf = async function (PDFLib, src) {
   // Leçons qui préparent l'exercice : l'apprenant voit « Préparez-le avec les leçons … à … (2 sur 3 terminées) », sans blocage.
   function exLecRow(m, x) {
     var r = el('div', 'exdr'), vs = m.videos.filter(function (v) { return !v.hidden; });
-    r.appendChild(el('span', '', '📚 Leçons à suivre avant :'));
+    r.appendChild(el('span', '', 'Leçons à suivre avant :'));
     function sel(label, val) {
       var l = el('label', 'r2l'); l.appendChild(document.createTextNode(label));
       var s = el('select'); s.setAttribute('aria-label', label + ' (' + x.title + ')');
@@ -2313,7 +2728,7 @@ window.preparerPdf = async function (PDFLib, src) {
     var de = sel('de', x.lec && x.lec.de), a = sel('à', x.lec && x.lec.a);
     async function save() {
       if (!!de.value !== !!a.value) return;   // on attend les deux (ou aucun)
-      try { await call('/admin/ex-lecons', 'POST', { k: x.k, de: de.value, a: a.value }); x.lec = de.value ? { de: de.value, a: a.value } : null; ok.textContent = '✔️ Enregistré'; }
+      try { await call('/admin/ex-lecons', 'POST', { k: x.k, de: de.value, a: a.value }); x.lec = de.value ? { de: de.value, a: a.value } : null; ok.textContent = 'Enregistré'; }
       catch (e) { alert(e.message); de.value = x.lec ? x.lec.de : ''; a.value = x.lec ? x.lec.a : ''; }
     }
     de.addEventListener('change', function () { if (de.value && !a.value) a.value = de.value; save(); });
@@ -2333,7 +2748,7 @@ window.preparerPdf = async function (PDFLib, src) {
         if (x.has) {
           var badge = document.createElement('span');
           badge.style.cssText = 'color:#0a7a3b;font-weight:600;font-size:12px;margin-left:5px;';
-          badge.textContent = '✔️ En ligne';
+          badge.textContent = 'En ligne';
           titleSpan.appendChild(badge);
         }
         r.appendChild(titleSpan);

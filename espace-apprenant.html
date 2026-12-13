@@ -383,8 +383,9 @@ async function tryFinish(l,ok){
 }
 // Suivi de la vidéo : cases de 5 s réellement parcourues, envoyées au Worker toutes les 15 s, à la pause et à la fin.
 function wtTick(sc,dur){var W=PJ&&PJ.W;if(!W||!(sc>=0))return;if(dur>0)W.dur=dur;
+ try{if(sc>5&&(!W.dur||sc<W.dur-10))localStorage.setItem('geo:pos:'+W.k,String(Math.floor(sc)))}catch(e){}
  if(W.last!==null){var dl=sc-W.last;if(dl>0&&dl<=5){for(var i=Math.floor(W.last/5),e=Math.floor(sc/5);i<e;i++)W.buf[i]=1}}W.last=sc}
-function wtEnded(){var W=PJ&&PJ.W;if(!W)return;if(W.last!==null&&W.dur>0&&W.last>=W.dur-8)for(var i=Math.floor(W.last/5),e=Math.ceil(W.dur/5);i<e;i++)W.buf[i]=1;wtSend()}
+function wtEnded(){var W=PJ&&PJ.W;if(!W)return;try{localStorage.removeItem('geo:pos:'+W.k)}catch(e){}if(W.last!==null&&W.dur>0&&W.last>=W.dur-8)for(var i=Math.floor(W.last/5),e=Math.ceil(W.dur/5);i<e;i++)W.buf[i]=1;wtSend()}
 async function wtSend(){var W=PJ&&PJ.W;if(!W||W.busy)return;var b=Object.keys(W.buf).map(Number).slice(0,100);if(!b.length)return;W.busy=true;
  try{var r=await fetch(API+'/api/watch',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,k:W.k,dur:Math.round(W.dur),b:b})}),j=await r.json();
   W.st=r.status+' '+JSON.stringify(j).slice(0,80);
@@ -515,6 +516,21 @@ function progres(m){
  B.forEach(function(b){c3.appendChild(h('div',{class:'bd'+(b.ok?' on':'')},h('span',{class:'bi'},ic(b.ok?'check':'lock')),
   h('span',null,h('b',{text:b.t}),h('small',{text:b.ok?(b.at>1e12?'Obtenu le '+fdate(b.at):'Obtenu'):b.d}))))});
  g.appendChild(c3);m.appendChild(g);
+ // Compétences acquises par module
+ var sk=h('div',{class:'card',style:'margin-top:14px'},h('h3',{text:'Mes compétences acquises',style:'font-size:16px;margin-bottom:8px'}));
+ D.modules.forEach(function(md){
+  var mp=mprog(md),exs=md.exercises||[],exDone=exs.filter(function(x){return x.st==='valide'||P.ex[x.k]}).length;
+  var cert=(D.certificats||[]).some(function(c){return c.module===md.key});
+  var etat=cert?'Attestation obtenue':(mp.n===mp.t&&mp.t>0?(exs.length&&exDone<exs.length?'Leçons terminées, exercices restants':'Prêt pour l\'attestation'):(mp.n?'En cours ('+mp.p+' %)':'À démarrer'));
+  var row=h('div',{style:'padding:8px 0;border-top:1px solid var(--line)'});
+  row.appendChild(h('div',{style:'display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px'},
+   h('b',{text:md.title.split(' : ')[0]}),
+   h('span',{style:'color:var(--teal);font-weight:600',text:etat})));
+  row.appendChild(h('div',{class:'note',style:'margin:4px 0 6px',text:mp.n+' / '+mp.t+' leçons validées'+(exs.length?' · '+exDone+' / '+exs.length+' exercice(s) validé(s)':'')}));
+  row.appendChild(h('div',{class:'bar',style:'margin:0'},h('i',{style:'width:'+mp.p+'%'})));
+  sk.appendChild(row);
+ });
+ m.appendChild(sk);
 }
 // ===== Page « Mes notes » (entrée de la colonne de gauche) : toutes les notes, leçon par leçon.
 function notesPage(){
@@ -707,7 +723,7 @@ function endCards(row){
  (D.certificats||[]).forEach(function(c){
   var b=h('button',{class:'btn mag'},ic('pdf'),'Télécharger (PDF)');
   b.addEventListener('click',function(){certPdf(c,b)});
-  row.appendChild(h('div',{class:'card cert'},h('h3',{text:'🎓 Mon attestation',style:'font-size:16px;margin-bottom:6px'}),
+  row.appendChild(h('div',{class:'card cert'},h('h3',{text:'Mon attestation',style:'font-size:16px;margin-bottom:6px'}),
    h('p',{class:'note',text:c.title.split(' : ')[0]+' · délivrée le '+fdate(c.t)+' · N° '+c.id}),
    h('div',{class:'certb'},b,h('a',{class:'btn alt',href:VERIF+c.id,target:'_blank',rel:'noopener'},'Lien de vérification')),shareRow(c)));
  });
@@ -719,9 +735,21 @@ function endCards(row){
 function fcfa(n){return Number(n).toLocaleString('fr-FR').replace(/ | /g,' ')+' FCFA'}
 function apresCard(m,l){
  var ul=h('ul',{class:'apl'});
- l.forEach(function(x){ul.appendChild(h('li',null,h('span',null,h('b',{text:x.nom}),x.avant?h('s',{text:fcfa(x.avant)}):null,h('span',{class:'px',text:fcfa(x.prix)})),
-  h('a',{class:'btn',href:x.lien,target:'_blank',rel:'noopener'},'Je m\'inscris')))});
- return h('div',{class:'card apres'},h('h3',{text:'➡️ Et après ?',style:'font-size:16px;margin-bottom:6px'}),
+ l.forEach(function(x){
+  var b;
+  if(x.lien){b=h('a',{class:'btn',href:x.lien,target:'_blank',rel:'noopener'},'Je m\'inscris')}
+  else{
+   b=h('button',{class:'btn',type:'button'},'Je m\'inscris');
+   b.addEventListener('click',async function(){
+    b.disabled=true;b.textContent='Connexion...';
+    try{var r=await post('/api/checkout',{product:x.p}),j=await r.json();if(j&&j.url)window.open(j.url,'_blank','noopener');else alert((j&&j.error)||'Paiement indisponible.')}
+    catch(e){alert('Connexion impossible.')}
+    finally{b.disabled=false;b.textContent='Je m\'inscris'}
+   });
+  }
+  ul.appendChild(h('li',null,h('span',null,h('b',{text:x.nom}),x.avant?h('s',{text:fcfa(x.avant)}):null,h('span',{class:'px',text:fcfa(x.prix)})),b));
+ });
+ return h('div',{class:'card apres'},h('h3',{text:'Et après ?',style:'font-size:16px;margin-bottom:6px'}),
   h('p',{class:'note',text:'Bravo, vous avez terminé « '+m.title.split(' : ')[0]+' » ! Pour continuer :'}),ul);
 }
 function sansAccent(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
@@ -978,11 +1006,31 @@ function home(){
  m.appendChild(h('div',{class:'stats'},h('div',{class:'card'},h('b',{text:p.n+' / '+p.t}),h('span',{text:'leçons terminées'})),h('div',{class:'card'},h('b',{text:ftime(left)}),h('span',{text:'de vidéo restant'})),h('div',{class:'card'},h('b',{text:fdate(D.expires)}),h('span',{text:'fin de votre accès'}))));
  var ea=trialCard();if(ea)m.appendChild(ea);
  m.appendChild(h('h2',{class:'s',text:'Vos modules'}));
+ var qMod=h('input',{class:'srch',type:'search',placeholder:'Rechercher une leçon ou un outil (ex. : Clip, NDVI, GeoPackage)…','aria-label':'Rechercher une leçon dans vos modules',style:'margin-bottom:12px'});
+ var qRes=h('div',{hidden:'',style:'margin-bottom:16px'});
+ m.appendChild(qMod);m.appendChild(qRes);
  var g=h('div',{class:'grid'});
  D.modules.forEach(function(md){var mp=mprog(md),f=INFO[md.key]||['','',''],first=L.filter(function(l){return l.m===md})[0];
   g.appendChild(h('div',{class:'card mc'},h('span',{class:'tag',text:f[0]+' · '+f[1]}),h('h3',{text:md.title}),h('p',{text:md.locked?'Disponible le '+fdate(md.unlockAt)+'.':f[2]}),
    h('div',{class:'bar'},h('i',{style:'width:'+mp.p+'%'})),
    h('button',{class:'btn alt',disabled:md.locked?'':null,onclick:function(){var x=L.filter(function(l){return l.m===md&&!l.lock&&!P.done[l.k]})[0]||first;if(x)lesson(x.k)}},md.locked?'Verrouillé':(mp.p?'Continuer ('+mp.p+' %)':'Ouvrir'))))});
+ qMod.addEventListener('input',function(){
+  var q=sansAccent(qMod.value).trim();
+  qRes.textContent='';
+  if(!q){qRes.hidden=true;g.hidden=false;return}
+  g.hidden=true;qRes.hidden=false;
+  var hits=L.filter(function(l){return sansAccent(l.t+' '+l.m.title).indexOf(q)>-1});
+  if(!hits.length){qRes.appendChild(h('div',{class:'card'},h('p',{class:'note',style:'margin:0',text:'Aucune leçon ne correspond à « '+qMod.value.trim()+' ».'})));return}
+  var c=h('div',{class:'card'});
+  c.appendChild(h('p',{class:'note',style:'margin:0 0 8px',text:hits.length+' leçon(s) trouvée(s) :'}));
+  hits.slice(0,20).forEach(function(l){
+   var r=h('div',{class:'ex'});
+   r.appendChild(h('span',null,h('b',{text:l.m.title.split(' : ')[0]+' · '}),l.t+' ('+l.d+')'));
+   var b=h('button',{class:'btn alt',disabled:l.lock?'':null,onclick:function(){lesson(l.k)}},l.lock?'Verrouillée':'Ouvrir');
+   r.appendChild(b);c.appendChild(r);
+  });
+  qRes.appendChild(c);
+ });
  m.appendChild(g);
  progres(m);
  m.appendChild(h('h2',{class:'s',text:'Attestation et assistance'}));
@@ -1041,9 +1089,20 @@ m.appendChild(h('div',{class:'ctl'},
  [['notes','Mes notes']].concat(hasDon?[['don','Données du cours']]:[],[['ex','Exercices'],['aide','Aide']]).concat(hasQuiz?[['quiz','Quiz']]:[]).forEach(function(t){tabs.appendChild(h('button',{class:tab===t[0]?'on':'',onclick:function(){tab=t[0];lesson(k)}},t[1]))});
  if(tab==='notes'){var ta=h('textarea',{placeholder:'Écrivez vos notes pour cette leçon : elles sont enregistrées automatiquement sur votre compte.','aria-label':'Mes notes'});ta.value=P.notes[k]||'';var tm;ta.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){setNote(k,ta.value)},400)});pn.appendChild(ta)}
  
- // Données du cours : fichiers joints à cette leçon (onglet affiché seulement s'il y en a, 03/11/2026)
- if(tab==='don')l.files.forEach(function(f){var fb=h('button',{class:'btn alt',onclick:function(e){openFile(f.k,e.currentTarget)}},f.ready?'Télécharger':'Bientôt');if(!f.ready)fb.disabled=true;
-    pn.appendChild(h('div',{class:'ex'},ic('folder'),h('span',{text:f.title}),fb))});
+ // Données du cours : fichiers joints à cette leçon (téléchargement individuel ou groupé)
+ if(tab==='don'){
+  var rdyFiles=l.files.filter(function(f){return f.ready});
+  if(rdyFiles.length>=2){
+   var dlAll=h('button',{class:'btn alt',style:'margin-bottom:10px',onclick:async function(){
+    dlAll.disabled=true;dlAll.textContent='Téléchargement...';
+    for(var fi=0;fi<rdyFiles.length;fi++){await openFile(rdyFiles[fi].k,dlAll);}
+    dlAll.disabled=false;dlAll.textContent='Tout télécharger ('+rdyFiles.length+' fichiers)';
+   }},'Tout télécharger ('+rdyFiles.length+' fichiers)');
+   pn.appendChild(dlAll);
+  }
+  l.files.forEach(function(f){var fb=h('button',{class:'btn alt',onclick:function(e){openFile(f.k,e.currentTarget)}},f.ready?'Télécharger':'Bientôt');if(!f.ready)fb.disabled=true;
+   pn.appendChild(h('div',{class:'ex'},ic('folder'),h('span',{text:f.title}),fb))});
+ }
 
  // --- CORRECTION DES BOUTONS D'EXERCICES ---
  if(tab==='ex'){
@@ -1128,7 +1187,7 @@ function pjSend(method,value,listener){
 }
 function vitNote(t){if(VUI&&document.body.contains(VUI.n))VUI.n.textContent=t}
 function vitApply(v){if(!PJ)return;pjSend('setPlaybackRate',v);clearTimeout(PJ.chk);
- PJ.chk=setTimeout(function(){if(PJ&&!PJ.ready)vitNote('Réglage non pris en compte par le lecteur : utilisez la roue dentée ⚙ de la vidéo.')},4000)}
+ PJ.chk=setTimeout(function(){if(PJ&&!PJ.ready)vitNote('Réglage non pris en compte par le lecteur : utilisez la roue dentée de la vidéo.')},4000)}
 var DIAG=/[?&]diag=1/.test(location.search);
 function dgLog(raw){if(!DIAG||!PJ)return;var D=PJ.D=PJ.D||{n:0,t:{},last:''},x=raw,k;if(typeof x==='string'){try{x=JSON.parse(x)}catch(e){}}
  k=x&&typeof x==='object'?(x.context||'?')+':'+(x.event||x.method||'?'):'texte';D.n++;D.t[k]=(D.t[k]||0)+1;
@@ -1144,8 +1203,10 @@ addEventListener('message',function(e){
  if(!d||d.context!=='player.js')return;
  if(d.event==='ready'){PJ.ready=true;
   var ms=d.value&&d.value.methods;
-  if(ms&&ms.indexOf('setPlaybackRate')<0){PJ.norate=1;if(VUI&&document.body.contains(VUI.s)){if(VUI.s.parentNode)VUI.s.parentNode.style.display='none';vitNote('Pour changer la vitesse de lecture, utilisez la roue dentée ⚙ de la vidéo.')}}
-pjSend('addEventListener','playbackratechange','vit');pjSend('addEventListener','play','vit');if(PJ.W){pjSend('addEventListener','timeupdate','wt');pjSend('addEventListener','pause','wt');pjSend('addEventListener','ended','wt')}if(vitGet()!==1)pjSend('setPlaybackRate',vitGet())}
+  if(ms&&ms.indexOf('setPlaybackRate')<0){PJ.norate=1;if(VUI&&document.body.contains(VUI.s)){if(VUI.s.parentNode)VUI.s.parentNode.style.display='none';vitNote('Pour changer la vitesse de lecture, utilisez la roue dentée de la vidéo.')}}
+  pjSend('addEventListener','playbackratechange','vit');pjSend('addEventListener','play','vit');if(PJ.W){pjSend('addEventListener','timeupdate','wt');pjSend('addEventListener','pause','wt');pjSend('addEventListener','ended','wt')}
+  if(PJ.resumePos&&PJ.resumePos>10&&!PJ.resumed){PJ.resumed=true;pjSend('setCurrentTime',PJ.resumePos)}
+  if(vitGet()!==1)pjSend('setPlaybackRate',vitGet())}
  else if(PJ.W&&(d.event==='timeupdate'||d.event==='progress')){var tv=d.value;if(tv&&typeof tv==='object')wtTick(+(tv.seconds!==undefined?tv.seconds:tv.currentTime),+tv.duration);else if(d.event==='timeupdate')wtTick(+tv,0);PJ.W.tu=Date.now()}
  else if(PJ.W&&(d.method==='getCurrentTime'||d.event==='getCurrentTime')){var cv=d.value;wtTick(+(cv&&typeof cv==='object'?cv.seconds:cv),0)}
  else if(PJ.W&&(d.method==='getDuration'||d.event==='getDuration')){var dv=+(d.value&&typeof d.value==='object'?d.value.duration:d.value);if(dv>0)PJ.W.dur=dv}
@@ -1156,7 +1217,7 @@ pjSend('addEventListener','playbackratechange','vit');pjSend('addEventListener',
   if(VIT.indexOf(r)>-1){PJ.rate=r;vitSet(r);if(VUI&&document.body.contains(VUI.s))VUI.s.value=String(r);vitNote('')}}
 });
 function vitesse(f){PJ={f:f,origin:new URL(f.src).origin,ready:false,rate:0};
- setTimeout(function(){if(PJ&&PJ.f===f&&!PJ.ready&&document.body.contains(f))vitNote('Pour changer la vitesse, utilisez la roue dentée ⚙ de la vidéo.')},15000)}
+ setTimeout(function(){if(PJ&&PJ.f===f&&!PJ.ready&&document.body.contains(f))vitNote('Pour changer la vitesse, utilisez la roue dentée de la vidéo.')},15000)}
 function vitCtl(){
  var s=h('select',{'aria-label':'Vitesse de lecture'}),n=h('span',{role:'status'});
  VIT.forEach(function(v){var o=h('option',{value:String(v)},vitTxt(v));if(v===vitGet())o.selected=true;s.appendChild(o)});
@@ -1174,6 +1235,13 @@ async function play(l,pl){
   await pjLoad();
   pl.textContent='';var f=h('iframe',{referrerpolicy:'origin',src:j.url+(ecoOn()?'&levelCap=true':''),allow:'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture',allowfullscreen:'true',title:l.t}),wm=h('div',{class:'wm',text:j.label+' · GeoExpert Academy'});
   vitesse(f);
+  var savedPos=0;try{savedPos=parseInt(localStorage.getItem('geo:pos:'+l.k)||'0',10)||0}catch(e){}
+  var durS=sec(l.d);
+  if(savedPos>10&&(!durS||savedPos<durS-15)){
+   PJ.resumePos=savedPos;
+   var mn=Math.floor(savedPos/60),sc2=String(savedPos%60).padStart(2,'0');
+   vitNote('Reprise automatique à '+mn+':'+sc2+'.');
+  }
   if(plOn()&&l.rdy&&!P.done[l.k]){var W=PJ.W={k:l.k,l:l,last:null,buf:{},dur:sec(l.d),busy:false};W.n=0;W.timer=setInterval(function(){if(!document.body.contains(f)){clearInterval(W.timer);return}if(++W.n%15===0)wtSend()},1000);
    if(DIAG){setInterval(dgShow,1000)}
    W.poll=setInterval(function(){if(!document.body.contains(f)){clearInterval(W.poll);return}if(PJ&&PJ.W===W&&PJ.ready&&(!W.tu||Date.now()-W.tu>3000)){pjSend('getCurrentTime',undefined,'wtc');W.rq=(W.rq||0)+1;if(!W.dur||W.n%10===0)pjSend('getDuration',undefined,'wtd')}},1000)}

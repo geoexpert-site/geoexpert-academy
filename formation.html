@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formation SIG en ligne | GeoExpert Academy</title>
+<meta name="description" content="Programme complet, tarif en FCFA et inscription en ligne à la formation GeoExpert Academy.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="titres-accueil.css">
+<link rel="stylesheet" href="formation-page.css">
+<style>
+  .dyn-wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 70px; }
+  .dyn-hero { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; box-shadow: 0 10px 30px rgba(75,63,146,.06); }
+  .dyn-tag { display: inline-block; background: var(--teal-soft); color: var(--teal); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; margin-bottom: 10px; }
+  .dyn-hero h1 { font-family: Montserrat, sans-serif; font-size: clamp(24px, 3vw, 34px); color: var(--ink); margin: 0 0 12px; line-height: 1.2; }
+  .dyn-cover { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--line); }
+  .dyn-box { background: var(--bg-soft, #F6F3FA); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .dyn-price { font-family: Montserrat, sans-serif; font-size: 32px; font-weight: 800; color: var(--indigo); margin: 4px 0 10px; }
+  .dyn-lessons { margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .dyn-lessons h2 { font-family: Montserrat, sans-serif; font-size: 21px; color: var(--ink); margin: 0 0 14px; }
+  .dyn-lesson-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .dyn-lesson-row span:last-child { color: var(--ink-faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gx-pay-ov { position: fixed; inset: 0; background: rgba(20,18,40,.6); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .gx-pay-ov[hidden] { display: none; }
+  .gx-pay-box { background: #fff; border-radius: 14px; max-width: 440px; width: 100%; padding: 24px; position: relative; box-shadow: 0 16px 40px rgba(0,0,0,.22); }
+  .gx-pay-box h3 { margin: 0 28px 8px 0; font-family: Montserrat, sans-serif; font-size: 19px; color: var(--indigo); }
+  .gx-pay-box label { display: block; font-size: 13.5px; font-weight: 600; margin: 12px 0 4px; color: var(--ink); }
+  .gx-pay-box input { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid var(--line); border-radius: 9px; font: 15px Inter, sans-serif; }
+  .gx-pay-close { position: absolute; top: 10px; right: 12px; background: none; border: 0; font-size: 26px; line-height: 1; cursor: pointer; color: var(--ink-dim); }
+  @media (max-width: 760px) { .dyn-hero { grid-template-columns: 1fr; padding: 20px; } }
+</style>
+</head>
+<body>
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <picture>
+        <source srcset="images/logo-full.webp" type="image/webp">
+        <img src="images/logo-full.png" alt="GeoExpert Academy & Consulting" class="brand-logo" width="200" height="60" loading="eager">
+      </picture>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-item"><a href="index.html">Accueil</a></div>
+      <div class="nav-item"><a href="formations-video-geoexpert.html">Plateforme e-learning</a></div>
+      <div class="nav-item"><a href="tarifs.html">Tarifs</a></div>
+      <div class="nav-item"><a href="services.html">Services</a></div>
+      <div class="nav-item"><a href="contact.html">Contact</a></div>
+    </nav>
+    <a href="https://wa.me/2250787015030" class="btn btn-whatsapp header-cta" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+  <nav class="fp-crumb" aria-label="Fil d'Ariane">
+    <div class="container"><ol>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="formations-video-geoexpert.html">Formations e-learning</a></li>
+      <li aria-current="page" id="crumbTitle">Formation</li>
+    </ol></div>
+  </nav>
+
+  <div class="dyn-wrap">
+    <section class="dyn-hero" id="courseHero">
+      <div>
+        <span class="dyn-tag" id="cLevel">Formation en ligne</span>
+        <h1 id="cTitle">Chargement de la formation...</h1>
+        <p id="cDescr" style="font-size:16px; line-height:1.65; color:var(--ink-dim); margin:0 0 16px;"></p>
+        <ul id="cPoints" class="key-points" style="margin:0; padding-left:18px; line-height:1.7;"></ul>
+      </div>
+      <div class="dyn-box">
+        <img id="cImg" class="dyn-cover" alt="" hidden>
+        <div style="font-size:13px; color:var(--ink-faint); text-transform:uppercase; font-weight:700;" id="cSub">Accès 12 mois</div>
+        <div class="dyn-price" id="cPrice">-</div>
+        <p style="font-size:13.5px; color:var(--ink-dim); margin:0 0 14px;" id="cMeta">Assistance du formateur 3 mois · Attestation incluse · Garantie 7 jours</p>
+        <button class="btn btn-primary order-btn" id="cOrder" type="button" style="width:100%;" disabled>Je m'inscris</button>
+        <p style="font-size:12.5px; color:var(--ink-faint); margin:10px 0 0;">Paiement sécurisé par DigitalPaye (Wave, Orange Money, MTN, Moov, carte). En vous inscrivant, vous acceptez nos <a href="cgv.html">CGV</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
+      </div>
+    </section>
+
+    <section class="dyn-lessons">
+      <h2>Programme détaillé de la formation</h2>
+      <div id="cLessons"><p style="color:var(--ink-dim); margin:0;">Chargement du programme...</p></div>
+    </section>
+  </div>
+</main>
+
+<div class="gx-pay-ov" id="gxPayModal" hidden role="dialog" aria-modal="true" aria-labelledby="gxPayTitle">
+  <div class="gx-pay-box">
+    <button type="button" class="gx-pay-close" id="gxPayClose" aria-label="Fermer">×</button>
+    <h3 id="gxPayTitle">Inscription</h3>
+    <p id="gxPaySub" style="font-size:14px; color:var(--ink-dim); margin:0 0 8px;"></p>
+    <label for="gxPayNom">Prénom et nom (pour votre attestation et votre accès)</label>
+    <input type="text" id="gxPayNom" maxlength="60" placeholder="Ex : Kouadio Aminata" autocomplete="name">
+    <label for="gxPayPhone">Numéro WhatsApp (pour recevoir votre code d'accès)</label>
+    <input type="tel" id="gxPayPhone" maxlength="24" placeholder="Ex : 07 87 01 50 30" autocomplete="tel">
+    <p id="gxPayErr" style="font-size:13px; color:#b91c1c; margin:8px 0 0;" hidden></p>
+    <button type="button" class="btn btn-primary" id="gxPayGo" style="width:100%; margin-top:16px;">Payer maintenant sur DigitalPaye</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="brand">
+      <picture>
+        <source srcset="images/logo-full.webp" type="image/webp">
+        <img src="images/logo-full.png" alt="GeoExpert Academy & Consulting" class="brand-logo" width="200" height="60" loading="lazy">
+      </picture>
+    </div>
+    <a href="politique-confidentialite.html" class="footer-legal-link">Politique de confidentialité</a>
+    <a href="mentions-legales.html" class="footer-legal-link">Mentions légales</a>
+    <a href="cgv.html" class="footer-legal-link">CGV</a>
+    <p>&copy; 2026 GeoExpert Academy &amp; Consulting, Abidjan, Bouaké, Côte d'Ivoire.</p>
+  </div>
+</footer>
+
+<script defer src="script.js"></script>
+<script defer src="paiement-aide.js"></script>
+<script>
+(function () {
+  var API = 'https://espace-apprenant-api.geographe07.workers.dev';
+  var key = (new URLSearchParams(location.search).get('cours') || 'sigagri').replace(/[^a-z0-9]/gi, '').toLowerCase();
+  function fmtPrix(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA'; }
+  fetch(API + '/api/catalog-public?key=' + encodeURIComponent(key)).then(function (r) { return r.json(); }).then(function (j) {
+    var c = j && j.course;
+    if (!c) {
+      document.getElementById('cTitle').textContent = 'Formation introuvable';
+      document.getElementById('cLessons').innerHTML = '<p><a href="formations-video-geoexpert.html">Retour au catalogue des formations</a></p>';
+      return;
+    }
+    document.title = c.title + ' | GeoExpert Academy';
+    document.getElementById('crumbTitle').textContent = c.short_title || c.title;
+    document.getElementById('cLevel').textContent = c.level || 'Formation en ligne';
+    document.getElementById('cTitle').textContent = c.title;
+    document.getElementById('cDescr').textContent = c.description || '';
+    document.getElementById('cSub').textContent = (c.subtitle || c.short_title || '') + ' · Accès 12 mois';
+    document.getElementById('cPrice').textContent = fmtPrix(c.price);
+    if (c.meta) document.getElementById('cMeta').textContent = c.meta + ' · Assistance 3 mois · Attestation incluse';
+    if (c.image_url) { var im = document.getElementById('cImg'); im.src = c.image_url; im.alt = c.title; im.hidden = false; }
+    var pts = document.getElementById('cPoints'); pts.textContent = '';
+    (c.key_points || []).forEach(function (p) { var li = document.createElement('li'); li.textContent = p; pts.appendChild(li); });
+    var btn = document.getElementById('cOrder');
+    btn.disabled = false;
+    btn.setAttribute('data-link', c.payment_link || '');
+    btn.setAttribute('data-product-key', c.key);
+    btn.setAttribute('data-product', c.title);
+    btn.setAttribute('data-price', fmtPrix(c.price));
+
+    var lsBox = document.getElementById('cLessons'); lsBox.textContent = '';
+    var lessons = c.lessons || [];
+    if (!lessons.length) {
+      var p = document.createElement('p'); p.style.color = 'var(--ink-dim)'; p.textContent = 'Le programme détaillé sera publié prochainement.';
+      lsBox.appendChild(p);
+    } else {
+      lessons.forEach(function (v, idx) {
+        var row = document.createElement('div'); row.className = 'dyn-lesson-row';
+        var t = document.createElement('span'); t.textContent = (idx + 1) + '. ' + v.title;
+        var d = document.createElement('span'); d.textContent = v.dur && v.dur !== '0:00' ? v.dur : '';
+        row.appendChild(t); row.appendChild(d); lsBox.appendChild(row);
+      });
+    }
+  }).catch(function () {
+    document.getElementById('cTitle').textContent = 'Impossible de charger la formation';
+  });
+
+  var modal = document.getElementById('gxPayModal'), pending = null;
+  function redirectLink(link, nomFormation) {
+    try { if (window.geoPaiementAide && window.geoPaiementAide(link, nomFormation)) return; } catch (err) {}
+    window.location.href = link;
+  }
+  document.getElementById('cOrder').addEventListener('click', function () {
+    var btn = this;
+    pending = {
+      key: btn.getAttribute('data-product-key') || '',
+      link: btn.getAttribute('data-link') || '',
+      title: btn.getAttribute('data-product') || '',
+      price: btn.getAttribute('data-price') || ''
+    };
+    document.getElementById('gxPayTitle').textContent = pending.title;
+    document.getElementById('gxPaySub').textContent = 'Montant : ' + pending.price + '. Indiquez vos coordonnées pour accélérer l\'envoi de votre code d\'accès.';
+    document.getElementById('gxPayErr').hidden = true;
+    modal.hidden = false;
+    document.getElementById('gxPayNom').focus();
+  });
+  document.getElementById('gxPayClose').addEventListener('click', function () { modal.hidden = true; });
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+  document.getElementById('gxPayGo').addEventListener('click', function () {
+    if (!pending) return;
+    var nom = document.getElementById('gxPayNom').value.trim();
+    var phone = document.getElementById('gxPayPhone').value.trim();
+    var err = document.getElementById('gxPayErr');
+    if (!nom || !phone) { err.textContent = 'Veuillez renseigner votre nom et votre numéro WhatsApp.'; err.hidden = false; return; }
+    err.hidden = true;
+    var goBtn = this; goBtn.disabled = true; goBtn.textContent = 'Connexion à DigitalPaye...';
+    fetch(API + '/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product: pending.key, nom: nom, phone: phone })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      goBtn.disabled = false; goBtn.textContent = 'Payer maintenant sur DigitalPaye';
+      if (j && j.url) { modal.hidden = true; redirectLink(j.url, pending.title); }
+      else if (pending.link) { modal.hidden = true; redirectLink(pending.link, pending.title); }
+      else { err.textContent = (j && j.error) || 'Erreur de paiement.'; err.hidden = false; }
+    }).catch(function () {
+      goBtn.disabled = false; goBtn.textContent = 'Payer maintenant sur DigitalPaye';
+      if (pending.link) { modal.hidden = true; redirectLink(pending.link, pending.title); }
+      else { err.textContent = 'Connexion impossible. Réessayez.'; err.hidden = false; }
+    });
+  });
+})();
+</script>
+</body>
+</html>

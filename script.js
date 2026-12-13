@@ -713,7 +713,7 @@
           var cible = parseInt(el.dataset.target, 10);
           if (reduit) { afficher(el, cible); return; }
           var duree = 1800, debut = null;
-          // ✅ AJOUTÉ : on force le départ à 0 avant d'animer
+          //  AJOUTÉ : on force le départ à 0 avant d'animer
           afficher(el, 0);
           function pas(t){
             if (!debut) debut = t;

@@ -330,3 +330,75 @@ CREATE TABLE IF NOT EXISTS deblocages (
   who TEXT NOT NULL DEFAULT '',
   PRIMARY KEY (code, k)
 );
+
+-- Catalogue dynamique des formations (géré depuis l'administration).
+-- Les 8 modules historiques gardent leurs réglages par défaut s'ils ne sont pas encore modifiés ici.
+CREATE TABLE IF NOT EXISTS courses (
+  key TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  short_title TEXT NOT NULL DEFAULT '',
+  subtitle TEXT NOT NULL DEFAULT '',
+  description TEXT NOT NULL DEFAULT '',
+  key_points TEXT NOT NULL DEFAULT '[]',
+  level TEXT NOT NULL DEFAULT 'Débutant',
+  category TEXT NOT NULL DEFAULT 'debutant',
+  price INTEGER NOT NULL DEFAULT 0,
+  payment_link TEXT NOT NULL DEFAULT '',
+  image_url TEXT NOT NULL DEFAULT '',
+  page_url TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'published',
+  ordre INTEGER NOT NULL DEFAULT 100,
+  meta TEXT NOT NULL DEFAULT '',
+  updated INTEGER NOT NULL DEFAULT 0,
+  who TEXT NOT NULL DEFAULT ''
+);
+
+INSERT OR IGNORE INTO courses (
+  key, title, short_title, subtitle, description, key_points, level, category, price, payment_link, image_url, page_url, status, ordre, meta, updated, who
+) VALUES (
+  'sigagri',
+  'SIG appliqué à l''agriculture',
+  'SIG Agriculture',
+  'SIG & Agriculture',
+  'Appliquez les Systèmes d''Information Géographique à la gestion agricole : cartographie parcellaire, suivi des cultures, analyse des sols et aide à la décision.',
+  '["Cartographier et délimiter des parcelles agricoles avec précision","Suivre l''état des cultures et analyser les données agronomiques","Produire des cartes agricoles professionnelles prêtes pour le terrain"]',
+  'Tous niveaux',
+  'debutant',
+  25000,
+  '',
+  '',
+  '',
+  'published',
+  90,
+  'À votre rythme',
+  0,
+  'init'
+);
+
+-- Packs dynamiques (offres groupées gérées depuis l'administration).
+CREATE TABLE IF NOT EXISTS packs (
+  key TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  modules TEXT NOT NULL DEFAULT '[]',
+  price INTEGER NOT NULL DEFAULT 0,
+  old_price INTEGER NOT NULL DEFAULT 0,
+  payment_link TEXT NOT NULL DEFAULT '',
+  badge TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL DEFAULT 'packs',
+  status TEXT NOT NULL DEFAULT 'published',
+  ordre INTEGER NOT NULL DEFAULT 100,
+  updated INTEGER NOT NULL DEFAULT 0,
+  who TEXT NOT NULL DEFAULT ''
+);
+
+-- Intentions de paiement (prénom/nom + WhatsApp saisis avant DigitalPaye) pour pré-remplir automatiquement le webhook.
+CREATE TABLE IF NOT EXISTS checkout_intents (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  product TEXT NOT NULL,
+  nom TEXT NOT NULL DEFAULT '',
+  phone TEXT NOT NULL DEFAULT '',
+  montant INTEGER NOT NULL DEFAULT 0,
+  t INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS checkout_intents_t ON checkout_intents (t);

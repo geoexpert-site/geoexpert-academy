@@ -193,6 +193,19 @@
   .course-more .course-sub { display: block; font-size: 12px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
   .course-more ul { margin-bottom: 0; }
   .cards[hidden], .course-card[hidden], .packs-section[hidden] { display: none; }
+  .diag-box { max-width: 1080px; margin: 0 auto 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .diag-box h3 { margin: 0 0 6px; font-size: 17px; color: var(--indigo); }
+  .diag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .diag-grid select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font: 14px Inter, sans-serif; background: #fff; }
+  .diag-res { margin-top: 12px; padding: 12px 14px; background: var(--bg-soft); border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .gx-pay-ov { position: fixed; inset: 0; background: rgba(20,18,40,.6); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .gx-pay-ov[hidden] { display: none; }
+  .gx-pay-box { background: #fff; border-radius: 14px; max-width: 440px; width: 100%; padding: 24px; position: relative; box-shadow: 0 16px 40px rgba(0,0,0,.22); }
+  .gx-pay-box h3 { margin: 0 28px 8px 0; font-size: 19px; color: var(--indigo); }
+  .gx-pay-box label { display: block; font-size: 13.5px; font-weight: 600; margin: 12px 0 4px; color: var(--ink); }
+  .gx-pay-box input { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid var(--line); border-radius: 9px; font: 15px Inter, sans-serif; }
+  .gx-pay-close { position: absolute; top: 10px; right: 12px; background: none; border: 0; font-size: 26px; line-height: 1; cursor: pointer; color: var(--ink-dim); }
+  @media (max-width: 700px) { .diag-grid { grid-template-columns: 1fr; } }
   @media (max-width: 600px) {
     .course-card { padding: 18px; }
     .course-card h3 { margin: 12px 0 4px; }
@@ -460,6 +473,42 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
       Choisissez QGIS si vous voulez un logiciel gratuit, ou ArcGIS si c'est le logiciel utilisé dans votre entreprise ou votre école. Passez ensuite au Module 2 pour apprendre à analyser un territoire.
       Un doute ? <a href="https://wa.me/2250787015030?text=Bonjour%20GeoExpert%20Academy%2C%20je%20d%C3%A9bute%20en%20SIG%2C%20quelle%20formation%20vid%C3%A9o%20me%20conseillez-vous%20%3F" target="_blank" rel="noopener">Demandez conseil sur WhatsApp</a>.
     </div>
+    <div class="diag-box" id="diagBox">
+      <h3>Trouvez votre formation en 10 secondes</h3>
+      <p style="margin:0; font-size:14px; color:var(--ink-dim);">Répondez à ces 3 questions pour obtenir la recommandation adaptée à votre objectif.</p>
+      <div class="diag-grid">
+        <div>
+          <label for="dObj" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;">1. Votre objectif principal</label>
+          <select id="dObj">
+            <option value="bases">Apprendre les bases et faire mes premières cartes</option>
+            <option value="analyse">Analyser un territoire et le relief</option>
+            <option value="agri">Appliquer les SIG à l'agriculture</option>
+            <option value="sat">Analyser des images satellites (NDVI, occupation du sol)</option>
+            <option value="terrain">Collecter des données terrain sur smartphone</option>
+            <option value="web">Publier une carte interactive en ligne</option>
+            <option value="complet">Devenir polyvalent (parcours complet)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dNiv" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;">2. Votre niveau actuel</label>
+          <select id="dNiv">
+            <option value="debutant">Débutant (je démarre)</option>
+            <option value="inter">J'ai déjà les bases SIG</option>
+          </select>
+        </div>
+        <div>
+          <label for="dLog" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;">3. Logiciel préféré</label>
+          <select id="dLog">
+            <option value="qgis">QGIS (100 % gratuit)</option>
+            <option value="arcgis">ArcGIS (utilisé dans mon entreprise / école)</option>
+          </select>
+        </div>
+      </div>
+      <div class="diag-res" id="diagRes">
+        <div><strong id="diagTitle">QGIS — Module 1 : Votre premier projet SIG avec QGIS</strong><br><small id="diagSub" style="color:var(--ink-dim);">Recommandé pour démarrer sans frais de licence.</small></div>
+        <button type="button" class="btn btn-primary" id="diagGo" style="margin:0;">Voir cette formation</button>
+      </div>
+    </div>
     <div class="includes-band"><strong>Chaque formation comprend :</strong> l'assistance du formateur pendant 3 mois · l'attestation de fin de formation · la garantie 7 jours (remboursement intégral si elle ne vous convient pas) · l'accès aux vidéos pendant 12 mois.</div>
     <div class="filter-tabs" role="group" aria-label="Filtrer les formations">
       <button type="button" class="active" data-filter="all" aria-pressed="true">Tout</button>
@@ -468,8 +517,8 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
       <button type="button" data-filter="arcgis" aria-pressed="false">ArcGIS</button>
       <button type="button" data-filter="packs" aria-pressed="false">Packs</button>
     </div>
-    <div class="cards">
-      <article class="course-card" data-cat="debutant arcgis">
+    <div class="cards" id="courseCards">
+      <article class="course-card" data-course-key="arc1" data-cat="debutant arcgis">
         <span class="course-tag">Débutant</span>
         <h3>Votre premier projet SIG avec ArcGIS</h3>
         <ul class="key-points"><li>Créer un projet SIG bien organisé dès le départ</li><li>Importer vos données : tableaux Excel ou CSV, points GPS, plans DXF (dessinés sur ordinateur), images et fichiers KML</li><li>Les convertir au format SHP, le format SIG le plus courant</li></ul>
@@ -480,7 +529,7 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/l0sNNklrbHcH" data-product="ArcGIS — Module 1 : bases et gestion des données" data-price="15 000 FCFA">Je m'inscris</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
-      <article class="course-card" data-cat="arcgis">
+      <article class="course-card" data-course-key="arc2" data-cat="arcgis">
         <span class="course-tag">Intermédiaire</span>
         <h3>Analyser un territoire avec ArcGIS</h3>
         <ul class="key-points"><li>Représenter le relief : courbes de niveau et pente</li><li>Découper vos données sur votre zone d'étude (outil Clip)</li><li>Croiser des couches et mesurer des distances (Intersect, Buffer, Near)</li></ul>
@@ -491,7 +540,7 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/qKk96zGepbQ0" data-product="ArcGIS — Module 2 : analyse spatiale avancée" data-price="20 000 FCFA">Je m'inscris</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
-      <article class="course-card" data-cat="debutant qgis">
+      <article class="course-card" data-course-key="qgis1" data-cat="debutant qgis">
         <span class="course-tag">Débutant</span>
         <h3>Votre premier projet SIG avec QGIS, 100 % gratuit</h3>
         <ul class="key-points"><li>Créer une base de données GeoPackage et vos couches</li><li>Importer vos données : tableaux Excel ou CSV, points GPS, plans DXF (dessinés sur ordinateur), images et fichiers KML</li><li>Les convertir au format SHP ou GeoPackage</li></ul>
@@ -502,7 +551,7 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/ePsSN4SGdIuy" data-product="QGIS — Module 1 : données et bases de données" data-price="15 000 FCFA">Je m'inscris</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
-      <article class="course-card" data-cat="qgis">
+      <article class="course-card" data-course-key="qgis2" data-cat="qgis">
         <span class="course-tag">Intermédiaire</span>
         <h3>Analyser un territoire avec QGIS</h3>
         <ul class="key-points"><li>Représenter le relief : courbes de niveau et pente</li><li>Découper vos données sur votre zone d'étude (Clip, extraction par masque)</li><li>Croiser des couches et créer des zones tampons (Intersect, Buffer)</li></ul>
@@ -513,7 +562,7 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/cK0Q6QrMdEBB" data-product="QGIS — Module 2 : analyse spatiale" data-price="20 000 FCFA">Je m'inscris</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
-      <article class="course-card" data-cat="debutant">
+      <article class="course-card" data-course-key="tele" data-cat="debutant">
         <span class="course-tag">Débutant</span>
         <h3>Lire la Terre vue du ciel</h3>
         <ul class="key-points"><li>Afficher et interpréter une image satellite (compositions colorées)</li><li>Suivre l'état de la végétation avec l'indice NDVI</li><li>Repérer l'eau et les zones bâties (NDWI, MNDWI, NDBI)</li></ul>
@@ -524,7 +573,7 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/amqThnoWczd8" data-product="Télédétection — module vidéo complet" data-price="25 000 FCFA">Je m'inscris</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
-      <article class="course-card" data-cat="arcgis">
+      <article class="course-card" data-course-key="web" data-cat="arcgis">
         <span class="course-tag">Intermédiaire</span>
         <h3>Publier votre carte interactive sur internet</h3>
         <ul class="key-points"><li>Préparer, nettoyer, organiser les données</li><li>Créer une application cartographique avec ArcGIS Online</li><li>La rendre utilisable sur smartphone et tablette</li></ul>
@@ -535,7 +584,7 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/DBeEmN5qdD0F" data-product="Webmapping — création et déploiement d&#x27;application" data-price="20 000 FCFA">Je m'inscris</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
-      <article class="course-card" data-cat="debutant">
+      <article class="course-card" data-course-key="kobo" data-cat="debutant">
         <span class="course-tag">Débutant</span>
         <h3>Collecter des données de terrain avec votre téléphone</h3>
         <ul class="key-points"><li>Créer votre compte et configurer KoboToolbox</li><li>Mettre en place un formulaire d'enquête</li><li>Collecter des données sur le terrain avec votre mobile</li></ul>
@@ -546,7 +595,7 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/t1orZESwHB7C" data-product="KoboToolbox — collecte mobile et intégration SIG" data-price="15 000 FCFA">Je m'inscris</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
-      <article class="course-card" data-cat="debutant">
+      <article class="course-card" data-course-key="google" data-cat="debutant">
         <span class="course-tag">Débutant</span>
         <h3>Gagner du temps avec Google Earth</h3>
         <ul class="key-points"><li>Comprendre les fonctionnalités de Google Earth</li><li>Utiliser Google Earth à côté de votre logiciel SIG</li><li>Créer des polygones, des points et des lignes</li></ul>
@@ -555,6 +604,17 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <div class="price-row"><span class="price">10 000</span><span class="currency">FCFA</span></div>
         <p class="accept-line" style="margin:0 0 10px">Paiement sécurisé par DigitalPaye (Wave, Orange Money, MTN, Moov, carte).</p>
         <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/guwsyvzssOco" data-product="Google Earth et outils complémentaires aux SIG" data-price="10 000 FCFA">Je m'inscris</button>
+        <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
+      </article>
+      <article class="course-card" data-course-key="sigagri" data-cat="debutant">
+        <span class="course-tag">Tous niveaux</span>
+        <h3>SIG appliqué à l'agriculture</h3>
+        <ul class="key-points"><li>Cartographier et délimiter des parcelles agricoles avec précision</li><li>Suivre l'état des cultures et analyser les données agronomiques</li><li>Produire des cartes agricoles professionnelles prêtes pour le terrain</li></ul>
+        <details class="course-more"><summary>Voir le programme</summary><span class="course-sub">SIG &amp; Agriculture</span><p>Appliquez les Systèmes d'Information Géographique à la gestion agricole : cartographie parcellaire, suivi des cultures, analyse des sols et aide à la décision.</p><div class="course-meta"><span><strong>Niveau :</strong> Tous niveaux</span><span><strong>Durée :</strong> À votre rythme</span></div></details>
+        <p class="more-link" style="margin:0 0 4px"><a href="formation.html?cours=sigagri" style="display:inline-block;margin:0 0 12px;font-size:14px;font-weight:600;color:var(--teal);text-decoration:underline">Voir le programme complet →</a></p>
+        <div class="price-row"><span class="price">25 000</span><span class="currency">FCFA</span></div>
+        <p class="accept-line" style="margin:0 0 10px">Paiement sécurisé par DigitalPaye (Wave, Orange Money, MTN, Moov, carte).</p>
+        <button class="btn btn-outline order-btn" data-link="" data-product-key="sigagri" data-product="SIG appliqué à l'agriculture" data-price="25 000 FCFA">Je m'inscris</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
     </div>
@@ -590,8 +650,8 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
       <p>Regroupez plusieurs modules pour construire un parcours plus complet à un tarif avantageux.</p>
     </div>
     <div class="includes-band"><strong>Chaque pack comprend :</strong> l'assistance du formateur pendant 3 mois · l'accès aux vidéos pendant 24 mois.</div>
-    <div class="cards">
-      <article class="course-card pack-card featured" data-cat="packs qgis">
+    <div class="cards" id="packCards">
+      <article class="course-card pack-card featured" data-pack-key="pack-qgis" data-cat="packs qgis">
         <span class="popular">Pack recommandé</span>
         <span class="course-tag">2 modules + astuces</span>
         <h3>Pack QGIS</h3>
@@ -601,10 +661,10 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <div class="price-old">Au lieu de 30 000 FCFA</div><span class="save-tag">Vous économisez 5 000 FCFA</span>
         <div class="price-row"><span class="price">25 000</span><span class="currency">FCFA</span></div>
         <p class="accept-line" style="margin:0 0 10px">Paiement sécurisé par DigitalPaye (Wave, Orange Money, MTN, Moov, carte).</p>
-        <button class="btn btn-primary order-btn" data-link="https://checkout.digitalpaye.com/pay/bwuYwnL68LBd" data-product="Pack QGIS — modules 1 et 2" data-price="25 000 FCFA">Choisir le pack QGIS</button>
+        <button class="btn btn-primary order-btn" data-link="https://checkout.digitalpaye.com/pay/bwuYwnL68LBd" data-product-key="pack-qgis" data-product="Pack QGIS — modules 1 et 2" data-price="25 000 FCFA">Choisir le pack QGIS</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
-      <article class="course-card pack-card" data-cat="packs arcgis">
+      <article class="course-card pack-card" data-pack-key="pack-arcgis" data-cat="packs arcgis">
         <span class="course-tag">2 modules + astuces</span>
         <h3>Pack ArcGIS</h3>
         <ul class="key-points"><li>ArcGIS module 1 et astuces associées</li><li>ArcGIS module 2 et astuces associées</li></ul>
@@ -613,10 +673,10 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <div class="price-old">Au lieu de 30 000 FCFA</div><span class="save-tag">Vous économisez 5 000 FCFA</span>
         <div class="price-row"><span class="price">25 000</span><span class="currency">FCFA</span></div>
         <p class="accept-line" style="margin:0 0 10px">Paiement sécurisé par DigitalPaye (Wave, Orange Money, MTN, Moov, carte).</p>
-        <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/y1udN30HlczI" data-product="Pack ArcGIS — modules 1 et 2 avec astuces" data-price="25 000 FCFA">Choisir le pack ArcGIS</button>
+        <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/y1udN30HlczI" data-product-key="pack-arcgis" data-product="Pack ArcGIS — modules 1 et 2 avec astuces" data-price="25 000 FCFA">Choisir le pack ArcGIS</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
-      <article class="course-card pack-card" data-cat="packs">
+      <article class="course-card pack-card" data-pack-key="pack-complet" data-cat="packs">
         <span class="course-tag">Parcours complet</span>
         <h3>Pack Géomaticien opérationnel</h3>
         <ul class="key-points"><li>QGIS et ArcGIS : modules 1 et 2</li><li>Télédétection, Webmapping et KoboToolbox</li><li>Google Earth et outils complémentaires</li></ul>
@@ -624,7 +684,7 @@ src="https://www.facebook.com/tr?id=1640508134183343&ev=PageView&noscript=1"
         <div class="price-old">Au lieu de 140 000 FCFA</div><span class="save-tag">Vous économisez 40 000 FCFA</span>
         <div class="price-row"><span class="price">100 000</span><span class="currency">FCFA</span></div>
         <p class="accept-line" style="margin:0 0 10px">Paiement sécurisé par DigitalPaye (Wave, Orange Money, MTN, Moov, carte).</p>
-        <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/Al3BVi8KpMq9" data-product="Pack Géomaticien opérationnel - toutes les formations listées" data-price="100 000 FCFA">Choisir le pack complet</button>
+        <button class="btn btn-outline order-btn" data-link="https://checkout.digitalpaye.com/pay/Al3BVi8KpMq9" data-product-key="pack-complet" data-product="Pack Géomaticien opérationnel - toutes les formations listées" data-price="100 000 FCFA">Choisir le pack complet</button>
         <p class="accept-line">En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l'apprenant</a>.</p>
       </article>
     </div>
@@ -930,49 +990,319 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();g(
 
 <script defer src="paiement-aide.js"></script>
 
-<!-- BOUTONS D'ACHAT (DigitalPaye) : écrit en ES5, indépendant du script suivant pour ne jamais rester bloqué -->
+<!-- BOUTONS D'ACHAT (DigitalPaye) et synchronisation dynamique du catalogue -->
+<div class="gx-pay-ov" id="gxPayModal" hidden role="dialog" aria-modal="true" aria-labelledby="gxPayTitle">
+  <div class="gx-pay-box">
+    <button type="button" class="gx-pay-close" id="gxPayClose" aria-label="Fermer">×</button>
+    <h3 id="gxPayTitle">Inscription</h3>
+    <p id="gxPaySub" style="font-size:14px; color:var(--ink-dim); margin:0 0 8px;"></p>
+    <label for="gxPayNom">Prénom et nom (pour votre attestation et votre accès)</label>
+    <input type="text" id="gxPayNom" maxlength="60" placeholder="Ex : Kouadio Aminata" autocomplete="name">
+    <label for="gxPayPhone">Numéro WhatsApp (pour recevoir votre code d'accès)</label>
+    <input type="tel" id="gxPayPhone" maxlength="24" placeholder="Ex : 07 87 01 50 30" autocomplete="tel">
+    <p id="gxPayErr" style="font-size:13px; color:#b91c1c; margin:8px 0 0;" hidden></p>
+    <button type="button" class="btn btn-primary" id="gxPayGo" style="width:100%; margin-top:16px;">Payer maintenant sur DigitalPaye</button>
+  </div>
+</div>
 <script>
 (function () {
+  var API = 'https://espace-apprenant-api.geographe07.workers.dev';
+  function fmtPrix(n) {
+    return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+  function buildCard(c) {
+    var art = document.createElement('article');
+    art.className = 'course-card';
+    art.setAttribute('data-course-key', c.key);
+    art.setAttribute('data-cat', c.category || 'debutant');
+    if (c.image_url) {
+      var im = document.createElement('img');
+      im.className = 'course-cover';
+      im.src = c.image_url;
+      im.alt = c.title;
+      im.loading = 'lazy';
+      im.style.cssText = 'width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:12px;';
+      art.appendChild(im);
+    }
+    var tag = document.createElement('span'); tag.className = 'course-tag'; tag.textContent = c.level || 'Débutant'; art.appendChild(tag);
+    var h3 = document.createElement('h3'); h3.textContent = c.title; art.appendChild(h3);
+    var ul = document.createElement('ul'); ul.className = 'key-points';
+    (c.key_points || []).slice(0, 3).forEach(function (pt) { var li = document.createElement('li'); li.textContent = pt; ul.appendChild(li); });
+    art.appendChild(ul);
+    var det = document.createElement('details'); det.className = 'course-more';
+    var sum = document.createElement('summary'); sum.textContent = 'Voir le programme'; det.appendChild(sum);
+    if (c.subtitle) { var sub = document.createElement('span'); sub.className = 'course-sub'; sub.textContent = c.subtitle; det.appendChild(sub); }
+    if (c.description) { var p = document.createElement('p'); p.textContent = c.description; det.appendChild(p); }
+    var meta = document.createElement('div'); meta.className = 'course-meta';
+    var sp1 = document.createElement('span'); var st1 = document.createElement('strong'); st1.textContent = 'Niveau : '; sp1.appendChild(st1); sp1.appendChild(document.createTextNode(c.level || 'Débutant'));
+    var sp2 = document.createElement('span'); var st2 = document.createElement('strong'); st2.textContent = 'Durée : '; sp2.appendChild(st2); sp2.appendChild(document.createTextNode(c.meta || 'À votre rythme'));
+    meta.appendChild(sp1); meta.appendChild(sp2); det.appendChild(meta);
+    if ((c.key_points || []).length) {
+      var ul2 = document.createElement('ul');
+      c.key_points.forEach(function (pt) { var li = document.createElement('li'); li.textContent = pt; ul2.appendChild(li); });
+      det.appendChild(ul2);
+    }
+    art.appendChild(det);
+    var mp = document.createElement('p'); mp.className = 'more-link'; mp.style.cssText = 'margin:0 0 4px';
+    var ma = document.createElement('a'); ma.href = c.page_url || ('formation.html?cours=' + encodeURIComponent(c.key));
+    ma.style.cssText = 'display:inline-block;margin:0 0 12px;font-size:14px;font-weight:600;color:var(--teal);text-decoration:underline'; ma.textContent = 'Voir le programme complet →';
+    mp.appendChild(ma); art.appendChild(mp);
+    var pr = document.createElement('div'); pr.className = 'price-row';
+    var spP = document.createElement('span'); spP.className = 'price'; spP.textContent = fmtPrix(c.price);
+    var spC = document.createElement('span'); spC.className = 'currency'; spC.textContent = 'FCFA';
+    pr.appendChild(spP); pr.appendChild(spC); art.appendChild(pr);
+    var payNote = document.createElement('p'); payNote.className = 'accept-line'; payNote.style.cssText = 'margin:0 0 10px';
+    payNote.textContent = 'Paiement sécurisé par DigitalPaye (Wave, Orange Money, MTN, Moov, carte).';
+    art.appendChild(payNote);
+    var btn = document.createElement('button'); btn.className = 'btn btn-outline order-btn';
+    btn.setAttribute('data-link', c.payment_link || '');
+    btn.setAttribute('data-product-key', c.key);
+    btn.setAttribute('data-product', c.title);
+    btn.setAttribute('data-price', fmtPrix(c.price) + ' FCFA');
+    btn.textContent = 'Je m\'inscris';
+    art.appendChild(btn);
+    var acc = document.createElement('p'); acc.className = 'accept-line';
+    acc.innerHTML = 'En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l\'apprenant</a>.';
+    art.appendChild(acc);
+    return art;
+  }
+  function buildPackCard(pk) {
+    var art = document.createElement('article');
+    art.className = 'course-card pack-card' + (pk.badge ? ' featured' : '');
+    art.setAttribute('data-pack-key', pk.key);
+    art.setAttribute('data-cat', pk.category || 'packs');
+    if (pk.badge) { var pop = document.createElement('span'); pop.className = 'popular'; pop.textContent = pk.badge; art.appendChild(pop); }
+    var tag = document.createElement('span'); tag.className = 'course-tag'; tag.textContent = (pk.modules || []).length + ' modules'; art.appendChild(tag);
+    var h3 = document.createElement('h3'); h3.textContent = pk.title; art.appendChild(h3);
+    var ul = document.createElement('ul'); ul.className = 'key-points';
+    (pk.module_names || pk.modules || []).slice(0, 4).forEach(function (nm) { var li = document.createElement('li'); li.textContent = nm; ul.appendChild(li); });
+    art.appendChild(ul);
+    if (pk.description) {
+      var det = document.createElement('details'); det.className = 'course-more';
+      var sum = document.createElement('summary'); sum.textContent = 'Voir le programme'; det.appendChild(sum);
+      var dp = document.createElement('p'); dp.textContent = pk.description; det.appendChild(dp);
+      art.appendChild(det);
+    }
+    if (pk.old_price && pk.old_price > pk.price) {
+      var old = document.createElement('div'); old.className = 'price-old'; old.textContent = 'Au lieu de ' + fmtPrix(pk.old_price) + ' FCFA'; art.appendChild(old);
+      var sav = document.createElement('span'); sav.className = 'save-tag'; sav.textContent = 'Vous économisez ' + fmtPrix(pk.old_price - pk.price) + ' FCFA'; art.appendChild(sav);
+    }
+    var pr = document.createElement('div'); pr.className = 'price-row';
+    var spP = document.createElement('span'); spP.className = 'price'; spP.textContent = fmtPrix(pk.price);
+    var spC = document.createElement('span'); spC.className = 'currency'; spC.textContent = 'FCFA';
+    pr.appendChild(spP); pr.appendChild(spC); art.appendChild(pr);
+    var payNote = document.createElement('p'); payNote.className = 'accept-line'; payNote.style.cssText = 'margin:0 0 10px';
+    payNote.textContent = 'Paiement sécurisé par DigitalPaye (Wave, Orange Money, MTN, Moov, carte).';
+    art.appendChild(payNote);
+    var btn = document.createElement('button'); btn.className = 'btn ' + (pk.badge ? 'btn-primary' : 'btn-outline') + ' order-btn';
+    btn.setAttribute('data-link', pk.payment_link || '');
+    btn.setAttribute('data-product-key', pk.key);
+    btn.setAttribute('data-product', pk.title);
+    btn.setAttribute('data-price', fmtPrix(pk.price) + ' FCFA');
+    btn.textContent = 'Choisir ce pack';
+    art.appendChild(btn);
+    var acc = document.createElement('p'); acc.className = 'accept-line';
+    acc.innerHTML = 'En vous inscrivant, vous acceptez nos <a href="cgv.html">conditions générales de vente</a> et la <a href="charte-apprenant.html">charte de l\'apprenant</a>.';
+    art.appendChild(acc);
+    return art;
+  }
+  function syncCard(card, c) {
+    card.setAttribute('data-cat', c.category || 'debutant');
+    var tag = card.querySelector('.course-tag'); if (tag && c.level) tag.textContent = c.level;
+    var h3 = card.querySelector('h3'); if (h3 && c.title) h3.textContent = c.title;
+    var pr = card.querySelector('.price'); if (pr) pr.textContent = fmtPrix(c.price);
+    var det = card.querySelector('.course-more');
+    if (det) {
+      var dp = det.querySelector('p'); if (dp && c.description) dp.textContent = c.description;
+      var ds = det.querySelector('.course-sub'); if (ds && c.subtitle) ds.textContent = c.subtitle;
+    }
+    var ul = card.querySelector('.key-points');
+    if (ul && c.key_points && c.key_points.length) {
+      ul.textContent = '';
+      c.key_points.slice(0, 3).forEach(function (pt) { var li = document.createElement('li'); li.textContent = pt; ul.appendChild(li); });
+    }
+    if (c.image_url) {
+      var im = card.querySelector('img.course-cover');
+      if (!im) {
+        im = document.createElement('img');
+        im.className = 'course-cover';
+        im.loading = 'lazy';
+        im.style.cssText = 'width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:12px;';
+        card.insertBefore(im, card.firstChild);
+      }
+      im.src = c.image_url; im.alt = c.title;
+    }
+    var btn = card.querySelector('.order-btn');
+    if (btn) {
+      btn.setAttribute('data-link', c.payment_link || '');
+      btn.setAttribute('data-product-key', c.key);
+      btn.setAttribute('data-product', c.title);
+      btn.setAttribute('data-price', fmtPrix(c.price) + ' FCFA');
+    }
+  }
+  function syncPack(card, pk) {
+    card.setAttribute('data-cat', pk.category || 'packs');
+    var h3 = card.querySelector('h3'); if (h3 && pk.title) h3.textContent = pk.title;
+    var pr = card.querySelector('.price'); if (pr) pr.textContent = fmtPrix(pk.price);
+    var old = card.querySelector('.price-old'); if (old && pk.old_price) old.textContent = 'Au lieu de ' + fmtPrix(pk.old_price) + ' FCFA';
+    var sav = card.querySelector('.save-tag'); if (sav && pk.old_price > pk.price) sav.textContent = 'Vous économisez ' + fmtPrix(pk.old_price - pk.price) + ' FCFA';
+    var btn = card.querySelector('.order-btn');
+    if (btn) {
+      btn.setAttribute('data-link', pk.payment_link || '');
+      btn.setAttribute('data-product-key', pk.key);
+      btn.setAttribute('data-product', pk.title);
+      btn.setAttribute('data-price', fmtPrix(pk.price) + ' FCFA');
+    }
+  }
+  function syncCatalog() {
+    var box = document.getElementById('courseCards');
+    var pBox = document.getElementById('packCards');
+    if (!box) return;
+    fetch(API + '/api/catalog-public').then(function (r) { return r.json(); }).then(function (j) {
+      var list = (j && j.courses) || [];
+      if (list.length) {
+        var keys = {};
+        list.forEach(function (c) {
+          keys[c.key] = true;
+          var card = box.querySelector('[data-course-key="' + c.key + '"]');
+          if (card) { card.hidden = false; syncCard(card, c); }
+          else { box.appendChild(buildCard(c)); }
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('[data-course-key]'), function (card) {
+          if (!keys[card.getAttribute('data-course-key')]) card.hidden = true;
+        });
+      }
+      var packs = (j && j.packs) || [];
+      if (pBox && packs.length) {
+        var pKeys = {};
+        packs.forEach(function (pk) {
+          pKeys[pk.key] = true;
+          var card = pBox.querySelector('[data-pack-key="' + pk.key + '"]');
+          if (card) { card.hidden = false; syncPack(card, pk); }
+          else { pBox.appendChild(buildPackCard(pk)); }
+        });
+        Array.prototype.forEach.call(pBox.querySelectorAll('[data-pack-key]'), function (card) {
+          if (!pKeys[card.getAttribute('data-pack-key')]) card.hidden = true;
+        });
+      }
+    }).catch(function () {});
+  }
+  function redirectLink(link, nomFormation) {
+    try { if (window.geoPaiementAide && window.geoPaiementAide(link, nomFormation)) return; } catch (err) {}
+    var parti = false;
+    var partir = function () { if (!parti) { parti = true; window.location.href = link; } };
+    if (typeof fbq !== 'function') { partir(); return; }
+    try {
+      new PerformanceObserver(function (liste) {
+        if (liste.getEntries().some(function (en) { return /facebook\.com\/tr.*ev=InitiateCheckout/.test(en.name); })) partir();
+      }).observe({ type: 'resource' });
+    } catch (err) {}
+    setTimeout(partir, 1500);
+  }
+  function initDiag() {
+    var dObj = document.getElementById('dObj'), dNiv = document.getElementById('dNiv'), dLog = document.getElementById('dLog');
+    var dTitle = document.getElementById('diagTitle'), dSub = document.getElementById('diagSub'), dGo = document.getElementById('diagGo');
+    if (!dObj || !dGo) return;
+    var recTarget = 'qgis1';
+    function updateDiag() {
+      var o = dObj.value, n = dNiv.value, l = dLog.value;
+      if (o === 'agri') { recTarget = 'sigagri'; dTitle.textContent = 'SIG appliqué à l\'agriculture (25 000 FCFA)'; dSub.textContent = 'Cartographie parcellaire, suivi des cultures et analyse agronomique.'; }
+      else if (o === 'sat') { recTarget = 'tele'; dTitle.textContent = 'Télédétection : Lire la Terre vue du ciel (25 000 FCFA)'; dSub.textContent = 'Images satellites, NDVI, NDWI, classification et mise en page.'; }
+      else if (o === 'terrain') { recTarget = 'kobo'; dTitle.textContent = 'KoboToolbox : Collecte mobile de terrain (15 000 FCFA)'; dSub.textContent = 'Questionnaires sur smartphone et intégration SIG.'; }
+      else if (o === 'web') { recTarget = 'web'; dTitle.textContent = 'Webmapping avec ArcGIS Online (20 000 FCFA)'; dSub.textContent = 'Créez et publiez des cartes interactives sur le web.'; }
+      else if (o === 'complet') { recTarget = 'pack-complet'; dTitle.textContent = 'Pack Géomaticien opérationnel (100 000 FCFA)'; dSub.textContent = 'Tout le catalogue SIG, télédétection, webmapping et collecte mobile (accès 24 mois).'; }
+      else if (o === 'analyse') {
+        recTarget = l === 'arcgis' ? (n === 'debutant' ? 'pack-arcgis' : 'arc2') : (n === 'debutant' ? 'pack-qgis' : 'qgis2');
+        dTitle.textContent = recTarget.indexOf('pack') === 0 ? (l === 'arcgis' ? 'Pack ArcGIS Modules 1 & 2 (25 000 FCFA)' : 'Pack QGIS Modules 1 & 2 (25 000 FCFA)') : (l === 'arcgis' ? 'ArcGIS Module 2 : Analyser un territoire (20 000 FCFA)' : 'QGIS Module 2 : Analyser un territoire (20 000 FCFA)');
+        dSub.textContent = n === 'debutant' ? 'Le pack combine les bases (Module 1) et l\'analyse spatiale (Module 2) à prix réduit.' : 'Idéal pour maîtriser le relief, Clip, Intersect et Buffer.';
+      } else {
+        recTarget = l === 'arcgis' ? 'arc1' : 'qgis1';
+        dTitle.textContent = l === 'arcgis' ? 'ArcGIS Module 1 : Votre premier projet SIG (15 000 FCFA)' : 'QGIS Module 1 : Votre premier projet SIG, 100 % gratuit (15 000 FCFA)';
+        dSub.textContent = l === 'arcgis' ? 'Recommandé si votre organisation travaille déjà avec ArcGIS.' : 'Recommandé pour démarrer sur un logiciel libre et gratuit.';
+      }
+    }
+    [dObj, dNiv, dLog].forEach(function (el) { el.addEventListener('change', updateDiag); });
+    updateDiag();
+    dGo.addEventListener('click', function () {
+      var card = document.querySelector('[data-course-key="' + recTarget + '"], [data-pack-key="' + recTarget + '"]');
+      if (card) { card.hidden = false; card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.style.outline = '3px solid var(--teal)'; setTimeout(function () { card.style.outline = ''; }, 2400); }
+    });
+  }
   function init() {
-    var btns = document.querySelectorAll('.order-btn');
-    Array.prototype.forEach.call(btns, function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        var link = btn.getAttribute('data-link');
-        var nomFormation = btn.getAttribute('data-product') || '';
-        var prixFormation = btn.getAttribute('data-price');
-        var valeur = parseInt((prixFormation || '').replace(/\D/g, ''), 10) || 0;
-
-        // Suivi : jamais bloquant, une seule fois par clic
-        try {
-          if (typeof gtag === 'function') {
-            gtag('event', 'begin_checkout', { currency: 'XOF', value: valeur, items: [{ item_name: nomFormation, price: valeur }] });
+    syncCatalog();
+    initDiag();
+    var modal = document.getElementById('gxPayModal'), pending = null;
+    if (modal) {
+      document.getElementById('gxPayClose').addEventListener('click', function () { modal.hidden = true; });
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+      document.getElementById('gxPayGo').addEventListener('click', function () {
+        if (!pending) return;
+        var nom = document.getElementById('gxPayNom').value.trim();
+        var phone = document.getElementById('gxPayPhone').value.trim();
+        var err = document.getElementById('gxPayErr');
+        if (!nom || !phone) { err.textContent = 'Veuillez renseigner votre nom et votre numéro WhatsApp.'; err.hidden = false; return; }
+        err.hidden = true;
+        var goBtn = this; goBtn.disabled = true; goBtn.textContent = 'Connexion à DigitalPaye...';
+        fetch(API + '/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product: pending.key, nom: nom, phone: phone })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          goBtn.disabled = false; goBtn.textContent = 'Payer maintenant sur DigitalPaye';
+          if (j && j.url) { modal.hidden = true; redirectLink(j.url, pending.title); }
+          else if (pending.link) { modal.hidden = true; redirectLink(pending.link, pending.title); }
+          else { err.textContent = (j && j.error) || 'Impossible d\'ouvrir le paiement pour le moment.'; err.hidden = false; }
+        }).catch(function () {
+          goBtn.disabled = false; goBtn.textContent = 'Payer maintenant sur DigitalPaye';
+          if (pending.link) { modal.hidden = true; redirectLink(pending.link, pending.title); }
+          else {
+            modal.hidden = true;
+            window.location.href = 'https://wa.me/2250787015030?text=' + encodeURIComponent('Bonjour GeoExpert Academy, je souhaite m\'inscrire à « ' + pending.title + ' ». Nom : ' + nom);
           }
-        } catch (err) {}
-        try {
-          if (typeof fbq === 'function') {
-            fbq('track', 'InitiateCheckout', { content_name: nomFormation, value: valeur, currency: 'XOF' });
-          }
-        } catch (err) {}
-        // On mémorise le choix pour l'événement Purchase de l'espace apprenant
-        try { localStorage.setItem('geo:last-checkout', JSON.stringify({ n: nomFormation, v: valeur, t: Date.now() })); } catch (err) {}
-
-        if (link) {
-          // Navigateur intégré (Facebook, Instagram, TikTok…) : fenêtre d'aide dans la page, sans attendre le pixel
-          try { if (window.geoPaiementAide && window.geoPaiementAide(link, nomFormation)) return; } catch (err) {}
-          // On quitte la page dès que le pixel a fini d'envoyer InitiateCheckout (au plus 1,5 s d'attente).
-          // Sans pixel (bloqueur de pub), on part tout de suite.
-          var parti = false;
-          var partir = function () { if (!parti) { parti = true; window.location.href = link; } };
-          if (typeof fbq !== 'function') { partir(); return; }
-          try {
-            new PerformanceObserver(function (liste) {
-              if (liste.getEntries().some(function (en) { return /facebook\.com\/tr.*ev=InitiateCheckout/.test(en.name); })) partir();
-            }).observe({ type: 'resource' });
-          } catch (err) {}
-          setTimeout(partir, 1500);
-        }
+        });
       });
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target, btn = null;
+      while (t && t !== document) {
+        if (t.classList && t.classList.contains('order-btn')) { btn = t; break; }
+        t = t.parentNode;
+      }
+      if (!btn) return;
+      e.preventDefault();
+      var link = btn.getAttribute('data-link') || '';
+      var key = btn.getAttribute('data-product-key') || '';
+      if (!key && link) {
+        var tk = link.split('/pay/')[1] || '';
+        var mapK = { l0sNNklrbHcH: 'arc1', qKk96zGepbQ0: 'arc2', ePsSN4SGdIuy: 'qgis1', cK0Q6QrMdEBB: 'qgis2', amqThnoWczd8: 'tele', DBeEmN5qdD0F: 'web', t1orZESwHB7C: 'kobo', guwsyvzssOco: 'google', bwuYwnL68LBd: 'pack-qgis', y1udN30HlczI: 'pack-arcgis', Al3BVi8KpMq9: 'pack-complet' };
+        key = mapK[tk] || '';
+      }
+      var nomFormation = btn.getAttribute('data-product') || '';
+      var prixFormation = btn.getAttribute('data-price') || '';
+      var valeur = parseInt(prixFormation.replace(/\D/g, ''), 10) || 0;
+
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', 'begin_checkout', { currency: 'XOF', value: valeur, items: [{ item_name: nomFormation, price: valeur }] });
+        }
+      } catch (err) {}
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', 'InitiateCheckout', { content_name: nomFormation, value: valeur, currency: 'XOF' });
+        }
+      } catch (err) {}
+      try { localStorage.setItem('geo:last-checkout', JSON.stringify({ n: nomFormation, v: valeur, t: Date.now() })); } catch (err) {}
+
+      if (modal && key) {
+        pending = { key: key, link: link, title: nomFormation, price: prixFormation };
+        document.getElementById('gxPayTitle').textContent = nomFormation;
+        document.getElementById('gxPaySub').textContent = (prixFormation ? 'Montant : ' + prixFormation + '. ' : '') + 'Indiquez vos coordonnées pour recevoir votre code d\'accès sur WhatsApp après paiement.';
+        document.getElementById('gxPayErr').hidden = true;
+        modal.hidden = false;
+        document.getElementById('gxPayNom').focus();
+        return;
+      }
+      if (link) { redirectLink(link, nomFormation); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
@@ -1021,10 +1351,10 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();g(
     // 6. FILTRES DES FORMATIONS (aucun lien de paiement ni événement n'est touché)
     // ==========================================
     const filtres = document.querySelectorAll('.filter-tabs button');
-    const cartes = document.querySelectorAll('.course-card[data-cat]');
     const sectionPacks = document.getElementById('packs');
     filtres.forEach(f => f.addEventListener('click', () => {
       const cle = f.getAttribute('data-filter');
+      const cartes = document.querySelectorAll('.course-card[data-cat]');
       filtres.forEach(x => { const on = x === f; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       cartes.forEach(c => { c.hidden = !(cle === 'all' || c.getAttribute('data-cat').split(' ').indexOf(cle) !== -1); });
       document.querySelectorAll('.cards').forEach(g => { g.hidden = !g.querySelector('.course-card:not([hidden])'); });
